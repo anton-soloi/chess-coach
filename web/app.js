@@ -1,5 +1,12 @@
 import {
+  beginCoachExercise,
+  coachChecksReady,
+  coachRemediationTarget,
+  coachRuleForExercise,
+  confirmCoachChecks,
+  loadCoachMemorySchema,
   onProfileChange,
+  recordCoachAttempt,
   recordMistake,
   sessionProfile,
   themeReminder,
@@ -2780,6 +2787,12 @@ async function gradeTrainCoach(played) {
       checkmate: false,
       gameOver: false,
     })
+    const memory = noteCoachAttempt(played, student)
+    if (memory && !memory.solved) {
+      missCoach(item, played)
+      if (memory.next?.action === 'remediate') openCoachRemediation(memory)
+      return
+    }
     if (!verdict.ok && !scripted) {
       missCoach(item, played)
       return
@@ -2843,6 +2856,7 @@ function offerLessonPromotion(from, to, color, letters) {
 
 function playLessonMove(chess, from, to, chosenPromotion) {
   if (replyLock || coachBusy || guide?.locked || guide?.playing) return
+  if (coachMoveBlocked()) return
   if (task?.drillCode && activeDrill?.code && task.drillCode !== activeDrill.code) return
   if (Array.isArray(task?.line)) solutie = task.line
   if (solutionClickSquare()) {
@@ -3204,6 +3218,77 @@ function coachTheme(item) {
     label: drill?.themeLabel || item?.themeLabel || themeId,
     exerciseId: drill?.id || item?.id || item?.code || '',
   }
+}
+
+function coachStudentItem(item = activeDrill) {
+  if (!item || !studentSolving()) return null
+  return coachRuleForExercise(item) ? item : null
+}
+
+function coachMoveBlocked() {
+  const item = coachStudentItem()
+  if (!item || !task?.coach) return false
+  if (coachChecksReady(item)) return false
+  setStatus('Înainte să muți, confirmă cele 3 verificări ale regulii.')
+  showCheer('again', 'Înainte să muți, confirmă cele 3 verificări ale regulii.')
+  return true
+}
+
+function paintCoachChecks(item) {
+  const drill = coachStudentItem(item)
+  if (!drill || !taskActions) return
+  const started = beginCoachExercise({ ...drill, asStudent: true })
+  if (!started) return
+  taskActions.replaceChildren()
+  const confirmed = new Set()
+  for (const check of started.checks) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = check.label || check.id
+    button.addEventListener('click', () => {
+      confirmed.add(check.id)
+      button.disabled = true
+    })
+    taskActions.append(button)
+  }
+  const ready = document.createElement('button')
+  ready.type = 'button'
+  ready.textContent = 'Am făcut cele 3 verificări'
+  ready.addEventListener('click', () => {
+    const result = confirmCoachChecks({ ...drill, asStudent: true }, [...confirmed])
+    if (!result?.ready) {
+      setStatus('Mai bifează verificările rămase înainte de mutare.')
+      return
+    }
+    taskActions.replaceChildren()
+    setStatus('Verificările sunt confirmate. Poți muta.')
+  })
+  taskActions.append(ready)
+}
+
+function noteCoachAttempt(played, student) {
+  const item = coachStudentItem()
+  if (!item) return null
+  const mate = student?.mate != null && student.mate > 0
+  const evaluationPawns = student?.cp == null ? null : student.cp / 100
+  return recordCoachAttempt({
+    id: item.id,
+    code: item.code,
+    themeId: item.themeId,
+    exerciseId: item.id || item.code,
+    playedMove: played?.san || '',
+    evaluationPawns,
+    mate,
+    hintsUsed: Math.max(0, (guide?.misses || 1) - 1),
+    asStudent: true,
+  })
+}
+
+function openCoachRemediation(result) {
+  const targetId = coachRemediationTarget({ id: result?.exerciseId, code: result?.exerciseId, themeId: result?.rule?.themeId })
+  const node = findTrainNode(targetId) || trainDrillOrder().find((item) => item.id === targetId || item.code === targetId || String(item.code || '').toLowerCase() === targetId)
+  setStatus('Trei încercări au rămas sub 5.0. Reluăm exercițiul de remediere.')
+  if (node) openTrainDrill(node)
 }
 
 function offerGuide(item, spec) {
@@ -4424,6 +4509,7 @@ function armTask(item, onGrade) {
     refreshStudyClock()
     scheduleLiveEval()
     prepareTrainCoach()
+    paintCoachChecks(item)
     return
   }
   const line = startLine(item.fen, solutionMaterial(item, item.fen || currentFen()), item)
@@ -6260,6 +6346,8 @@ function openLevelSelector(focusId) {
 }
 
 loadLevels(document.querySelector('#levels'))
+
+void loadCoachMemorySchema()
 
 loadCurriculum(document.querySelector('#curriculum-root')).then(() => {
   refreshLessonList()
