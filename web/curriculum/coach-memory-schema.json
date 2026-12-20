@@ -1,0 +1,310 @@
+{
+  "id": "coach-memory",
+  "version": 1,
+  "title": "Memoria de progres a elevului — finaluri de pioni",
+  "description": "Schemă de curriculum pentru agentul profesor. Nu este citită încă de web/app.js sau web/profile-store.js. weakThemes, recentMistakes, trainSolved și poarta de 75% rămân neschimbate.",
+  "source": "web/curriculum/train-authored.json",
+  "storage": {
+    "key": "chesscoach.data.<profileId>.coachMemory",
+    "extends": ["weakThemes", "recentMistakes"],
+    "leavesUntouched": ["trainSolved", "levelProgress", "competencies"],
+    "wired": false
+  },
+  "resolutionThreshold": 5.0,
+  "thresholds": {
+    "resolutionThreshold": 5.0,
+    "diagramSolved": {
+      "id": "diagram-solved",
+      "value": 5.0,
+      "unit": "pawns",
+      "centipawns": 500,
+      "compare": ">=",
+      "appliesTo": "student-diagram",
+      "meaning": "O diagramă este rezolvată de elev când evaluarea poziției, din perspectiva elevului, este cel puțin 5.0."
+    },
+    "eloGatePercent": {
+      "value": 75,
+      "source": "web/elo-layer.js",
+      "constant": "ELO_THRESHOLD",
+      "unchanged": true,
+      "meaning": "Poarta de acces pe benzi Elo. Nu înlocuiește pragul 5.0 al diagramei."
+    }
+  },
+  "enums": {
+    "phase": ["check-before-move", "attempt", "hint", "remediation", "done"],
+    "diagnosisStatus": ["unseen", "emerging", "shaky", "steady"],
+    "nextAction": ["stay", "advance", "remediate"],
+    "exerciseStatus": ["unseen", "in-progress", "solved", "needs-remediation"],
+    "ruleStatus": ["active", "draft"],
+    "difficulty": ["easy", "medium", "hard"]
+  },
+  "rules": {
+    "regula.patratului": {
+      "ruleId": "regula.patratului",
+      "status": "active",
+      "themeId": "square",
+      "sectionId": "cx-098",
+      "label": "Regula pătratului",
+      "section": "Regula pătratului",
+      "statement": "Pentru a opri transformarea pionului advers, regele propriu trebuie să se afle în pătratul pionului advers. Atenție la cine este la mutare, dacă pionul e pe linia de start și poate avansa 2 câmpuri, sau dacă există pioni/piese care modifică dimensiunea laturii pătratului.",
+      "checks": [
+        {
+          "id": "side-to-move",
+          "label": "Cine este la mutare"
+        },
+        {
+          "id": "double-step",
+          "label": "Pionul de pe linia de start poate avansa două câmpuri"
+        },
+        {
+          "id": "side-length",
+          "label": "Pioni sau piese care modifică latura pătratului"
+        }
+      ],
+      "preMoveCheck": {
+        "required": true,
+        "when": "before-move",
+        "checks": ["side-to-move", "double-step", "side-length"],
+        "onMiss": "stay",
+        "reason": "pre-move-check-missed"
+      },
+      "diagramSolvedMin": 5.0,
+      "resolutionThreshold": 5.0,
+      "catalog": [
+        {
+          "id": "cx-107",
+          "code": "CX-107",
+          "title": "Regele de pe câmpul de promovare",
+          "difficulty": "easy",
+          "themeId": "square",
+          "agentReady": true,
+          "order": 1,
+          "teacherMove": "Kg7"
+        },
+        {
+          "id": "cx-108",
+          "code": "CX-108",
+          "title": "Pionii de pe g5 și h5",
+          "difficulty": "easy",
+          "themeId": "square",
+          "agentReady": true,
+          "order": 2,
+          "teacherMove": "g6"
+        },
+        {
+          "id": "cx-109",
+          "code": "CX-109",
+          "title": "Pătratul mobil",
+          "difficulty": "hard",
+          "themeId": "square",
+          "agentReady": true,
+          "order": 3,
+          "teacherMove": "a5"
+        }
+      ],
+      "selection": {
+        "require": {
+          "themeId": "square",
+          "agentReady": true
+        },
+        "order": ["cx-107", "cx-108", "cx-109"]
+      },
+      "decisions": [
+        {
+          "when": "Verificarea dinaintea mutării este ratată, iar evaluarea după mutare este cel puțin 5.0.",
+          "action": "stay",
+          "reason": "pre-move-check-missed"
+        },
+        {
+          "when": "Evaluarea după mutare este sub 5.0 la un exercițiu easy.",
+          "action": "stay",
+          "reason": "below-diagram-solved"
+        },
+        {
+          "when": "CX-107 și CX-108 sunt rezolvate, fiecare cu evaluare de cel puțin 5.0, verificările confirmate și fără indiciu.",
+          "action": "advance",
+          "exerciseId": "cx-109",
+          "reason": "easy-pair-solved"
+        },
+        {
+          "when": "Trei încercări rămân sub 5.0.",
+          "action": "remediate",
+          "reason": "attempts-exhausted"
+        },
+        {
+          "when": "CX-109 este rezolvat cu evaluare de cel puțin 5.0 și verificările confirmate.",
+          "action": "advance",
+          "reason": "rule-steady",
+          "diagnosis": "steady"
+        }
+      ],
+      "remediation": {
+        "cx-109": ["cx-108", "cx-107"],
+        "cx-108": ["cx-108"],
+        "cx-107": ["cx-107"]
+      }
+    },
+    "regula.blocarii": {
+      "ruleId": "regula.blocarii",
+      "status": "draft",
+      "themeId": "shoulder",
+      "sectionId": "cx-112",
+      "label": "Blocarea regelui advers",
+      "section": "Blocarea regelui advers",
+      "statement": "Blocarea (shouldering) îndepărtează regele advers de pe câmpurile cheie și apropie propriul rege de pionul țintă, ca acesta să poată fi capturat. Drumul în linie dreaptă și drumul în zigzag costă la fel de multe mutări.",
+      "shouldering": {
+        "denyKeySquares": "Îndepărtează regele advers de pe câmpurile cheie, ocupându-le cu propriul rege.",
+        "approachTargetPawn": "Apropie propriul rege de pionul țintă, ca pionul să poată fi capturat.",
+        "targetPawn": "a7"
+      },
+      "checks": [
+        {
+          "id": "side-to-move",
+          "label": "Cine este la mutare"
+        },
+        {
+          "id": "key-squares-denied",
+          "label": "Câmpurile cheie sunt refuzate regelui advers"
+        },
+        {
+          "id": "king-approach-to-target-pawn",
+          "label": "Regele propriu se apropie de pionul țintă pentru captură"
+        }
+      ],
+      "preMoveCheck": {
+        "required": true,
+        "when": "before-move",
+        "checks": ["side-to-move", "key-squares-denied", "king-approach-to-target-pawn"],
+        "onMiss": "stay",
+        "reason": "pre-move-check-missed"
+      },
+      "diagramSolvedMin": 5.0,
+      "resolutionThreshold": 5.0,
+      "catalog": [
+        {
+          "id": "cx-112",
+          "code": "CX-112",
+          "title": "Regele alb taie drumul",
+          "difficulty": "easy",
+          "themeId": "shoulder",
+          "sectionId": "cx-112",
+          "agentReady": true,
+          "order": 1,
+          "teacherMove": "Ke6"
+        }
+      ],
+      "selection": {
+        "require": {
+          "themeId": "shoulder",
+          "agentReady": true
+        },
+        "order": ["cx-112"]
+      },
+      "decisions": [
+        {
+          "when": "Verificarea dinaintea mutării este ratată, iar evaluarea după mutare este cel puțin 5.0.",
+          "action": "stay",
+          "reason": "pre-move-check-missed"
+        },
+        {
+          "when": "Evaluarea după mutare este sub 5.0.",
+          "action": "stay",
+          "reason": "below-diagram-solved"
+        },
+        {
+          "when": "Trei încercări rămân sub 5.0.",
+          "action": "remediate",
+          "reason": "attempts-exhausted"
+        },
+        {
+          "when": "CX-112 este rezolvat cu evaluare de cel puțin 5.0 și verificările confirmate.",
+          "action": "advance",
+          "reason": "rule-steady",
+          "diagnosis": "steady"
+        }
+      ],
+      "remediation": {
+        "cx-112": ["cx-112"]
+      },
+      "readyFor": "Aceeași formă ca regula.patratului: checks, preMoveCheck, decisions stay / advance / remediate și diagnostic."
+    }
+  },
+  "example": {
+    "version": 1,
+    "updatedAt": 0,
+    "session": {
+      "id": "ses-1",
+      "ruleId": "regula.patratului",
+      "exerciseId": "cx-107",
+      "phase": "attempt",
+      "startedAt": 0
+    },
+    "rules": {
+      "regula.patratului": {
+        "ruleId": "regula.patratului",
+        "themeId": "square",
+        "sectionId": "cx-098",
+        "exercises": {
+          "cx-107": {
+            "status": "in-progress",
+            "hintsUsed": 0,
+            "attempts": [
+              {
+                "n": 1,
+                "playedMove": "Kh7",
+                "evaluationPawns": 3.2,
+                "diagramSolvedMin": 5.0,
+                "solved": false,
+                "hintsUsed": 0,
+                "preMoveCheck": {
+                  "asked": true,
+                  "confirmed": false,
+                  "missed": ["side-to-move"]
+                },
+                "at": 0
+              }
+            ],
+            "remediation": {
+              "needed": false,
+              "fromExerciseId": ""
+            },
+            "solved": false
+          }
+        },
+        "diagnosis": {
+          "status": "emerging",
+          "seen": 1,
+          "solved": 0,
+          "misses": 1,
+          "weakChecks": ["side-to-move"],
+          "lastExerciseId": "cx-107"
+        },
+        "next": {
+          "action": "stay",
+          "exerciseId": "cx-107",
+          "reason": "below-diagram-solved"
+        }
+      },
+      "regula.blocarii": {
+        "ruleId": "regula.blocarii",
+        "themeId": "shoulder",
+        "sectionId": "cx-112",
+        "status": "draft",
+        "exercises": {},
+        "diagnosis": {
+          "status": "unseen",
+          "seen": 0,
+          "solved": 0,
+          "misses": 0,
+          "weakChecks": [],
+          "lastExerciseId": ""
+        },
+        "next": {
+          "action": "stay",
+          "exerciseId": "cx-112",
+          "reason": "rule-draft"
+        }
+      }
+    }
+  }
+}
