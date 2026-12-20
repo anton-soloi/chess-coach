@@ -674,6 +674,56 @@ function installTheme(theme) {
     lessons.set(theme.id, lesson)
   }
   if (menu && !menu.lessons.some((item) => item.id === theme.id)) menu.lessons.push(lesson)
+  placeCustomTheme(theme)
+}
+
+function levelForSection(sectionId) {
+  const id = String(sectionId || '').trim()
+  if (!id) return null
+  for (const level of levelIndex) {
+    if ((level.subchapters || []).some((sub) => sub.id === id)) return level
+  }
+  const owner = moduleOfSection(id)
+  if (owner) return levelForModule(owner.moduleId)
+  return levelForModule(id)
+}
+
+function placeCustomTheme(theme) {
+  if (!theme?.id) return null
+  const level = levelForSection(theme.sectionId)
+  if (!level) return null
+  for (const item of levelIndex) {
+    if (item === level) continue
+    item.subchapters = (item.subchapters || []).filter((sub) => !(sub.custom && sub.id === theme.id))
+  }
+  level.subchapters = level.subchapters || []
+  let sub = level.subchapters.find((item) => item.id === theme.id)
+  if (!sub) {
+    const record = readTheme(level.id, theme.id)
+    sub = {
+      id: theme.id,
+      title: theme.title,
+      lessons: [theme.id],
+      custom: true,
+      sections: record?.sections || {},
+    }
+    level.subchapters.push(sub)
+  } else {
+    sub.title = theme.title
+    sub.lessons = [theme.id]
+    sub.custom = true
+    if (!sub.sections) {
+      const record = readTheme(level.id, theme.id)
+      if (record) sub.sections = record.sections
+    }
+  }
+  return { levelId: level.id, subId: theme.id }
+}
+
+function dropCustomTheme(id) {
+  for (const level of levelIndex) {
+    level.subchapters = (level.subchapters || []).filter((sub) => !(sub.custom && sub.id === id))
+  }
 }
 
 function applyMenuThemes() {
@@ -915,6 +965,7 @@ export function updateMenuTheme(id, { title, sectionId, parentId }) {
       lesson.sectionId = custom.sectionId
     }
     writeThemeGraph(store)
+    placeCustomTheme(custom)
   } else {
     store.renames = { ...(store.renames || {}), [id]: localized }
     store.parents = { ...(store.parents || {}) }
@@ -935,6 +986,7 @@ export function deleteMenuTheme(id) {
     store.themes = (store.themes || []).filter((item) => item.id !== id)
     detachTheme(id)
     lessons.delete(id)
+    dropCustomTheme(id)
   } else {
     const hidden = Array.isArray(store.hidden) ? store.hidden : []
     if (!hidden.includes(id)) hidden.push(id)
