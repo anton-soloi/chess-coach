@@ -1,0 +1,44 @@
+{
+  "lessonId": "reguli",
+  "title": "Mutările pieselor și regulile de bază",
+  "author": "",
+  "created_at": "2026-11-12",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Prezentare / Introducere",
+      "fen": "5rk1/5p1p/8/8/3R4/2B5/3K4/8 w - - 0 1",
+      "description": "Albul mută și dă mat.",
+      "annotations": []
+    },
+    {
+      "stepNumber": 2,
+      "title": "Pillsbury mat #3",
+      "fen": "5rk1/5p1p/8/8/3R4/2B5/3K4/8 w - - 0 1",
+      "description": "Albul mută și dă mat.",
+      "moves": [
+        "Rg4#"
+      ],
+      "annotations": []
+    },
+    {
+      "stepNumber": 3,
+      "title": "Antrenament",
+      "fen": "",
+      "description": "",
+      "solutionMoves": [],
+      "solutie": []
+    },
+    {
+      "stepNumber": 4,
+      "title": "Evaluare / Test",
+      "fen": "",
+      "description": "",
+      "testSolutionMoves": [],
+      "solutie": [],
+      "maxAttempts": 3,
+      "timeLimitSeconds": 0,
+      "weight": 1
+    }
+  ]
+}

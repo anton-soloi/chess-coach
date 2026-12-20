@@ -1,0 +1,18 @@
+{
+  "id": "boden-1",
+  "code": "M2.BO1",
+  "parentId": "boden",
+  "afterId": "boden-1",
+  "ancestors": [
+    "mate-2",
+    "boden"
+  ],
+  "title": "Boden's Mate #1 (edit)",
+  "section": "M2.BO1 · Boden's Mate #1 (edit)",
+  "fen": "2kr4/3p4/B7/8/5B2/8/8/4K3 b - - 0 1",
+  "prompt": "Pe tablă este Boden's Mate. Apasă piesa care dă matul.",
+  "note": "",
+  "move": "a6",
+  "pgn": "",
+  "goal": ""
+}

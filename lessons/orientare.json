@@ -1,0 +1,67 @@
+{
+  "lessonId": "orientare",
+  "title": "Tabla, câmpurile și orientarea",
+  "author": "",
+  "created_at": "2026-12-16",
+  "steps": [
+    {
+      "stepNumber": 1,
+      "title": "Prezentare / Introducere",
+      "fen": "rnbkqbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBKQBNR w - - 0 1",
+      "description": "Tabla de șah are 64 de pătrățele - 32 albe și 32 negre - este împărțită (fictiv) în mod egal între cele două seturi de piese.\nLa jumătatea tablei, o linie orizontală numită frontiera, desparte tabla în partea albului și partea negrului. \nO altă linie, verticală de această dată, împarte tabla în două jumătăți numite flancuri: flancul damei în stânga și flancul regelui în dreapta.",
+      "annotations": []
+    },
+    {
+      "stepNumber": 2,
+      "title": "Hook Mate #3",
+      "fen": "5r1b/2R1R3/P4r2/2p2Nkp/2b3pN/6P1/4PP2/6K1 w - - 0 1",
+      "description": "Albul mută.\nVassily Ivanchuk vs. Levon Aronian",
+      "moves": [
+        "Rg7+"
+      ],
+      "annotations": [
+        {
+          "type": "arrow",
+          "from": "b3",
+          "to": "g8",
+          "color": "green"
+        },
+        {
+          "type": "arrow",
+          "from": "d1",
+          "to": "h1",
+          "color": "green"
+        },
+        {
+          "type": "circle",
+          "square": "g7",
+          "color": "yellow"
+        },
+        {
+          "type": "circle",
+          "square": "g8",
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "stepNumber": 3,
+      "title": "Antrenament",
+      "fen": "",
+      "description": "",
+      "solutionMoves": [],
+      "solutie": []
+    },
+    {
+      "stepNumber": 4,
+      "title": "Evaluare / Test",
+      "fen": "",
+      "description": "",
+      "testSolutionMoves": [],
+      "solutie": [],
+      "maxAttempts": 3,
+      "timeLimitSeconds": 0,
+      "weight": 1
+    }
+  ]
+}

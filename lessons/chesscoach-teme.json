@@ -1,0 +1,63 @@
+{
+  "kind": "chesscoach-themes",
+  "version": 1,
+  "themes": [
+    {
+      "levelId": "cal",
+      "subchapterId": "furculita",
+      "updatedAt": 1791546002477,
+      "sections": {
+        "learn": {
+          "lessonId": "furculita",
+          "rules": [
+            "oneIdea",
+            "opponent",
+            "observe"
+          ],
+          "how_i_think": [
+            "checks",
+            "threat",
+            "candidates",
+            "after"
+          ],
+          "explanation": {
+            "ro": "",
+            "en": "",
+            "fr": ""
+          },
+          "what_to_observe": {
+            "ro": "",
+            "en": "",
+            "fr": ""
+          },
+          "diagram_fen": "r3k3/2p5/8/1N6/8/8/8/4K3 w - - 0 1",
+          "pgn": "",
+          "correctMove": ""
+        },
+        "examples": [],
+        "practice": {
+          "max_attempts": 3,
+          "exercises": []
+        },
+        "self_reflection": {
+          "questions": [
+            "noticed",
+            "idea",
+            "threat",
+            "why",
+            "after"
+          ]
+        },
+        "evaluation": {
+          "pass_score": 0,
+          "tests": []
+        },
+        "remediation": {
+          "trigger_under_score": 0,
+          "reserve": [],
+          "exercises": []
+        }
+      }
+    }
+  ]
+}
