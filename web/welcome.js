@@ -2,14 +2,25 @@
 // Textele scurte se editează doar din obiectul WELCOME.copy.
 
 import { lang, onLang } from './i18n.js'
-import { getAvatarPath, readUserGender, writeUserGender } from './avatar-profile.js'
+import { getAvatarPath, writeUserGender } from './avatar-profile.js'
+import {
+  activateProfile,
+  beginAnonymous,
+  createProfile,
+  deleteProfile,
+  exportProfiles,
+  importProfiles,
+  listProfiles,
+  profileSession,
+  sessionProfile,
+} from './profile-store.js'
 
 export const WELCOME = {
-  storageKey: 'chesscoach.profile',
   seenKey: 'chesscoach.welcomeSeen',
   logo: 'assets/caissa-wisdom-logo.jpg',
   bannerDir: 'assets',
-  bannerFile: 'Caïssa Wisdom_ Chess Journey Begins.png',
+  bannerFile: 'caissa-wisdom-banner.png',
+  bannerVideo: 'caissa-wisdom-banner.mp4',
   pillars: ['vision', 'mission', 'purpose', 'theme'],
   copy: {
     ro: {
@@ -22,10 +33,10 @@ export const WELCOME = {
       homeHint: 'Viziune, misiune, scop și tematică.',
       bannerAlt: 'CAÏSSA’S WISDOM — călătoria în șah începe',
       profileTitle: 'Profil / Înregistrare',
-      profileLead: 'Opțional. Poți intra în aplicație fără profil și îl poți completa oricând.',
+      profileLead: 'Fiecare profil își păstrează progresul. Modul anonim nu îl amestecă.',
       name: 'Nume / poreclă',
       role: 'Rol',
-      roleHint: 'Rolul se aplică imediat și rămâne în profilul salvat.',
+      roleHint: 'Rolul ales se aplică imediat. Intră în profilul salvat doar la „Înregistrează profil”.',
       child: 'Copil',
       teacher: 'Profesor',
       age: 'Vârstă (opțional)',
@@ -36,12 +47,20 @@ export const WELCOME = {
       registered: 'Profil înregistrat',
       registeredEnter: 'Intră cu profilul și istoricul salvat.',
       registeredMeta: '{name} · {role}',
-      save: 'Salvează profilul',
-      update: 'Salvează modificările',
-      reset: 'Resetează profilul',
-      resetAsk: 'Ștergi profilul salvat în acest browser?',
-      saved: 'Profil salvat.',
-      cleared: 'Profilul a fost șters.',
+      anonymous: 'Continuă ca anonim',
+      anonymousHint: 'Intră fără nume. Profilurile salvate și progresul lor rămân.',
+      anonymousBar: 'Anonim',
+      register: 'Înregistrează profil',
+      delete: 'Ștergere profil',
+      deleteAsk: 'Ștergi profilul {name}? Se șterge doar progresul lui. Celelalte profiluri rămân.',
+      needPick: 'Alege mai întâi un profil din listă.',
+      saved: 'Profil înregistrat.',
+      cleared: 'Profilul a fost șters. Celelalte profiluri rămân.',
+      exported: 'Profilurile au fost exportate.',
+      imported: 'Profiluri restaurate: {count}.',
+      importBad: 'Fișierul nu este un export de profiluri.',
+      exportProfiles: 'Export profiluri (.json)',
+      importProfiles: 'Import profiluri (.json)',
       needName: 'Scrie un nume sau o poreclă.',
       badAge: 'Vârsta trebuie să fie un număr între 1 și 120.',
       visionTitle: 'Viziune',
@@ -64,10 +83,10 @@ export const WELCOME = {
       homeHint: 'Vision, mission, purpose and themes.',
       bannerAlt: 'CAÏSSA’S WISDOM — the chess journey begins',
       profileTitle: 'Profile / Register',
-      profileLead: 'Optional. You can enter the app without a profile and fill it in later.',
+      profileLead: 'Each profile keeps its own progress. Anonymous play stays separate.',
       name: 'Name / nickname',
       role: 'Role',
-      roleHint: 'The role applies at once and stays in the saved profile.',
+      roleHint: 'The chosen role applies at once. It is stored only when you register the profile.',
       child: 'Child',
       teacher: 'Teacher',
       age: 'Age (optional)',
@@ -78,12 +97,20 @@ export const WELCOME = {
       registered: 'Registered profile',
       registeredEnter: 'Enter with the saved profile and history.',
       registeredMeta: '{name} · {role}',
-      save: 'Save profile',
-      update: 'Save changes',
-      reset: 'Reset profile',
-      resetAsk: 'Delete the profile saved in this browser?',
-      saved: 'Profile saved.',
-      cleared: 'Profile cleared.',
+      anonymous: 'Continue as anonymous',
+      anonymousHint: 'Enter without a name. Saved profiles and their progress stay.',
+      anonymousBar: 'Anonymous',
+      register: 'Register profile',
+      delete: 'Delete profile',
+      deleteAsk: 'Delete {name}? Only that profile’s progress is removed. The others stay.',
+      needPick: 'Choose a profile from the list first.',
+      saved: 'Profile registered.',
+      cleared: 'Profile deleted. The other profiles stay.',
+      exported: 'Profiles exported.',
+      imported: 'Profiles restored: {count}.',
+      importBad: 'This file is not a profile export.',
+      exportProfiles: 'Export profiles (.json)',
+      importProfiles: 'Import profiles (.json)',
       needName: 'Add a name or a nickname.',
       badAge: 'Age must be a number from 1 to 120.',
       visionTitle: 'Vision',
@@ -106,10 +133,10 @@ export const WELCOME = {
       homeHint: 'Vision, mission, but et thématique.',
       bannerAlt: 'CAÏSSA’S WISDOM — le voyage aux échecs commence',
       profileTitle: 'Profil / Inscription',
-      profileLead: 'Facultatif. Tu peux entrer sans profil et le remplir plus tard.',
+      profileLead: 'Chaque profil garde sa progression. Le mode anonyme ne la mélange pas.',
       name: 'Nom / surnom',
       role: 'Rôle',
-      roleHint: 'Le rôle s’applique tout de suite et reste dans le profil enregistré.',
+      roleHint: 'Le rôle choisi s’applique tout de suite. Il n’est enregistré qu’avec « Enregistrer le profil ».',
       child: 'Enfant',
       teacher: 'Professeur',
       age: 'Âge (facultatif)',
@@ -120,12 +147,20 @@ export const WELCOME = {
       registered: 'Profil enregistré',
       registeredEnter: 'Entrer avec le profil et l’historique enregistrés.',
       registeredMeta: '{name} · {role}',
-      save: 'Enregistrer le profil',
-      update: 'Enregistrer les modifications',
-      reset: 'Réinitialiser le profil',
-      resetAsk: 'Effacer le profil enregistré dans ce navigateur ?',
+      anonymous: 'Continuer en anonyme',
+      anonymousHint: 'Entrer sans nom. Les profils enregistrés et leur progression restent.',
+      anonymousBar: 'Anonyme',
+      register: 'Enregistrer le profil',
+      delete: 'Supprimer le profil',
+      deleteAsk: 'Supprimer {name} ? Seule sa progression est effacée. Les autres profils restent.',
+      needPick: 'Choisis d’abord un profil dans la liste.',
       saved: 'Profil enregistré.',
-      cleared: 'Profil effacé.',
+      cleared: 'Profil supprimé. Les autres profils restent.',
+      exported: 'Profils exportés.',
+      imported: 'Profils restaurés : {count}.',
+      importBad: 'Ce fichier n’est pas un export de profils.',
+      exportProfiles: 'Exporter les profils (.json)',
+      importProfiles: 'Importer les profils (.json)',
       needName: 'Écris un nom ou un surnom.',
       badAge: 'L’âge doit être un nombre entre 1 et 120.',
       visionTitle: 'Vision',
@@ -145,27 +180,62 @@ let hooks = {}
 let holdWelcome = false
 let statusKey = ''
 let statusError = false
+let sessionMode = ''
+let selectedId = ''
+
+function assetUrl(file) {
+  return `${WELCOME.bannerDir}/${encodeURIComponent(file)}`
+}
 
 export function welcomeBannerUrl() {
-  return `${WELCOME.bannerDir}/${encodeURIComponent(WELCOME.bannerFile)}`
+  return assetUrl(WELCOME.bannerFile)
+}
+
+export function welcomeBannerVideoUrl() {
+  return assetUrl(WELCOME.bannerVideo)
+}
+
+function reducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function syncBannerMotion(video) {
+  if (!(video instanceof HTMLVideoElement)) return
+  if (reducedMotion()) {
+    if (video.dataset.still === '1') {
+      video.pause()
+      return
+    }
+    video.dataset.still = '1'
+    video.removeAttribute('autoplay')
+    video.preload = 'none'
+    video.pause()
+    video.load()
+    return
+  }
+  if (video.dataset.still === '1') {
+    delete video.dataset.still
+    video.preload = 'metadata'
+    video.load()
+  }
+  video.autoplay = true
+  if (video.paused) video.play().catch(() => {})
 }
 
 export function readProfile() {
-  try {
-    const data = JSON.parse(localStorage.getItem(WELCOME.storageKey) || 'null')
-    if (!data || typeof data !== 'object') return null
-    const name = String(data.name || '').trim()
-    if (!name) return null
-    const age = cleanAge(data.age)
-    return {
-      name,
-      role: data.role === 'teacher' ? 'teacher' : 'child',
-      age: age == null ? '' : String(age),
-      gender: data.gender === 'boy' || data.gender === 'girl' ? data.gender : '',
-    }
-  } catch {
-    return null
+  const profile = sessionProfile()
+  if (!profile?.name) return null
+  return {
+    name: profile.name,
+    role: profile.role === 'teacher' ? 'teacher' : 'child',
+    age: profile.age || '',
+    gender: profile.gender === 'boy' || profile.gender === 'girl' ? profile.gender : '',
   }
+}
+
+function syncSessionMode() {
+  const kind = profileSession()
+  sessionMode = kind === 'anonymous' ? 'anonymous' : (kind ? 'registered' : '')
 }
 
 export function mountWelcome(options = {}) {
@@ -182,18 +252,20 @@ export function mountWelcome(options = {}) {
   document.querySelector('#welcome-profile')?.addEventListener('change', (event) => {
     if (event.target?.name !== 'profileGender') return
     paintAvatar()
-    const gender = event.target.value === 'boy' || event.target.value === 'girl' ? event.target.value : ''
-    if (gender) writeUserGender(gender)
-    syncSavedProfile({ gender })
   })
-  document.querySelectorAll('.roles .role').forEach((button) => {
-    button.addEventListener('click', () => {
-      const next = button.dataset.role === 'teacher' ? 'teacher' : 'child'
-      syncSavedProfile({ role: next })
-    })
+  document.querySelector('#profile-reset')?.addEventListener('click', onDelete)
+  document.querySelector('#profile-registered-list')?.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-profile-id]')
+    if (!button) return
+    selectedId = button.dataset.profileId || ''
+    enterRegistered(selectedId)
   })
-  document.querySelector('#profile-reset')?.addEventListener('click', onReset)
-  document.querySelector('#profile-registered')?.addEventListener('click', enterRegistered)
+  document.querySelector('#profile-anonymous')?.addEventListener('click', enterAnonymous)
+  document.querySelector('#profile-export')?.addEventListener('click', onExport)
+  document.querySelector('#profile-import')?.addEventListener('click', () => {
+    document.querySelector('#profile-import-file')?.click()
+  })
+  document.querySelector('#profile-import-file')?.addEventListener('change', onImport)
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return
     if (document.querySelector('#theme-dialog:not([hidden]), #test-summary:not([hidden])')) return
@@ -204,13 +276,15 @@ export function mountWelcome(options = {}) {
     if (isWelcomeOpen()) closeWelcome(true)
   })
   onLang(paint)
-  const saved = readProfile()
-  fillForm(saved)
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => {
+    const banner = document.querySelector('#welcome-banner')
+    if (banner) syncBannerMotion(banner)
+  })
+  clearForm()
   paint()
   syncWelcomeTop()
   window.addEventListener('resize', syncWelcomeTop)
-  if (saved) hooks.onApplyRole?.(saved.role)
-  if (localStorage.getItem(WELCOME.seenKey) !== '1') openWelcome('top')
+  openWelcome()
 }
 
 function syncWelcomeTop() {
@@ -278,30 +352,36 @@ function openProfile() {
   if (isWelcomeOpen()) closeWelcome(true)
   statusKey = ''
   statusError = false
-  fillForm(readProfile())
+  selectedId = sessionProfile()?.id || ''
+  clearForm()
   root.hidden = false
   syncCovered()
   paint()
   requestAnimationFrame(() => {
     root.scrollTop = 0
-    const entry = readProfile() ? '#profile-registered' : '#profile-name'
+    const entry = listProfiles().length ? '#profile-registered-list button' : '#profile-name'
     document.querySelector(entry)?.focus({ preventScroll: true })
   })
 }
 
-function enterRegistered() {
-  const profile = readProfile()
+function enterRegistered(id) {
+  const profile = activateProfile(id)
   if (!profile) return
-  fillForm(profile)
-  if ((profile.gender === 'boy' || profile.gender === 'girl') && readUserGender() !== profile.gender) {
-    writeUserGender(profile.gender)
-  }
+  selectedId = profile.id
+  syncSessionMode()
+  if (profile.gender === 'boy' || profile.gender === 'girl') writeUserGender(profile.gender)
   holdWelcome = true
   try {
     hooks.onApplyRole?.(profile.role)
   } finally {
     holdWelcome = false
   }
+  closeProfile()
+}
+
+function enterAnonymous() {
+  beginAnonymous()
+  syncSessionMode()
   closeProfile()
 }
 
@@ -328,18 +408,12 @@ function onTopbarClick(event) {
   if (isProfileOpen()) closeProfile()
 }
 
-function fillForm(profile) {
+function clearForm() {
   const form = document.querySelector('#welcome-profile')
   if (!form) return
-  form.elements.profileName.value = profile?.name || ''
-  form.elements.profileAge.value = profile?.age || ''
-  setRadio(form, 'profileGender', profile?.gender === 'boy' || profile?.gender === 'girl' ? profile.gender : '')
-}
-
-function syncSavedProfile(patch) {
-  const profile = readProfile()
-  if (!profile) return
-  localStorage.setItem(WELCOME.storageKey, JSON.stringify({ ...profile, ...patch }))
+  form.elements.profileName.value = ''
+  form.elements.profileAge.value = ''
+  setRadio(form, 'profileGender', '')
 }
 
 function setRadio(form, name, value) {
@@ -367,8 +441,13 @@ function onSave(event) {
   const role = document.querySelector('.roles .role.active')?.dataset.role === 'teacher' ? 'teacher' : 'child'
   const genderValue = form.querySelector('input[name="profileGender"]:checked')?.value || ''
   const gender = genderValue === 'boy' || genderValue === 'girl' ? genderValue : ''
-  const profile = { name, role, age: age == null ? '' : String(age), gender }
-  localStorage.setItem(WELCOME.storageKey, JSON.stringify(profile))
+  const profile = createProfile({ name, role, age: age == null ? '' : String(age), gender })
+  if (!profile) {
+    setStatus('needName', true)
+    return
+  }
+  selectedId = profile.id
+  syncSessionMode()
   if (gender) writeUserGender(gender)
   holdWelcome = true
   try {
@@ -376,22 +455,62 @@ function onSave(event) {
   } finally {
     holdWelcome = false
   }
+  clearForm()
   setStatus('saved', false)
   paint()
 }
 
-function onReset() {
-  if (!readProfile()) {
-    fillForm(null)
-    setStatus('cleared', false)
+function onDelete() {
+  const profiles = listProfiles()
+  const target = profiles.find((item) => item.id === selectedId) || sessionProfile()
+  if (!target) {
+    setStatus(profiles.length ? 'needPick' : 'cleared', Boolean(profiles.length))
     paint()
     return
   }
-  if (!window.confirm(copy().resetAsk)) return
-  localStorage.removeItem(WELCOME.storageKey)
-  fillForm(null)
+  const ask = copy().deleteAsk.replaceAll('{name}', target.name)
+  if (!window.confirm(ask)) return
+  deleteProfile(target.id)
+  if (selectedId === target.id) selectedId = ''
+  syncSessionMode()
+  clearForm()
   setStatus('cleared', false)
   paint()
+}
+
+function onExport() {
+  const blob = new Blob([exportProfiles()], { type: 'application/json' })
+  const link = document.createElement('a')
+  const stamp = new Date().toISOString().slice(0, 10)
+  link.href = URL.createObjectURL(blob)
+  link.download = `chesscoach-profiluri-${stamp}.json`
+  link.click()
+  URL.revokeObjectURL(link.href)
+  setStatus('exported', false)
+  paint()
+}
+
+function onImport(event) {
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  if (!file) return
+  const reader = new FileReader()
+  reader.addEventListener('load', () => {
+    try {
+      const count = importProfiles(String(reader.result || ''))
+      syncSessionMode()
+      statusKey = ''
+      paint()
+      const el = document.querySelector('#welcome-status')
+      if (el) {
+        el.textContent = copy().imported.replaceAll('{count}', String(count))
+        el.classList.remove('is-error')
+      }
+    } catch {
+      setStatus('importBad', true)
+    }
+  })
+  reader.readAsText(file)
 }
 
 function setStatus(key, isError) {
@@ -404,6 +523,7 @@ function setStatus(key, isError) {
 }
 
 function paint() {
+  syncSessionMode()
   const text = copy()
   document.querySelectorAll('[data-welcome-text]').forEach((el) => {
     const key = el.dataset.welcomeText
@@ -427,15 +547,31 @@ function paint() {
   }
   const banner = document.querySelector('#welcome-banner')
   if (banner) {
-    const url = welcomeBannerUrl()
-    if (banner.getAttribute('src') !== url) banner.setAttribute('src', url)
-    banner.alt = text.bannerAlt
+    const poster = welcomeBannerUrl()
+    const videoUrl = welcomeBannerVideoUrl()
+    if (banner instanceof HTMLVideoElement) {
+      if (banner.getAttribute('poster') !== poster) banner.setAttribute('poster', poster)
+      const source = banner.querySelector('source')
+      if (source && source.getAttribute('src') !== videoUrl) source.setAttribute('src', videoUrl)
+      const fallback = banner.querySelector('img')
+      if (fallback) {
+        if (fallback.getAttribute('src') !== poster) fallback.setAttribute('src', poster)
+        fallback.alt = text.bannerAlt
+      }
+      banner.setAttribute('aria-label', text.bannerAlt)
+      syncBannerMotion(banner)
+    } else {
+      if (banner.getAttribute('src') !== poster) banner.setAttribute('src', poster)
+      banner.alt = text.bannerAlt
+    }
   }
   document.querySelectorAll('.welcome-logo, .brand img').forEach((img) => {
     if (img.getAttribute('src') !== WELCOME.logo) img.setAttribute('src', WELCOME.logo)
   })
-  const saveBtn = document.querySelector('#profile-save')
-  if (saveBtn) saveBtn.textContent = readProfile() ? text.update : text.save
+  const deleteBtn = document.querySelector('#profile-reset')
+  if (deleteBtn) deleteBtn.hidden = !listProfiles().length
+  const anonymousBtn = document.querySelector('#profile-anonymous')
+  if (anonymousBtn) anonymousBtn.setAttribute('aria-label', `${text.anonymous}. ${text.anonymousHint}`)
   paintRegistered(text)
   paintCards(text)
   paintHello(text)
@@ -460,33 +596,45 @@ function paintCards(text) {
 }
 
 function paintRegistered(text) {
-  const button = document.querySelector('#profile-registered')
-  if (!button) return
-  const profile = readProfile()
-  const meta = document.querySelector('#profile-registered-meta')
-  button.hidden = !profile
-  if (!profile) {
-    if (meta) meta.textContent = ''
-    button.removeAttribute('aria-label')
-    return
+  const host = document.querySelector('#profile-registered-list')
+  const label = document.querySelector('#profile-registered-label')
+  if (!host) return
+  const profiles = listProfiles()
+  host.hidden = !profiles.length
+  if (label) label.hidden = !profiles.length
+  host.replaceChildren()
+  const activeId = sessionProfile()?.id || ''
+  for (const profile of profiles) {
+    const role = profile.role === 'teacher' ? text.teacher : text.child
+    const line = text.registeredMeta.replaceAll('{name}', profile.name).replaceAll('{role}', role)
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'profile-registered'
+    button.dataset.profileId = profile.id
+    if (profile.id === selectedId || profile.id === activeId) button.classList.add('is-selected')
+    const title = document.createElement('strong')
+    title.textContent = line
+    const hint = document.createElement('span')
+    hint.textContent = text.registeredEnter
+    button.append(title, hint)
+    button.setAttribute('aria-label', `${text.registered}. ${line}. ${text.registeredEnter}`)
+    host.append(button)
   }
-  const role = profile.role === 'teacher' ? text.teacher : text.child
-  const line = text.registeredMeta.replaceAll('{name}', profile.name).replaceAll('{role}', role)
-  if (meta) meta.textContent = line
-  button.setAttribute('aria-label', `${text.registered}. ${line}. ${text.registeredEnter}`)
 }
 
 function paintHello(text) {
-  const profile = readProfile()
-  const line = profile ? text.hello.replaceAll('{name}', profile.name) : ''
+  const profile = sessionMode === 'registered' ? readProfile() : null
+  const line = profile
+    ? text.hello.replaceAll('{name}', profile.name)
+    : (sessionMode === 'anonymous' ? text.anonymousBar : '')
   const hello = document.querySelector('#welcome-hello')
   const barHello = document.querySelector('#profile-hello')
   if (hello) {
     hello.hidden = !profile
-    hello.textContent = line
+    hello.textContent = profile ? line : ''
   }
   if (barHello) {
-    barHello.hidden = !profile
+    barHello.hidden = !line
     barHello.textContent = line
     barHello.title = line
   }

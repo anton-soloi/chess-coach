@@ -59,6 +59,9 @@ function authoredLeaf(item) {
     ancestors: Array.isArray(item.ancestors) ? item.ancestors : [],
     goal: item.goal === 'mate' || item.goal === 'advantage' ? item.goal : '',
     pgn: item.pgn || '',
+    section: item.section || '',
+    sectionId: item.sectionId || '',
+    difficulty: item.difficulty === 'easy' || item.difficulty === 'medium' || item.difficulty === 'hard' ? item.difficulty : '',
   }
   if (square) {
     return drill({
@@ -110,10 +113,79 @@ function graftSections(tree, sections) {
   }
 }
 
+function customSectionTitle(item) {
+  const section = String(item?.section || '').trim()
+  if (!section) return ''
+  const title = String(item?.title || '').trim()
+  const coded = item?.code && title ? `${item.code} · ${title}` : title
+  if (section === coded || section === title) return ''
+  return section
+}
+
+function bundleTitle(anchor, members) {
+  const labeled = [anchor, ...members].find((item) => String(item?.section || '').trim())
+  if (labeled) return String(labeled.section).trim()
+  const source = anchor || members[0] || {}
+  if (source.code && source.title) return `${source.code} · ${source.title}`
+  return source.title || source.code || 'Section'
+}
+
 function graftAuthored(tree, authored) {
+  const items = (Array.isArray(authored) ? authored : []).filter((item) => item?.id && item.fen && item.title)
+  const byId = new Map(items.map((item) => [item.id, item]))
+  const groups = new Map()
+  for (const item of items) {
+    const key = String(item.sectionId || '').trim()
+    if (!key || key === item.id) continue
+    if (!groups.has(key)) groups.set(key, [])
+    groups.get(key).push(item)
+  }
+  const bundled = new Set()
+  const folders = []
+  for (const [key, members] of groups) {
+    const anchor = byId.get(key)
+    const all = anchor ? [anchor, ...members.filter((item) => item.id !== anchor.id)] : members.slice()
+    if (all.length < 2) continue
+    for (const item of all) bundled.add(item.id)
+    const head = anchor || all[0]
+    folders.push({
+      parentId: head.parentId,
+      afterId: head.afterId || '',
+      node: {
+        id: `bundle-${key}`,
+        title: bundleTitle(head, all),
+        children: all.map(authoredLeaf),
+        authoredSection: true,
+        sectionId: key,
+        themePass: true,
+      },
+    })
+  }
+  for (const item of items) {
+    if (bundled.has(item.id)) continue
+    const custom = customSectionTitle(item)
+    const pointed = String(item.sectionId || '').trim()
+    if (!custom || (pointed && pointed !== item.id)) continue
+    bundled.add(item.id)
+    folders.push({
+      parentId: item.parentId,
+      afterId: item.afterId || '',
+      node: {
+        id: `bundle-${item.id}`,
+        title: custom,
+        children: [authoredLeaf(item)],
+        authoredSection: true,
+        sectionId: item.id,
+        themePass: true,
+      },
+    })
+  }
   const pending = []
-  for (const item of Array.isArray(authored) ? authored : []) {
-    if (!item?.id || !item.fen || !item.title) continue
+  for (const folder of folders) {
+    if (!insertLeaf(tree, folder.parentId, folder.afterId, folder.node)) pending.push(folder.node)
+  }
+  for (const item of items) {
+    if (bundled.has(item.id)) continue
     const leaf = authoredLeaf(item)
     if (!insertLeaf(tree, item.parentId, item.afterId, leaf)) pending.push(leaf)
   }
@@ -447,5 +519,34 @@ export function trainExerciseTree(apiItems = [], authored = [], sections = []) {
   ]
   graftSections(tree, sections)
   graftAuthored(tree, authored)
+  tagThemes(tree)
   return tree
+}
+
+const BROAD_THEMES = new Set(['check', 'mate', 'mate-2', 'mate-3', 'basic', 'advanced', 'pawn-endings', 'rook-endings', 'sacrifice', 'authored'])
+
+const THEME_LABEL = {
+  fork: 'Furculiță',
+  discovery: 'Șah prin descoperire',
+  overload: 'Piesă supraîncărcată',
+  deflection: 'Deflecție',
+  'active-king': 'Rege activ',
+  'rook-mate': 'Mat cu turnul',
+  'sac-h7': 'Sacrificiu',
+  'check-pawn': 'Șah cu pionul',
+  'check-knight': 'Șah cu calul',
+  'check-bishop': 'Șah cu nebunul',
+  'check-rook': 'Șah cu turnul',
+  'check-queen': 'Șah cu dama',
+}
+
+function tagThemes(nodes, parent) {
+  for (const node of nodes || []) {
+    if (node.children) tagThemes(node.children, node)
+    if (!node.fen && !node.exerciseId && !node.square && !node.correctMove && !node.choices) continue
+    if (node.themeId) continue
+    const group = parent && !parent.themePass && !BROAD_THEMES.has(parent.id) ? parent : null
+    node.themeId = group?.id || node.id || 'general'
+    node.themeLabel = THEME_LABEL[node.themeId] || group?.title || node.title || node.themeId
+  }
 }

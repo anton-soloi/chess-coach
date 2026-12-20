@@ -11,7 +11,7 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <button type="button" id="welcome-open" class="brand-logo" data-open-welcome="top" aria-controls="welcome" aria-expanded="false">
+      <button type="button" id="welcome-open" class="brand-logo" data-open-welcome="top" aria-controls="welcome" aria-expanded="true">
         <img src="assets/caissa-wisdom-logo.jpg" alt="CAÏSSA'S WISDOM" width="40" height="40" title="Bun venit" aria-label="Bun venit">
       </button>
     </div>
@@ -38,10 +38,13 @@
     <time id="study-clock" class="study-clock" data-i18n-aria="clock.label"></time>
   </header>
 
-  <div id="welcome" class="welcome" hidden>
+  <div id="welcome" class="welcome">
     <div class="welcome-sheet">
       <figure class="welcome-banner">
-        <img id="welcome-banner" alt="CAÏSSA’S WISDOM — călătoria în șah începe" src="assets/Ca%C3%AFssa%20Wisdom_%20Chess%20Journey%20Begins.png">
+        <video id="welcome-banner" autoplay loop muted playsinline preload="metadata" poster="assets/caissa-wisdom-banner.png" aria-label="CAÏSSA’S WISDOM — călătoria în șah începe">
+          <source src="assets/caissa-wisdom-banner.mp4" type="video/mp4">
+          <img alt="CAÏSSA’S WISDOM — călătoria în șah începe" src="assets/caissa-wisdom-banner.png">
+        </video>
       </figure>
       <button type="button" id="welcome-enter" class="welcome-enter" data-welcome-text="enter">Începem călătoria!</button>
       <p id="welcome-hello" class="welcome-hello" hidden></p>
@@ -53,13 +56,14 @@
     <form id="welcome-profile" class="welcome-profile">
       <img id="welcome-logo" class="welcome-logo" src="assets/caissa-wisdom-logo.jpg" width="76" height="76" alt="CAÏSSA'S WISDOM">
       <div class="welcome-profile-body">
-        <button type="button" id="profile-registered" class="profile-registered" hidden>
-          <strong data-welcome-text="registered">Profil înregistrat</strong>
-          <span id="profile-registered-meta"></span>
-          <span data-welcome-text="registeredEnter">Intră cu profilul și istoricul salvat.</span>
+        <p id="profile-registered-label" class="profile-registered-label" data-welcome-text="registered" hidden>Profil înregistrat</p>
+        <div id="profile-registered-list" class="profile-registered-list" hidden></div>
+        <button type="button" id="profile-anonymous" class="profile-anonymous">
+          <strong data-welcome-text="anonymous">Continuă ca anonim</strong>
+          <span data-welcome-text="anonymousHint">Intră fără nume. Profilul salvat și istoricul rămân.</span>
         </button>
         <h2 id="welcome-profile-title" data-welcome-text="profileTitle">Profil / Înregistrare</h2>
-        <p class="welcome-lead" data-welcome-text="profileLead">Opțional. Poți intra în aplicație fără profil și îl poți completa oricând.</p>
+        <p class="welcome-lead" data-welcome-text="profileLead">Profilul este opțional. Istoricul de exerciții rămâne, la intrarea anonimă și la ștergerea profilului.</p>
         <div class="welcome-fields">
           <label class="field" for="profile-name">
             <span data-welcome-text="name">Nume / poreclă</span>
@@ -84,10 +88,15 @@
             <img id="profile-avatar" class="welcome-avatar" alt="" hidden>
           </fieldset>
         </div>
-        <p class="welcome-role-hint" data-welcome-text="roleHint">Rolul se aplică imediat și rămâne în profilul salvat.</p>
+        <p class="welcome-role-hint" data-welcome-text="roleHint">Rolul ales se aplică imediat. Intră în profilul salvat doar la „Înregistrează profil”.</p>
         <div class="welcome-profile-actions">
-          <button type="submit" id="profile-save">Salvează profilul</button>
-          <button type="button" id="profile-reset" data-welcome-text="reset">Resetează profilul</button>
+          <button type="submit" id="profile-save" data-welcome-text="register">Înregistrează profil</button>
+          <button type="button" id="profile-reset" data-welcome-text="delete" hidden>Ștergere profil</button>
+        </div>
+        <div class="profile-backup">
+          <button type="button" id="profile-export" data-welcome-text="exportProfiles">Export profiluri (.json)</button>
+          <button type="button" id="profile-import" data-welcome-text="importProfiles">Import profiluri (.json)</button>
+          <input id="profile-import-file" type="file" accept="application/json,.json" hidden>
         </div>
         <p id="welcome-status" class="welcome-status" role="status"></p>
       </div>
@@ -102,6 +111,10 @@
         <button type="button" class="nav-item" data-home="train">
           <strong data-i18n="home.train">Train</strong>
           <span data-i18n="home.trainHint">Quest, puzzle, partidă clasică și tabla de șah.</span>
+        </button>
+        <button type="button" class="nav-item" data-open-concentric>
+          <strong data-i18n="home.curriculum">Curriculum</strong>
+          <span data-i18n="home.curriculumHint">Cercuri concentrice: teme, inele și progres.</span>
         </button>
         <button type="button" class="nav-item" data-home="analysis">
           <strong data-i18n="home.analysis">Măiestrie</strong>
@@ -134,6 +147,18 @@
         </button>
         <div class="submenu" id="exercise-menu">
           <button type="button" class="nav-item sub" id="new-exercise" hidden data-i18n="nav.newExercise">Exercițiu nou</button>
+          <button type="button" class="nav-item sub" data-open-concentric data-i18n="concentric.open">Harta curriculumului</button>
+          <div id="coach-remediation" class="coach-remediation" hidden>
+            <p id="coach-remediation-label" class="coach-remediation-label" data-i18n="coach.recommended">Exerciții recomandate</p>
+            <p id="coach-remediation-hint" class="coach-remediation-hint" data-i18n="coach.recommendedHint">Temele cu cele mai multe greșeli ale profilului activ.</p>
+            <div id="coach-remediation-list"></div>
+            <div id="puzzle-pool" class="puzzle-pool" hidden data-teacher-only="true">
+              <button type="button" id="puzzle-pool-toggle" class="puzzle-pool-toggle" aria-pressed="false" data-i18n="coach.extra">Diagrame suplimentare</button>
+              <p id="puzzle-pool-hint" class="puzzle-pool-hint" hidden></p>
+              <div id="puzzle-pool-list"></div>
+              <button type="button" id="puzzle-pool-more" class="puzzle-pool-more" hidden data-i18n="coach.extraMore">Alte diagrame</button>
+            </div>
+          </div>
           <div id="exercise-list"></div>
         </div>
       </div>
@@ -315,6 +340,22 @@
               <option value="examples" selected data-i18n="editor.examples">2. Exemple</option>
               <option value="practice" data-i18n="editor.practice">3. Antrenament</option>
               <option value="evaluation" data-i18n="editor.evaluation">4. Evaluare / Test</option>
+            </select>
+          </label>
+          <label class="field" id="ed-section-title-field" for="ed-section-title" hidden>
+            <span data-i18n="editor.sectionTitle">Titlul secțiunii</span>
+            <input id="ed-section-title" spellcheck="false">
+          </label>
+          <label class="field" id="ed-train-item-field" for="ed-train-item" hidden>
+            <span data-i18n="editor.exercises">Exerciții</span>
+            <select id="ed-train-item"></select>
+          </label>
+          <label class="field" id="ed-band-field" for="ed-band" hidden>
+            <span data-i18n="editor.difficulty">Dificultate</span>
+            <select id="ed-band">
+              <option value="easy" data-i18n="editor.easy">Easy</option>
+              <option value="medium" data-i18n="editor.medium">Medium</option>
+              <option value="hard" data-i18n="editor.hard">Hard</option>
             </select>
           </label>
           <label class="field" for="ed-title"><span data-i18n="teacher.title">Titlu</span>
@@ -596,6 +637,9 @@
     </aside>
     <section id="masters" class="masters"></section>
     <section id="levels" class="levels"></section>
+    <section id="concentric" class="concentric">
+      <div id="concentric-page" class="concentric-page"></div>
+    </section>
     <section id="home-menu" class="home-menu">
       <div class="home-page">
         <h2 data-i18n="home.title">Meniu</h2>
@@ -604,6 +648,10 @@
           <button type="button" class="home-card" data-home="train">
             <strong data-i18n="home.train">Train</strong>
             <span data-i18n="home.trainHint">Quest, puzzle, partidă clasică și tabla de șah.</span>
+          </button>
+          <button type="button" class="home-card" data-open-concentric>
+            <strong data-i18n="home.curriculum">Curriculum</strong>
+            <span data-i18n="home.curriculumHint">Cercuri concentrice: teme, inele și progres.</span>
           </button>
           <button type="button" class="home-card" data-home="analysis">
             <strong data-i18n="home.analysis">Măiestrie</strong>

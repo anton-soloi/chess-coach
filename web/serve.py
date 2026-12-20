@@ -117,6 +117,8 @@ class Handler(SimpleHTTPRequestHandler):
             return read_sections()
         if parts == ['api', 'train-sections'] and method == 'POST':
             return save_section(body)
+        if parts == ['api', 'train-section-title'] and method == 'POST':
+            return rename_train_section(body)
         if len(parts) == 3 and parts[:2] == ['api', 'train-sections'] and method == 'DELETE':
             return delete_section(parts[2])
         if parts == ['api', 'train-removed'] and method == 'GET':
@@ -252,12 +254,21 @@ def save_authored(body):
             record = {'id': ident, 'code': code}
             exercises.append(record)
         goal = clean_text(body.get('goal'), 16)
+        difficulty = clean_text(body.get('difficulty'), 16).lower()
+        if difficulty not in ('easy', 'medium', 'hard'):
+            difficulty = record.get('difficulty') if record.get('difficulty') in ('easy', 'medium', 'hard') else ''
+        if 'sectionId' in body:
+            section_id = clean_id(body.get('sectionId'))
+        else:
+            section_id = record.get('sectionId') or ''
         record.update({
             'parentId': clean_id(body.get('parentId')),
             'afterId': clean_id(body.get('afterId')),
             'ancestors': ancestors,
             'title': title,
             'section': clean_text(body.get('section'), 240),
+            'sectionId': section_id,
+            'difficulty': difficulty,
             'fen': fen,
             'prompt': clean_text(body.get('prompt'), 4000),
             'note': clean_text(body.get('note'), 4000),
@@ -324,6 +335,40 @@ def save_section(body):
         write_sections({'sections': sections})
         stored = dict(record)
     return {'section': stored, 'sections': sections}
+
+
+def rename_train_section(body):
+    if not isinstance(body, dict):
+        raise store.StoreError('Secțiunea trebuie să fie un obiect JSON.')
+    title = clean_text(body.get('title'), 240)
+    key = clean_id(body.get('id'))
+    if not title:
+        raise store.StoreError('Titlul secțiunii este obligatoriu.')
+    if not key:
+        raise store.StoreError('Secțiunea nu există.')
+    with _authored_lock:
+        authored = read_authored()
+        exercises = authored['exercises']
+        changed = False
+        for item in exercises:
+            if item.get('id') == key or item.get('sectionId') == key:
+                item['section'] = title
+                changed = True
+        if changed:
+            write_authored({'exercises': exercises})
+    with _sections_lock:
+        stored = read_sections()
+        sections = stored['sections']
+        renamed = False
+        for item in sections:
+            if item.get('id') == key:
+                item['title'] = title
+                renamed = True
+        if renamed:
+            write_sections({'sections': sections})
+    if not changed and not renamed:
+        raise store.StoreError('Secțiunea nu există.')
+    return {'exercises': exercises, 'sections': sections}
 
 
 def delete_section(section_id):
