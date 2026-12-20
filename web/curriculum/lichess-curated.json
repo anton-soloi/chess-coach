@@ -1,0 +1,260 @@
+{
+  "kind": "chesscoach-lichess-curated",
+  "version": 2,
+  "source": "lichess",
+  "generatedAt": "2026-11-28T11:13:00+00:00",
+  "definingProcedure": "Primul procedeu definitoriu este prima temă din themeMap ale cărei etichete Lichess sunt toate prezente. Etichetele acoperă poziția și continuarea mutărilor; celelalte procedee rămân în allThemes și nu deschid o a doua încadrare.",
+  "filters": {
+    "ratingMin": 1000,
+    "ratingMax": 1899,
+    "bandWidth": 100,
+    "densityBase": 100,
+    "densityStep": 10,
+    "densityFloor": 20
+  },
+  "layers": [
+    {
+      "band": "1000-1099",
+      "ratingMin": 1000,
+      "ratingMax": 1099,
+      "density": 100,
+      "count": 2,
+      "meanProcedures": 2.5,
+      "themes": {
+        "back-rank": 1,
+        "deflection": 1
+      }
+    },
+    {
+      "band": "1100-1199",
+      "ratingMin": 1100,
+      "ratingMax": 1199,
+      "density": 90,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1200-1299",
+      "ratingMin": 1200,
+      "ratingMax": 1299,
+      "density": 80,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1300-1399",
+      "ratingMin": 1300,
+      "ratingMax": 1399,
+      "density": 70,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1400-1499",
+      "ratingMin": 1400,
+      "ratingMax": 1499,
+      "density": 60,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1500-1599",
+      "ratingMin": 1500,
+      "ratingMax": 1599,
+      "density": 50,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1600-1699",
+      "ratingMin": 1600,
+      "ratingMax": 1699,
+      "density": 40,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1700-1799",
+      "ratingMin": 1700,
+      "ratingMax": 1799,
+      "density": 30,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    },
+    {
+      "band": "1800-1899",
+      "ratingMin": 1800,
+      "ratingMax": 1899,
+      "density": 20,
+      "count": 0,
+      "meanProcedures": 0,
+      "themes": {}
+    }
+  ],
+  "themeMap": [
+    {
+      "theme": "back-rank",
+      "label": "Back-Rank Mate",
+      "lichess": [
+        "backRankMate"
+      ]
+    },
+    {
+      "theme": "hook",
+      "label": "Hook Mate",
+      "lichess": [
+        "hookMate"
+      ]
+    },
+    {
+      "theme": "anastasia",
+      "label": "Anastasia's Mate",
+      "lichess": [
+        "anastasiaMate"
+      ]
+    },
+    {
+      "theme": "smothered",
+      "label": "Smothered Mate",
+      "lichess": [
+        "smotheredMate"
+      ]
+    },
+    {
+      "theme": "double-bishop",
+      "label": "Double Bishop Mate",
+      "lichess": [
+        "doubleBishopMate"
+      ]
+    },
+    {
+      "theme": "boden",
+      "label": "Boden's Mate",
+      "lichess": [
+        "bodenMate"
+      ]
+    },
+    {
+      "theme": "arabian",
+      "label": "Arabian Mate",
+      "lichess": [
+        "arabianMate"
+      ]
+    },
+    {
+      "theme": "dovetail",
+      "label": "Dovetail Mate",
+      "lichess": [
+        "dovetailMate"
+      ]
+    },
+    {
+      "theme": "opera",
+      "label": "Opera Mate",
+      "lichess": [
+        "operaMate"
+      ]
+    },
+    {
+      "theme": "epaulette",
+      "label": "Epaulette Mate",
+      "lichess": [
+        "epauletteMate"
+      ]
+    },
+    {
+      "theme": "fork",
+      "label": "Furculiță",
+      "lichess": [
+        "fork"
+      ]
+    },
+    {
+      "theme": "discovery",
+      "label": "Șah prin descoperire",
+      "lichess": [
+        "discoveredAttack"
+      ]
+    },
+    {
+      "theme": "deflection",
+      "label": "Deflecție",
+      "lichess": [
+        "deflection"
+      ]
+    },
+    {
+      "theme": "rook-mate",
+      "label": "Mat cu turnul",
+      "lichess": [
+        "mate",
+        "rookEndgame"
+      ]
+    },
+    {
+      "theme": "sac-h7",
+      "label": "Sacrificiu",
+      "lichess": [
+        "sacrifice"
+      ]
+    }
+  ],
+  "unmappedThemes": [
+    "blind-swine",
+    "balestra",
+    "corner",
+    "morphy",
+    "pillsbury",
+    "damiano",
+    "lolli",
+    "anderssen",
+    "cozio",
+    "swallow",
+    "pawn-mate",
+    "overload",
+    "active-king",
+    "check-pawn",
+    "check-knight",
+    "check-bishop",
+    "check-rook",
+    "check-queen"
+  ],
+  "puzzles": [
+    {
+      "id": "lichess-br-e",
+      "fen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "moves": "a7a5 d1d8",
+      "rating": 1040,
+      "band": "1000-1099",
+      "theme": "back-rank",
+      "label": "Back-Rank Mate",
+      "allThemes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "source": "lichess"
+    },
+    {
+      "id": "lichess-defl1",
+      "fen": "6k1/1q3ppp/8/8/8/8/Q7/6K1 b - - 0 1",
+      "moves": "h7h6 a2a8",
+      "rating": 1050,
+      "band": "1000-1099",
+      "theme": "deflection",
+      "label": "Deflecție",
+      "allThemes": [
+        "deflection",
+        "short"
+      ],
+      "source": "lichess"
+    }
+  ]
+}

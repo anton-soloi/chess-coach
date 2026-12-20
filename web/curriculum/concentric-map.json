@@ -1,0 +1,1016 @@
+{
+  "unlockRatio": 0.75,
+  "domains": [
+    {
+      "id": "tactics",
+      "title": { "ro": "Procedee tactice", "en": "Tactical motifs", "fr": "Procédés tactiques" },
+      "rings": [
+        {
+          "id": "bases",
+          "title": { "ro": "Baze", "en": "Foundations", "fr": "Bases" },
+          "nodes": [
+            {
+              "id": "back-rank",
+              "match": ["back-rank"],
+              "title": { "ro": "Mat pe ultima linie", "en": "Back-rank mate", "fr": "Mat sur la dernière rangée" },
+              "short": { "ro": "Ultima linie", "en": "Back rank", "fr": "Dernière rangée" },
+              "blurb": {
+                "ro": "Regele rămâne pe ultima linie, blocat de propriile piese, iar turnul sau dama dă mat pe linie.",
+                "en": "The king stays on the back rank, boxed in by its own pieces, and a rook or queen mates along the rank.",
+                "fr": "Le roi reste sur la dernière rangée, bloqué par ses propres pièces, et la tour ou la dame fait mat sur la rangée."
+              }
+            },
+            {
+              "id": "anastasia",
+              "match": ["anastasia"],
+              "title": { "ro": "Matul Anastasia", "en": "Anastasia's mate", "fr": "Mat d'Anastasie" },
+              "short": { "ro": "Anastasia", "en": "Anastasia", "fr": "Anastasie" },
+              "blurb": {
+                "ro": "Calul taie fuga, iar turnul sau dama dă mat pe marginea tablei.",
+                "en": "The knight takes away the flight square, and a rook or queen mates on the edge.",
+                "fr": "Le cavalier ôte la case de fuite, et la tour ou la dame fait mat au bord."
+              }
+            },
+            {
+              "id": "hook",
+              "match": ["hook"],
+              "title": { "ro": "Matul cârlig", "en": "Hook mate", "fr": "Mat du crochet" },
+              "short": { "ro": "Cârlig", "en": "Hook", "fr": "Crochet" },
+              "blurb": {
+                "ro": "Un pion și un cal țin regele, iar turnul închide matul pe margine.",
+                "en": "A pawn and a knight hold the king, and the rook closes the mate on the edge.",
+                "fr": "Un pion et un cavalier tiennent le roi, et la tour ferme le mat au bord."
+              }
+            },
+            {
+              "id": "smothered",
+              "match": ["smothered"],
+              "title": { "ro": "Mat sufocat", "en": "Smothered mate", "fr": "Mat étouffé" },
+              "short": { "ro": "Sufocat", "en": "Smothered", "fr": "Étouffé" },
+              "blurb": {
+                "ro": "Calul dă mat unui rege înconjurat de propriile piese, care nu-i lasă niciun câmp.",
+                "en": "The knight mates a king hemmed in by its own pieces, with no square left.",
+                "fr": "Le cavalier fait mat à un roi enfermé par ses propres pièces, sans case libre."
+              }
+            },
+            {
+              "id": "fork",
+              "match": ["fork"],
+              "title": { "ro": "Furculiță", "en": "Fork", "fr": "Fourchette" },
+              "short": { "ro": "Furculiță", "en": "Fork", "fr": "Fourchette" },
+              "blurb": {
+                "ro": "O singură piesă atacă două ținte deodată. Cea mai des întâlnită este furculița de cal.",
+                "en": "One piece attacks two targets at once. The knight fork is the usual first pattern.",
+                "fr": "Une seule pièce attaque deux cibles à la fois. La fourchette de cavalier est le premier schéma."
+              }
+            },
+            {
+              "id": "philidor",
+              "match": ["philidor"],
+              "title": { "ro": "Matul Philidor", "en": "Philidor's mate", "fr": "Mat de Philidor" },
+              "short": { "ro": "Philidor", "en": "Philidor", "fr": "Philidor" },
+              "blurb": {
+                "ro": "Dama și nebunul închid regele lângă margine. Exercițiile apar când tema este adăugată cu parentId philidor.",
+                "en": "Queen and bishop close the king against the edge. Exercises appear once the theme is added with parentId philidor.",
+                "fr": "La dame et le fou ferment le roi contre le bord. Les exercices apparaissent quand le thème est ajouté avec parentId philidor."
+              }
+            },
+            {
+              "id": "pin",
+              "match": ["pin", "legare"],
+              "title": { "ro": "Legare", "en": "Pin", "fr": "Clouage" },
+              "short": { "ro": "Legare", "en": "Pin", "fr": "Clouage" },
+              "blurb": {
+                "ro": "O piesă nu poate pleca fără să descopere o piesă mai valoroasă din spatele ei.",
+                "en": "A piece cannot move away without uncovering a more valuable piece behind it.",
+                "fr": "Une pièce ne peut pas partir sans découvrir une pièce plus précieuse derrière elle."
+              }
+            },
+            {
+              "id": "double-attack",
+              "match": ["double-attack"],
+              "title": { "ro": "Atac dublu", "en": "Double attack", "fr": "Double attaque" },
+              "short": { "ro": "Atac dublu", "en": "Double attack", "fr": "Double attaque" },
+              "blurb": {
+                "ro": "O mutare creează două amenințări deodată. Furculița rămâne un caz separat, deja prezent pe acest inel.",
+                "en": "One move creates two threats at once. The fork stays a separate theme on this ring.",
+                "fr": "Un coup crée deux menaces à la fois. La fourchette reste un thème à part sur cet anneau."
+              }
+            }
+          ]
+        },
+        {
+          "id": "combinations",
+          "title": { "ro": "Combinații", "en": "Combinations", "fr": "Combinaisons" },
+          "nodes": [
+            {
+              "id": "discovery",
+              "match": ["discovery"],
+              "title": { "ro": "Șah prin descoperire", "en": "Discovered check", "fr": "Échec à la découverte" },
+              "short": { "ro": "Descoperire", "en": "Discovery", "fr": "Découverte" },
+              "blurb": {
+                "ro": "Piesa din față pleacă, iar cea din spate dă șah sau câștigă.",
+                "en": "The front piece steps away, and the one behind gives check or wins material.",
+                "fr": "La pièce devant s'écarte, et celle derrière donne échec ou gagne du matériel."
+              }
+            },
+            {
+              "id": "double-check",
+              "match": ["double-check", "cx-097"],
+              "title": { "ro": "Dublu șah", "en": "Double check", "fr": "Double échec" },
+              "short": { "ro": "Dublu șah", "en": "Double check", "fr": "Double échec" },
+              "blurb": {
+                "ro": "Două piese dau șah deodată. Singura apărare este mutarea regelui.",
+                "en": "Two pieces give check at once. The only reply is a king move.",
+                "fr": "Deux pièces donnent échec en même temps. La seule défense est un coup de roi."
+              }
+            },
+            {
+              "id": "overload",
+              "match": ["overload"],
+              "title": { "ro": "Supraîncărcare", "en": "Overload", "fr": "Surcharge" },
+              "short": { "ro": "Supraîncărcare", "en": "Overload", "fr": "Surcharge" },
+              "blurb": {
+                "ro": "O piesă are două sarcini și nu le poate ține pe amândouă.",
+                "en": "One piece has two jobs and cannot keep both.",
+                "fr": "Une pièce a deux tâches et ne peut pas les tenir toutes les deux."
+              }
+            },
+            {
+              "id": "deflection",
+              "match": ["deflection"],
+              "title": { "ro": "Deflecție", "en": "Deflection", "fr": "Déviation" },
+              "short": { "ro": "Deflecție", "en": "Deflection", "fr": "Déviation" },
+              "blurb": {
+                "ro": "O piesă este atrasă de lângă câmpul sau piesa pe care o păzea.",
+                "en": "A piece is pulled away from the square or piece it was guarding.",
+                "fr": "Une pièce est attirée loin de la case ou de la pièce qu'elle gardait."
+              }
+            },
+            {
+              "id": "boden",
+              "match": ["boden"],
+              "title": { "ro": "Matul lui Boden", "en": "Boden's mate", "fr": "Mat de Boden" },
+              "short": { "ro": "Boden", "en": "Boden", "fr": "Boden" },
+              "blurb": {
+                "ro": "Doi nebuni dau mat pe diagonale încrucișate, de obicei unui rege rocat lung.",
+                "en": "Two bishops mate on crossing diagonals, usually against a queenside-castled king.",
+                "fr": "Deux fous font mat sur des diagonales croisées, souvent contre un roi qui a roqué côté dame."
+              }
+            },
+            {
+              "id": "arabian",
+              "match": ["arabian"],
+              "title": { "ro": "Matul arab", "en": "Arabian mate", "fr": "Mat arabe" },
+              "short": { "ro": "Arab", "en": "Arabian", "fr": "Arabe" },
+              "blurb": {
+                "ro": "Turnul dă mat în colț, iar calul acoperă câmpul de fugă de lângă rege.",
+                "en": "The rook mates in the corner, and the knight covers the king's flight square.",
+                "fr": "La tour fait mat dans le coin, et le cavalier couvre la case de fuite du roi."
+              }
+            },
+            {
+              "id": "pillsbury",
+              "match": ["pillsbury"],
+              "title": { "ro": "Matul lui Pillsbury", "en": "Pillsbury's mate", "fr": "Mat de Pillsbury" },
+              "short": { "ro": "Pillsbury", "en": "Pillsbury", "fr": "Pillsbury" },
+              "blurb": {
+                "ro": "Turnul intră pe linia a șaptea sau a opta, iar nebunul ține diagonala de lângă rege.",
+                "en": "The rook enters the seventh or eighth rank, and the bishop holds the diagonal beside the king.",
+                "fr": "La tour entre sur la septième ou la huitième rangée, et le fou tient la diagonale près du roi."
+              }
+            },
+            {
+              "id": "greco",
+              "match": ["greco", "section-001"],
+              "title": { "ro": "Matul Greco", "en": "Greco's mate", "fr": "Mat de Greco" },
+              "short": { "ro": "Greco", "en": "Greco", "fr": "Greco" },
+              "blurb": {
+                "ro": "Sacrificiul de damă sau de turn pe h7, urmat de matul nebunului și al turnului pe coloana h.",
+                "en": "The queen or rook sacrifice on h7, followed by the bishop and rook mate on the h-file.",
+                "fr": "Le sacrifice de dame ou de tour en h7, suivi du mat du fou et de la tour sur la colonne h."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": { "ro": "Măiestrie", "en": "Mastery", "fr": "Maîtrise" },
+          "nodes": [
+            {
+              "id": "morphy",
+              "match": ["morphy"],
+              "title": { "ro": "Matul lui Morphy", "en": "Morphy's mate", "fr": "Mat de Morphy" },
+              "short": { "ro": "Morphy", "en": "Morphy", "fr": "Morphy" },
+              "blurb": {
+                "ro": "Nebunul taie fuga pionului, iar turnul dă mat pe ultima linie.",
+                "en": "The bishop takes away the pawn's flight, and the rook mates on the back rank.",
+                "fr": "Le fou ôte la fuite du pion, et la tour fait mat sur la dernière rangée."
+              }
+            },
+            {
+              "id": "damiano",
+              "match": ["damiano"],
+              "title": { "ro": "Matul lui Damiano", "en": "Damiano's mate", "fr": "Mat de Damiano" },
+              "short": { "ro": "Damiano", "en": "Damiano", "fr": "Damiano" },
+              "blurb": {
+                "ro": "Dama dă mat pe margine, sprijinită de un pion care ține regele.",
+                "en": "The queen mates on the edge, supported by a pawn that holds the king.",
+                "fr": "La dame fait mat au bord, soutenue par un pion qui tient le roi."
+              }
+            },
+            {
+              "id": "balestra",
+              "match": ["balestra"],
+              "title": { "ro": "Matul Balestra", "en": "Balestra mate", "fr": "Mat Balestra" },
+              "short": { "ro": "Balestra", "en": "Balestra", "fr": "Balestra" },
+              "blurb": {
+                "ro": "Dama și nebunul cooperează pe diagonală și pe coloană ca să închidă regele.",
+                "en": "Queen and bishop work on the diagonal and the file to close the king.",
+                "fr": "La dame et le fou coopèrent sur la diagonale et la colonne pour fermer le roi."
+              }
+            },
+            {
+              "id": "blind-swine",
+              "match": ["blind-swine"],
+              "title": { "ro": "Matul celor doi turnuri", "en": "Blind swine mate", "fr": "Mat des deux tours" },
+              "short": { "ro": "Doi turnuri", "en": "Two rooks", "fr": "Deux tours" },
+              "blurb": {
+                "ro": "Doi turnuri pe linia a șaptea taie regele de restul tablei.",
+                "en": "Two rooks on the seventh rank cut the king off from the rest of the board.",
+                "fr": "Deux tours sur la septième rangée coupent le roi du reste de l'échiquier."
+              }
+            },
+            {
+              "id": "double-bishop",
+              "match": ["double-bishop"],
+              "title": { "ro": "Mat cu doi nebuni", "en": "Double bishop mate", "fr": "Mat des deux fous" },
+              "short": { "ro": "Doi nebuni", "en": "Two bishops", "fr": "Deux fous" },
+              "blurb": {
+                "ro": "Cei doi nebuni acoperă diagonalele de fugă, iar unul dintre ei dă mat.",
+                "en": "The two bishops cover the flight diagonals, and one of them gives mate.",
+                "fr": "Les deux fous couvrent les diagonales de fuite, et l'un d'eux fait mat."
+              }
+            },
+            {
+              "id": "lolli",
+              "match": ["lolli"],
+              "title": { "ro": "Matul lui Lolli", "en": "Lolli's mate", "fr": "Mat de Lolli" },
+              "short": { "ro": "Lolli", "en": "Lolli", "fr": "Lolli" },
+              "blurb": {
+                "ro": "Dama dă mat lipită de rege, iar nebunul o apără.",
+                "en": "The queen mates next to the king, and the bishop defends her.",
+                "fr": "La dame fait mat contre le roi, et le fou la défend."
+              }
+            },
+            {
+              "id": "opera",
+              "match": ["opera"],
+              "title": { "ro": "Matul Operei", "en": "Opera mate", "fr": "Mat de l'Opéra" },
+              "short": { "ro": "Opera", "en": "Opera", "fr": "Opéra" },
+              "blurb": {
+                "ro": "Turnul dă mat pe ultima linie, iar nebunul taie un câmp de fugă.",
+                "en": "The rook mates on the back rank, and the bishop takes away a flight square.",
+                "fr": "La tour fait mat sur la dernière rangée, et le fou ôte une case de fuite."
+              }
+            },
+            {
+              "id": "anderssen",
+              "match": ["anderssen"],
+              "title": { "ro": "Matul lui Anderssen", "en": "Anderssen's mate", "fr": "Mat d'Anderssen" },
+              "short": { "ro": "Anderssen", "en": "Anderssen", "fr": "Anderssen" },
+              "blurb": {
+                "ro": "Turnul dă mat sprijinit de un pion, de obicei în colț sau pe margine.",
+                "en": "The rook mates supported by a pawn, usually in the corner or on the edge.",
+                "fr": "La tour fait mat soutenue par un pion, en général dans le coin ou au bord."
+              }
+            },
+            {
+              "id": "epaulette",
+              "match": ["epaulette"],
+              "title": { "ro": "Matul epolet", "en": "Epaulette mate", "fr": "Mat des épaulettes" },
+              "short": { "ro": "Epolet", "en": "Epaulette", "fr": "Épaulettes" },
+              "blurb": {
+                "ro": "Dama dă mat din față, iar propriile piese ale regelui îi blochează fuga în lateral.",
+                "en": "The queen mates from the front, and the king's own pieces block the side flights.",
+                "fr": "La dame fait mat de face, et les propres pièces du roi bloquent les fuites latérales."
+              }
+            },
+            {
+              "id": "dovetail",
+              "match": ["dovetail"],
+              "title": { "ro": "Matul coadă de rândunică", "en": "Dovetail mate", "fr": "Mat en queue d'aronde" },
+              "short": { "ro": "Coadă", "en": "Dovetail", "fr": "Queue d'aronde" },
+              "blurb": {
+                "ro": "Dama dă mat de aproape, iar regele este strâns de propriii pioni.",
+                "en": "The queen mates from close range, and the king is cramped by its own pawns.",
+                "fr": "La dame fait mat de près, et le roi est serré par ses propres pions."
+              }
+            },
+            {
+              "id": "swallow",
+              "match": ["swallow"],
+              "title": { "ro": "Matul coadă de rândunică lungă", "en": "Swallow's tail mate", "fr": "Mat en queue d'hirondelle" },
+              "short": { "ro": "Rândunică", "en": "Swallow", "fr": "Hirondelle" },
+              "blurb": {
+                "ro": "Dama dă mat pe diagonală, cu regele prins între două piese proprii.",
+                "en": "The queen mates on the diagonal, with the king caught between two of its own pieces.",
+                "fr": "La dame fait mat en diagonale, le roi pris entre deux de ses propres pièces."
+              }
+            },
+            {
+              "id": "corner",
+              "match": ["corner"],
+              "title": { "ro": "Mat de colț", "en": "Corner mate", "fr": "Mat du coin" },
+              "short": { "ro": "Colț", "en": "Corner", "fr": "Coin" },
+              "blurb": {
+                "ro": "Regele este închis în colț de damă sau de turn, cu regele advers lângă el.",
+                "en": "The king is closed in the corner by a queen or rook, with the enemy king beside it.",
+                "fr": "Le roi est enfermé dans le coin par une dame ou une tour, avec le roi adverse à côté."
+              }
+            },
+            {
+              "id": "cozio",
+              "match": ["cozio"],
+              "title": { "ro": "Matul lui Cozio", "en": "Cozio's mate", "fr": "Mat de Cozio" },
+              "short": { "ro": "Cozio", "en": "Cozio", "fr": "Cozio" },
+              "blurb": {
+                "ro": "Dama dă mat pe margine, iar regele advers acoperă câmpul de lângă colț.",
+                "en": "The queen mates on the edge, and the enemy king covers the square beside the corner.",
+                "fr": "La dame fait mat au bord, et le roi adverse couvre la case près du coin."
+              }
+            },
+            {
+              "id": "pawn-mate",
+              "match": ["pawn-mate"],
+              "title": { "ro": "Mat cu pionul", "en": "Pawn mate", "fr": "Mat du pion" },
+              "short": { "ro": "Pion", "en": "Pawn", "fr": "Pion" },
+              "blurb": {
+                "ro": "Pionul dă mat, apărat de rege sau de o piesă grea.",
+                "en": "The pawn gives mate, defended by the king or a heavy piece.",
+                "fr": "Le pion fait mat, défendu par le roi ou une pièce lourde."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openings",
+      "title": { "ro": "Deschideri", "en": "Openings", "fr": "Ouvertures" },
+      "rings": [
+        {
+          "id": "bases",
+          "title": { "ro": "Generalități", "en": "Foundations", "fr": "Généralités" },
+          "nodes": [
+            {
+              "id": "italian",
+              "match": ["italian"],
+              "title": { "ro": "Deschiderea Italiană", "en": "Italian Game", "fr": "Partie italienne" },
+              "short": { "ro": "Italiană", "en": "Italian", "fr": "Italienne" },
+              "blurb": {
+                "ro": "1.e4 e5 2.Nf3 Nc6 3.Bc4. Ideile de bază apar când exercițiile au parentId italian.",
+                "en": "1.e4 e5 2.Nf3 Nc6 3.Bc4. The basic ideas appear when exercises use parentId italian.",
+                "fr": "1.e4 e5 2.Nf3 Nc6 3.Bc4. Les idées de base apparaissent quand les exercices ont parentId italian."
+              }
+            },
+            {
+              "id": "spanish",
+              "match": ["spanish", "ruy-lopez"],
+              "title": { "ro": "Deschiderea Spaniolă", "en": "Ruy Lopez", "fr": "Partie espagnole" },
+              "short": { "ro": "Spaniolă", "en": "Spanish", "fr": "Espagnole" },
+              "blurb": {
+                "ro": "3.Bb5 împotriva calului din c6. Exercițiile se leagă prin parentId spanish sau ruy-lopez.",
+                "en": "3.Bb5 against the knight on c6. Exercises attach through parentId spanish or ruy-lopez.",
+                "fr": "3.Bb5 contre le cavalier en c6. Les exercices se lient par parentId spanish ou ruy-lopez."
+              }
+            },
+            {
+              "id": "sicilian",
+              "match": ["sicilian"],
+              "title": { "ro": "Apărarea Siciliană", "en": "Sicilian Defence", "fr": "Défense sicilienne" },
+              "short": { "ro": "Siciliană", "en": "Sicilian", "fr": "Sicilienne" },
+              "blurb": {
+                "ro": "1.e4 c5. Structura și piesele de pe flancul damei sunt tema acestui nod.",
+                "en": "1.e4 c5. The structure and the queenside pieces are the theme of this point.",
+                "fr": "1.e4 c5. La structure et les pièces à l'aile dame sont le thème de ce point."
+              }
+            },
+            {
+              "id": "french",
+              "match": ["french"],
+              "title": { "ro": "Apărarea Franceză", "en": "French Defence", "fr": "Défense française" },
+              "short": { "ro": "Franceză", "en": "French", "fr": "Française" },
+              "blurb": {
+                "ro": "1.e4 e6. Lanțul de pioni și nebunul din c8 sunt ideile de urmărit.",
+                "en": "1.e4 e6. The pawn chain and the light-squared bishop are the ideas to follow.",
+                "fr": "1.e4 e6. La chaîne de pions et le fou de cases blanches sont les idées à suivre."
+              }
+            },
+            {
+              "id": "queens-gambit",
+              "match": ["queens-gambit", "queen-gambit"],
+              "title": { "ro": "Gambitul Damei", "en": "Queen's Gambit", "fr": "Gambit dame" },
+              "short": { "ro": "Gambitul Damei", "en": "Queen's Gambit", "fr": "Gambit dame" },
+              "blurb": {
+                "ro": "1.d4 d5 2.c4. Lupta pentru centru și pionul d5 sunt nucleul temei.",
+                "en": "1.d4 d5 2.c4. The fight for the centre and the d5-pawn are the core of the theme.",
+                "fr": "1.d4 d5 2.c4. La lutte pour le centre et le pion d5 sont le cœur du thème."
+              }
+            }
+          ]
+        },
+        {
+          "id": "deepening",
+          "title": { "ro": "Aprofundare", "en": "Deepening", "fr": "Approfondissement" },
+          "nodes": [
+            {
+              "id": "caro-kann",
+              "match": ["caro-kann"],
+              "title": { "ro": "Caro-Kann", "en": "Caro-Kann", "fr": "Caro-Kann" },
+              "short": { "ro": "Caro-Kann", "en": "Caro-Kann", "fr": "Caro-Kann" },
+              "blurb": {
+                "ro": "1.e4 c6. Structura solidă și eliberarea nebunului din c8.",
+                "en": "1.e4 c6. A solid structure and the development of the c8-bishop.",
+                "fr": "1.e4 c6. Une structure solide et le développement du fou c8."
+              }
+            },
+            {
+              "id": "english",
+              "match": ["english"],
+              "title": { "ro": "Deschiderea Engleză", "en": "English Opening", "fr": "Ouverture anglaise" },
+              "short": { "ro": "Engleză", "en": "English", "fr": "Anglaise" },
+              "blurb": {
+                "ro": "1.c4. Presiunea pe d5 și jocul pe flancuri, fără a ocupa centrul cu pionul damei.",
+                "en": "1.c4. Pressure on d5 and play on the flanks, without occupying the centre with the d-pawn.",
+                "fr": "1.c4. La pression sur d5 et le jeu sur les ailes, sans occuper le centre avec le pion d."
+              }
+            },
+            {
+              "id": "kings-indian",
+              "match": ["kings-indian"],
+              "title": { "ro": "Indiana Regelui", "en": "King's Indian", "fr": "Indienne du roi" },
+              "short": { "ro": "Indiana", "en": "King's Indian", "fr": "Indienne" },
+              "blurb": {
+                "ro": "Negrul lasă centrul albului, apoi contraatacă cu e5 sau c5 și f5.",
+                "en": "Black allows White's centre, then counterattacks with e5 or c5 and f5.",
+                "fr": "Les Noirs laissent le centre blanc, puis contre-attaquent par e5 ou c5 et f5."
+              }
+            },
+            {
+              "id": "scotch",
+              "match": ["scotch"],
+              "title": { "ro": "Partida Scoțiană", "en": "Scotch Game", "fr": "Partie écossaise" },
+              "short": { "ro": "Scoțiană", "en": "Scotch", "fr": "Écossaise" },
+              "blurb": {
+                "ro": "3.d4 deschide centrul devreme. Tema se leagă prin parentId scotch.",
+                "en": "3.d4 opens the centre early. The theme attaches through parentId scotch.",
+                "fr": "3.d4 ouvre le centre tôt. Le thème se lie par parentId scotch."
+              }
+            },
+            {
+              "id": "pirc",
+              "match": ["pirc"],
+              "title": { "ro": "Apărarea Pirc", "en": "Pirc Defence", "fr": "Défense Pirc" },
+              "short": { "ro": "Pirc", "en": "Pirc", "fr": "Pirc" },
+              "blurb": {
+                "ro": "Negrul se dezvoltă cu g6 și d6, apoi lovește centrul.",
+                "en": "Black develops with g6 and d6, then strikes at the centre.",
+                "fr": "Les Noirs se développent par g6 et d6, puis frappent le centre."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": { "ro": "Cazuri complexe", "en": "Complex cases", "fr": "Cas complexes" },
+          "nodes": [
+            {
+              "id": "najdorf",
+              "match": ["najdorf"],
+              "title": { "ro": "Varianta Najdorf", "en": "Najdorf Variation", "fr": "Variante Najdorf" },
+              "short": { "ro": "Najdorf", "en": "Najdorf", "fr": "Najdorf" },
+              "blurb": {
+                "ro": "Siciliana cu a6. Ideile de pe ambele flancuri cer un plan, nu doar mutări de deschidere.",
+                "en": "The Sicilian with a6. Ideas on both flanks need a plan, not only opening moves.",
+                "fr": "La Sicilienne avec a6. Les idées sur les deux ailes demandent un plan, pas seulement des coups d'ouverture."
+              }
+            },
+            {
+              "id": "dragon",
+              "match": ["dragon"],
+              "title": { "ro": "Varianta Dragon", "en": "Dragon Variation", "fr": "Variante du Dragon" },
+              "short": { "ro": "Dragon", "en": "Dragon", "fr": "Dragon" },
+              "blurb": {
+                "ro": "Nebunul din g7 și atacul opus: albul pe flancul regelui, negrul pe coloana c.",
+                "en": "The bishop on g7 and opposite attacks: White on the kingside, Black on the c-file.",
+                "fr": "Le fou en g7 et les attaques opposées : les Blancs à l'aile roi, les Noirs sur la colonne c."
+              }
+            },
+            {
+              "id": "marshall",
+              "match": ["marshall"],
+              "title": { "ro": "Atacul Marshall", "en": "Marshall Attack", "fr": "Attaque Marshall" },
+              "short": { "ro": "Marshall", "en": "Marshall", "fr": "Marshall" },
+              "blurb": {
+                "ro": "Gambitul de pion în Spaniolă, cu atac lung la regele alb.",
+                "en": "The pawn gambit in the Ruy Lopez, with a long attack on White's king.",
+                "fr": "Le gambit de pion dans l'Espagnole, avec une longue attaque sur le roi blanc."
+              }
+            },
+            {
+              "id": "benoni",
+              "match": ["benoni"],
+              "title": { "ro": "Benoni", "en": "Benoni", "fr": "Benoni" },
+              "short": { "ro": "Benoni", "en": "Benoni", "fr": "Benoni" },
+              "blurb": {
+                "ro": "Structura cu c5 și d6 împotriva pionului d5. Jocul este pe flancuri.",
+                "en": "The structure with c5 and d6 against the d5-pawn. Play is on the flanks.",
+                "fr": "La structure avec c5 et d6 contre le pion d5. Le jeu se fait sur les ailes."
+              }
+            },
+            {
+              "id": "grunfeld",
+              "match": ["grunfeld", "gruenfeld"],
+              "title": { "ro": "Grünfeld", "en": "Grünfeld", "fr": "Grünfeld" },
+              "short": { "ro": "Grünfeld", "en": "Grünfeld", "fr": "Grünfeld" },
+              "blurb": {
+                "ro": "Negrul lasă centrul de pioni al albului și îl atacă cu piese și cu c5.",
+                "en": "Black allows White's pawn centre and attacks it with pieces and c5.",
+                "fr": "Les Noirs laissent le centre de pions blanc et l'attaquent avec les pièces et c5."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "king-attack",
+      "title": { "ro": "Atacul la rege", "en": "King attack", "fr": "Attaque sur le roi" },
+      "rings": [
+        {
+          "id": "bases",
+          "title": { "ro": "Baze", "en": "Foundations", "fr": "Bases" },
+          "nodes": [
+            {
+              "id": "king-center",
+              "match": ["king-center"],
+              "title": { "ro": "Rege în centru", "en": "King in the centre", "fr": "Roi au centre" },
+              "short": { "ro": "Rege în centru", "en": "Central king", "fr": "Roi au centre" },
+              "blurb": {
+                "ro": "Regele neecrat stă pe e1 sau e8 în timp ce centrul se deschide.",
+                "en": "The uncastled king stays on e1 or e8 while the centre opens.",
+                "fr": "Le roi non roqué reste en e1 ou e8 pendant que le centre s'ouvre."
+              }
+            },
+            {
+              "id": "castle-short",
+              "match": ["castle-short", "o-o", "kingside-castle"],
+              "title": { "ro": "Rege rocat scurt 0-0", "en": "Kingside castle 0-0", "fr": "Petit roque 0-0" },
+              "short": { "ro": "Rocadă scurtă", "en": "Kingside", "fr": "Petit roque" },
+              "blurb": {
+                "ro": "Regele pe g1 sau g8, cu pionii f, g și h ca scut. Aici se învață atacul tipic pe acest flanc.",
+                "en": "The king on g1 or g8, with the f, g and h pawns as a shield. This is the typical attack on that wing.",
+                "fr": "Le roi en g1 ou g8, avec les pions f, g et h comme bouclier. Ici s'apprend l'attaque typique sur cette aile."
+              }
+            },
+            {
+              "id": "castle-long",
+              "match": ["castle-long", "o-o-o", "queenside-castle"],
+              "title": { "ro": "Rege rocat lung 0-0-0", "en": "Queenside castle 0-0-0", "fr": "Grand roque 0-0-0" },
+              "short": { "ro": "Rocadă lungă", "en": "Queenside", "fr": "Grand roque" },
+              "blurb": {
+                "ro": "Regele pe c1 sau c8. Coloanele a, b și c sunt căile obișnuite de atac.",
+                "en": "The king on c1 or c8. The a, b and c files are the usual paths of attack.",
+                "fr": "Le roi en c1 ou c8. Les colonnes a, b et c sont les voies d'attaque habituelles."
+              }
+            },
+            {
+              "id": "castle-weak",
+              "match": ["castle-weak"],
+              "title": { "ro": "Slăbirea rocadei", "en": "Weakened castle", "fr": "Roque affaibli" },
+              "short": { "ro": "Rocadă slăbită", "en": "Weak castle", "fr": "Roque faible" },
+              "blurb": {
+                "ro": "Pionii din fața regelui au înaintat sau au fost schimbați, și apar câmpuri slabe.",
+                "en": "The pawns in front of the king have moved or been traded, and weak squares appear.",
+                "fr": "Les pions devant le roi ont avancé ou ont été échangés, et des cases faibles apparaissent."
+              }
+            }
+          ]
+        },
+        {
+          "id": "combinations",
+          "title": { "ro": "Combinații", "en": "Combinations", "fr": "Combinaisons" },
+          "nodes": [
+            {
+              "id": "greek-gift",
+              "match": ["greek-gift"],
+              "title": { "ro": "Sacrificiul de nebun pe h7", "en": "Greek gift", "fr": "Cadeau grec" },
+              "short": { "ro": "Bxh7+", "en": "Greek gift", "fr": "Cadeau grec" },
+              "blurb": {
+                "ro": "Bxh7+ urmat de calul pe g5 și dama pe h5, când negrul nu poate răspunde liniștit.",
+                "en": "Bxh7+ followed by the knight to g5 and the queen to h5, when Black has no quiet reply.",
+                "fr": "Fxh7+ suivi du cavalier en g5 et de la dame en h5, quand les Noirs n'ont pas de réponse calme."
+              }
+            },
+            {
+              "id": "h-file",
+              "match": ["h-file"],
+              "title": { "ro": "Coloana h", "en": "The h-file", "fr": "La colonne h" },
+              "short": { "ro": "Coloana h", "en": "h-file", "fr": "Colonne h" },
+              "blurb": {
+                "ro": "Deschiderea coloanei h împotriva regelui rocat scurt.",
+                "en": "Opening the h-file against a kingside-castled king.",
+                "fr": "L'ouverture de la colonne h contre un roi qui a fait le petit roque."
+              }
+            },
+            {
+              "id": "pawn-storm",
+              "match": ["pawn-storm"],
+              "title": { "ro": "Furtună de pioni", "en": "Pawn storm", "fr": "Tempête de pions" },
+              "short": { "ro": "Furtună", "en": "Pawn storm", "fr": "Tempête" },
+              "blurb": {
+                "ro": "Pionii înaintează spre rocadă când regii sunt pe flancuri diferite.",
+                "en": "The pawns advance on the castle when the kings are on opposite wings.",
+                "fr": "Les pions avancent vers le roque quand les rois sont sur des ailes opposées."
+              }
+            },
+            {
+              "id": "sac-h7",
+              "match": ["sac-h7"],
+              "title": { "ro": "Sacrificiu pe h7", "en": "Sacrifice on h7", "fr": "Sacrifice en h7" },
+              "short": { "ro": "Sacrificiu h7", "en": "Sacrifice h7", "fr": "Sacrifice h7" },
+              "blurb": {
+                "ro": "Dama sau o altă piesă intră pe h7, lângă rege, ca să deschidă atacul.",
+                "en": "The queen or another piece enters on h7, next to the king, to open the attack.",
+                "fr": "La dame ou une autre pièce entre en h7, près du roi, pour ouvrir l'attaque."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": { "ro": "Măiestrie", "en": "Mastery", "fr": "Maîtrise" },
+          "nodes": [
+            {
+              "id": "opposite-castle",
+              "match": ["opposite-castle"],
+              "title": { "ro": "Rocade opuse", "en": "Opposite castles", "fr": "Roques opposés" },
+              "short": { "ro": "Rocade opuse", "en": "Opposite sides", "fr": "Roques opposés" },
+              "blurb": {
+                "ro": "Fiecare parte atacă regele celuilalt. Câștigă cine ajunge primul, nu cine strânge material.",
+                "en": "Each side attacks the other king. The one who arrives first wins, not the one who gathers material.",
+                "fr": "Chaque camp attaque le roi adverse. Gagne celui qui arrive le premier, pas celui qui ramasse du matériel."
+              }
+            },
+            {
+              "id": "king-hunt",
+              "match": ["king-hunt"],
+              "title": { "ro": "Vânătoarea regelui", "en": "King hunt", "fr": "Chasse au roi" },
+              "short": { "ro": "Vânătoare", "en": "King hunt", "fr": "Chasse au roi" },
+              "blurb": {
+                "ro": "Regele este scos în centrul tablei prin șahuri continue.",
+                "en": "The king is drawn into the centre by a series of checks.",
+                "fr": "Le roi est attiré au centre par une suite d'échecs."
+              }
+            },
+            {
+              "id": "mating-net",
+              "match": ["mating-net"],
+              "title": { "ro": "Plasa de mat", "en": "Mating net", "fr": "Filet de mat" },
+              "short": { "ro": "Plasă de mat", "en": "Mating net", "fr": "Filet de mat" },
+              "blurb": {
+                "ro": "Regele nu este încă în mat, dar fiecare fugă pierde. Tema se construiește mutare cu mutare.",
+                "en": "The king is not mated yet, but every flight loses. The net is built move by move.",
+                "fr": "Le roi n'est pas encore mat, mais chaque fuite perd. Le filet se construit coup après coup."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "middlegame",
+      "title": { "ro": "Jocul de mijloc", "en": "Middlegame", "fr": "Milieu de partie" },
+      "rings": [
+        {
+          "id": "bases",
+          "title": { "ro": "Generalități", "en": "Foundations", "fr": "Généralités" },
+          "nodes": [
+            {
+              "id": "pawn-structures",
+              "match": ["pawn-structures"],
+              "title": { "ro": "Structuri de pioni", "en": "Pawn structures", "fr": "Structures de pions" },
+              "short": { "ro": "Structuri", "en": "Structures", "fr": "Structures" },
+              "blurb": {
+                "ro": "Lanțuri, majorități și pioni izolați. Structura spune ce plan are sens.",
+                "en": "Chains, majorities and isolated pawns. The structure says which plan makes sense.",
+                "fr": "Chaînes, majorités et pions isolés. La structure dit quel plan a du sens."
+              }
+            },
+            {
+              "id": "open-files",
+              "match": ["open-files"],
+              "title": { "ro": "Coloane deschise", "en": "Open files", "fr": "Colonnes ouvertes" },
+              "short": { "ro": "Coloane", "en": "Open files", "fr": "Colonnes" },
+              "blurb": {
+                "ro": "Turnul caută coloana fără pioni, sau pe cea pe jumătate deschisă.",
+                "en": "The rook looks for the file with no pawns, or the half-open one.",
+                "fr": "La tour cherche la colonne sans pions, ou celle qui est demi-ouverte."
+              }
+            },
+            {
+              "id": "outposts",
+              "match": ["outposts"],
+              "title": { "ro": "Avanposturi", "en": "Outposts", "fr": "Avant-postes" },
+              "short": { "ro": "Avanposturi", "en": "Outposts", "fr": "Avant-postes" },
+              "blurb": {
+                "ro": "Un câmp în tabăra adversă, apărat de un pion și greu de alungat de un pion inamic.",
+                "en": "A square in the opponent's camp, defended by a pawn and hard for an enemy pawn to chase.",
+                "fr": "Une case dans le camp adverse, défendue par un pion et difficile à chasser par un pion ennemi."
+              }
+            },
+            {
+              "id": "piece-exchange",
+              "match": ["piece-exchange"],
+              "title": { "ro": "Schimbul de piese", "en": "Piece exchanges", "fr": "Échange de pièces" },
+              "short": { "ro": "Schimburi", "en": "Exchanges", "fr": "Échanges" },
+              "blurb": {
+                "ro": "Ce piesă se schimbă și ce piesă rămâne. Schimbul bun urmează planul, nu obiceiul.",
+                "en": "Which piece is traded and which stays. A good trade follows the plan, not a habit.",
+                "fr": "Quelle pièce s'échange et laquelle reste. Un bon échange suit le plan, pas l'habitude."
+              }
+            }
+          ]
+        },
+        {
+          "id": "deepening",
+          "title": { "ro": "Aprofundare", "en": "Deepening", "fr": "Approfondissement" },
+          "nodes": [
+            {
+              "id": "weak-squares",
+              "match": ["weak-squares"],
+              "title": { "ro": "Câmpuri slabe", "en": "Weak squares", "fr": "Cases faibles" },
+              "short": { "ro": "Câmpuri slabe", "en": "Weak squares", "fr": "Cases faibles" },
+              "blurb": {
+                "ro": "Un câmp care nu mai poate fi apărat de un pion devine casă pentru o piesă adversă.",
+                "en": "A square that can no longer be defended by a pawn becomes a home for an enemy piece.",
+                "fr": "Une case qui ne peut plus être défendue par un pion devient un domicile pour une pièce adverse."
+              }
+            },
+            {
+              "id": "prophylaxis",
+              "match": ["prophylaxis"],
+              "title": { "ro": "Profilaxie", "en": "Prophylaxis", "fr": "Prophylaxie" },
+              "short": { "ro": "Profilaxie", "en": "Prophylaxis", "fr": "Prophylaxie" },
+              "blurb": {
+                "ro": "Înainte de planul tău, oprești ideea adversarului.",
+                "en": "Before your own plan, you stop the opponent's idea.",
+                "fr": "Avant ton propre plan, tu arrêtes l'idée de l'adversaire."
+              }
+            },
+            {
+              "id": "plan",
+              "match": ["plan"],
+              "title": { "ro": "Planul", "en": "The plan", "fr": "Le plan" },
+              "short": { "ro": "Plan", "en": "Plan", "fr": "Plan" },
+              "blurb": {
+                "ro": "O serie de mutări cu același scop: coloană, avanpost sau majoritate.",
+                "en": "A series of moves with the same aim: a file, an outpost or a majority.",
+                "fr": "Une suite de coups avec le même but : une colonne, un avant-poste ou une majorité."
+              }
+            },
+            {
+              "id": "isolated-pawn",
+              "match": ["isolated-pawn"],
+              "title": { "ro": "Pion izolat", "en": "Isolated pawn", "fr": "Pion isolé" },
+              "short": { "ro": "Pion izolat", "en": "Isolated pawn", "fr": "Pion isolé" },
+              "blurb": {
+                "ro": "Pionul fără vecini pe coloanele alăturate. Activitate acum, slăbiciune mai târziu.",
+                "en": "A pawn with no neighbours on the adjacent files. Activity now, a weakness later.",
+                "fr": "Un pion sans voisins sur les colonnes voisines. De l'activité maintenant, une faiblesse plus tard."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": { "ro": "Cazuri complexe", "en": "Complex cases", "fr": "Cas complexes" },
+          "nodes": [
+            {
+              "id": "hanging-pawns",
+              "match": ["hanging-pawns"],
+              "title": { "ro": "Pioni suspendați", "en": "Hanging pawns", "fr": "Pions suspendus" },
+              "short": { "ro": "Suspendați", "en": "Hanging", "fr": "Suspendus" },
+              "blurb": {
+                "ro": "Doi pioni legați, pe c și d, fără pioni pe coloanele vecine. Trebuie împinși sau apărați.",
+                "en": "Two connected pawns, on c and d, with no pawns on the neighbouring files. They must be pushed or defended.",
+                "fr": "Deux pions liés, en c et d, sans pions sur les colonnes voisines. Il faut les pousser ou les défendre."
+              }
+            },
+            {
+              "id": "minority-attack",
+              "match": ["minority-attack"],
+              "title": { "ro": "Atacul minorității", "en": "Minority attack", "fr": "Attaque de minorité" },
+              "short": { "ro": "Minoritate", "en": "Minority", "fr": "Minorité" },
+              "blurb": {
+                "ro": "Mai puțini pioni atacă majoritatea adversă ca să lase un pion slab.",
+                "en": "Fewer pawns attack the enemy majority in order to leave a weak pawn.",
+                "fr": "Moins de pions attaquent la majorité adverse afin de laisser un pion faible."
+              }
+            },
+            {
+              "id": "good-bishop",
+              "match": ["good-bishop"],
+              "title": { "ro": "Nebun bun și nebun rău", "en": "Good and bad bishop", "fr": "Bon et mauvais fou" },
+              "short": { "ro": "Nebunul", "en": "The bishop", "fr": "Le fou" },
+              "blurb": {
+                "ro": "Nebunul bun lucrează pe culoarea cealaltă față de propriii pioni.",
+                "en": "The good bishop works on the colour opposite its own pawns.",
+                "fr": "Le bon fou travaille sur la couleur opposée à ses propres pions."
+              }
+            },
+            {
+              "id": "transformation",
+              "match": ["transformation"],
+              "title": { "ro": "Transformarea avantajului", "en": "Converting an advantage", "fr": "Transformation de l'avantage" },
+              "short": { "ro": "Transformare", "en": "Conversion", "fr": "Transformation" },
+              "blurb": {
+                "ro": "Atacul, perechea de nebuni sau pionul liber se schimbă în ceva care se poate ține până în final.",
+                "en": "The attack, the bishop pair or the passed pawn is turned into something that can be held into the ending.",
+                "fr": "L'attaque, la paire de fous ou le pion passé se change en quelque chose qui se tient jusqu'en finale."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endgames",
+      "title": { "ro": "Finaluri", "en": "Endgames", "fr": "Finales" },
+      "rings": [
+        {
+          "id": "bases",
+          "title": { "ro": "Baze", "en": "Foundations", "fr": "Bases" },
+          "nodes": [
+            {
+              "id": "pawn-end",
+              "match": ["pawn-endings", "active-king", "pawn-end"],
+              "title": { "ro": "Finaluri de pioni", "en": "Pawn endings", "fr": "Finales de pions" },
+              "short": { "ro": "Pioni", "en": "Pawns", "fr": "Pions" },
+              "blurb": {
+                "ro": "Regele devine piesă activă și însoțește pionul. Opoziția și pionul liber decid.",
+                "en": "The king becomes an active piece and escorts the pawn. Opposition and the passed pawn decide.",
+                "fr": "Le roi devient une pièce active et escorte le pion. L'opposition et le pion passé décident."
+              }
+            },
+            {
+              "id": "knight-end",
+              "match": ["knight-end", "knight-endings"],
+              "title": { "ro": "Finaluri de cal", "en": "Knight endings", "fr": "Finales de cavaliers" },
+              "short": { "ro": "Cal", "en": "Knight", "fr": "Cavalier" },
+              "blurb": {
+                "ro": "Calul are nevoie de avanposturi și de timp. Un pion izolat pe margine îl poate bloca.",
+                "en": "The knight needs outposts and time. An isolated pawn on the edge can block it.",
+                "fr": "Le cavalier a besoin d'avant-postes et de temps. Un pion isolé au bord peut le bloquer."
+              }
+            },
+            {
+              "id": "bishop-end",
+              "match": ["bishop-end", "bishop-endings"],
+              "title": { "ro": "Finaluri de nebun", "en": "Bishop endings", "fr": "Finales de fous" },
+              "short": { "ro": "Nebun", "en": "Bishop", "fr": "Fou" },
+              "blurb": {
+                "ro": "Culoarea nebunului spune ce pion poate fi oprit și care trece.",
+                "en": "The bishop's colour says which pawn can be stopped and which one passes.",
+                "fr": "La couleur du fou dit quel pion peut être arrêté et lequel passe."
+              }
+            },
+            {
+              "id": "rook-end",
+              "match": ["rook-endings", "rook-mate", "rook-end"],
+              "title": { "ro": "Finaluri de turn", "en": "Rook endings", "fr": "Finales de tours" },
+              "short": { "ro": "Turn", "en": "Rook", "fr": "Tour" },
+              "blurb": {
+                "ro": "Turnul activ stă în spatele pionului liber, al tău sau al adversarului.",
+                "en": "The active rook stands behind the passed pawn, yours or the opponent's.",
+                "fr": "La tour active se place derrière le pion passé, le tien ou celui de l'adversaire."
+              }
+            },
+            {
+              "id": "queen-end",
+              "match": ["queen-end", "queen-endings"],
+              "title": { "ro": "Finaluri de damă", "en": "Queen endings", "fr": "Finales de dames" },
+              "short": { "ro": "Damă", "en": "Queen", "fr": "Dame" },
+              "blurb": {
+                "ro": "Șahurile permanente și pionul liber departe de rege sunt cele două idei mari.",
+                "en": "Perpetual check and the passed pawn far from the king are the two large ideas.",
+                "fr": "L'échec perpétuel et le pion passé loin du roi sont les deux grandes idées."
+              }
+            }
+          ]
+        },
+        {
+          "id": "deepening",
+          "title": { "ro": "Aprofundare", "en": "Deepening", "fr": "Approfondissement" },
+          "nodes": [
+            {
+              "id": "opposition",
+              "match": ["opposition"],
+              "title": { "ro": "Opoziția", "en": "Opposition", "fr": "Opposition" },
+              "short": { "ro": "Opoziție", "en": "Opposition", "fr": "Opposition" },
+              "blurb": {
+                "ro": "Regii stau față în față, cu un număr impar de câmpuri între ei. Cine nu mută câștigă teren.",
+                "en": "The kings face each other with an odd number of squares between them. The side not to move gains ground.",
+                "fr": "Les rois se font face avec un nombre impair de cases entre eux. Celui qui ne joue pas gagne du terrain."
+              }
+            },
+            {
+              "id": "lucena",
+              "match": ["lucena"],
+              "title": { "ro": "Poziția Lucena", "en": "Lucena position", "fr": "Position de Lucena" },
+              "short": { "ro": "Lucena", "en": "Lucena", "fr": "Lucena" },
+              "blurb": {
+                "ro": "Turn și pion pe linia a șaptea, regele în fața pionului. Podul turnului scoate pionul.",
+                "en": "Rook and pawn on the seventh, the king in front of the pawn. The rook's bridge brings the pawn out.",
+                "fr": "Tour et pion sur la septième, le roi devant le pion. Le pont de la tour fait sortir le pion."
+              }
+            },
+            {
+              "id": "philidor-rook",
+              "match": ["philidor-rook"],
+              "title": { "ro": "Apărarea Philidor", "en": "Philidor rook defence", "fr": "Défense Philidor" },
+              "short": { "ro": "Philidor", "en": "Philidor", "fr": "Philidor" },
+              "blurb": {
+                "ro": "În finalul de turn și pion, apărătorul ține linia a șasea până când pionul înaintează.",
+                "en": "In the rook and pawn ending, the defender holds the sixth rank until the pawn steps forward.",
+                "fr": "Dans la finale tour et pion, le défenseur tient la sixième rangée jusqu'à ce que le pion avance."
+              }
+            },
+            {
+              "id": "passed-pawn",
+              "match": ["passed-pawn"],
+              "title": { "ro": "Pion liber", "en": "Passed pawn", "fr": "Pion passé" },
+              "short": { "ro": "Pion liber", "en": "Passed pawn", "fr": "Pion passé" },
+              "blurb": {
+                "ro": "Pionul care nu mai întâlnește un pion advers pe drumul spre promovare.",
+                "en": "The pawn that meets no enemy pawn on its way to promotion.",
+                "fr": "Le pion qui ne rencontre plus de pion adverse sur le chemin de la promotion."
+              }
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": { "ro": "Măiestrie", "en": "Mastery", "fr": "Maîtrise" },
+          "nodes": [
+            {
+              "id": "fortress",
+              "match": ["fortress"],
+              "title": { "ro": "Fortăreața", "en": "Fortress", "fr": "Forteresse" },
+              "short": { "ro": "Fortăreață", "en": "Fortress", "fr": "Forteresse" },
+              "blurb": {
+                "ro": "Partea mai slabă ține remiza pentru că adversarul nu poate intra.",
+                "en": "The weaker side holds the draw because the opponent cannot break in.",
+                "fr": "Le camp le plus faible tient la nulle parce que l'adversaire ne peut pas entrer."
+              }
+            },
+            {
+              "id": "zugzwang",
+              "match": ["zugzwang"],
+              "title": { "ro": "Zugzwang", "en": "Zugzwang", "fr": "Zugzwang" },
+              "short": { "ro": "Zugzwang", "en": "Zugzwang", "fr": "Zugzwang" },
+              "blurb": {
+                "ro": "Orice mutare strică poziția. În final, a fi la mutare poate fi un dezavantaj.",
+                "en": "Any move spoils the position. In an ending, having to move can be a disadvantage.",
+                "fr": "Tout coup gâte la position. En finale, devoir jouer peut être un désavantage."
+              }
+            },
+            {
+              "id": "rook-activity",
+              "match": ["rook-activity"],
+              "title": { "ro": "Activitatea turnului", "en": "Rook activity", "fr": "Activité de la tour" },
+              "short": { "ro": "Turn activ", "en": "Active rook", "fr": "Tour active" },
+              "blurb": {
+                "ro": "Turnul pe linia a șaptea sau în spatele pionului liber valorează mai mult decât un pion.",
+                "en": "A rook on the seventh rank or behind the passed pawn is worth more than a pawn.",
+                "fr": "Une tour sur la septième rangée ou derrière le pion passé vaut plus qu'un pion."
+              }
+            },
+            {
+              "id": "queen-vs-pawn",
+              "match": ["queen-vs-pawn"],
+              "title": { "ro": "Damă contra pion", "en": "Queen versus pawn", "fr": "Dame contre pion" },
+              "short": { "ro": "Damă contra pion", "en": "Queen vs pawn", "fr": "Dame contre pion" },
+              "blurb": {
+                "ro": "Pionul de pe penultima linie, pe coloana a, c, f sau h, poate ține remiza dacă regele stă lângă el.",
+                "en": "A pawn on the seventh, on the a, c, f or h file, can hold the draw if its king stands beside it.",
+                "fr": "Un pion sur l'avant-dernière rangée, sur la colonne a, c, f ou h, peut tenir la nulle si son roi est à côté."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
