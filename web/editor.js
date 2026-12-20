@@ -44,6 +44,7 @@ let trainNav = false
 let trainOutline = null
 let trainSelectionId = ''
 let trainAfterId = ''
+let shownSectionTitleFor = ''
 
 const TRAIN_DRILL_KEY = 'chesscoach.trainDrills'
 
@@ -458,11 +459,7 @@ function pinSelect(select, value, label) {
 function applyDrillTitle(title) {
   if (!boundDrill?.code) return
   const name = String(title || '').trim()
-  boundDrill.section = name ? `${boundDrill.code} · ${name}` : (boundDrill.section || boundDrill.code)
-  const section = document.querySelector('#ed-section')
-  const option = [...(section?.options || [])].find((item) => item.value === boundDrill.id)
-  if (option) option.textContent = boundDrill.section
-  showBoundDrillList(boundDrill.section)
+  refreshTrainExerciseChoices()
   hooks.renameTrainDrill?.({
     id: boundDrill.id,
     code: boundDrill.code,
@@ -508,7 +505,7 @@ function clickSquare(value) {
 }
 
 function commitBoundDrill() {
-  if (!boundDrill?.code) return null
+  if (!boundDrill?.code || boundDrill.external) return null
   const form = readForm()
   const move = String(form.move || '').trim()
   const square = clickSquare(move) ? move.toLowerCase() : ''
@@ -524,7 +521,12 @@ function commitBoundDrill() {
     square,
     level: boundDrill.level,
     chapter: boundDrill.chapter,
-    section: form.title ? `${boundDrill.code} · ${form.title}` : (boundDrill.section || boundDrill.code),
+    section: readSectionTitle() || (boundDrill.sectionId
+      ? (boundDrill.section || '')
+      : (form.title ? `${boundDrill.code} · ${form.title}` : (boundDrill.section || boundDrill.code))),
+    sectionId: boundDrill.sectionId || '',
+    difficulty: readTrainDifficulty(),
+    annotations: clone(notes),
   }
   const store = readTrainStore()
   store[record.code] = record
@@ -535,13 +537,13 @@ function commitBoundDrill() {
 }
 
 export function saveBoundTrainDrill(options = {}) {
-  if (!boundDrill) return null
+  if (!boundDrill || boundDrill.external) return null
   const record = commitBoundDrill()
   if (boundDrill.authored && hooks.saveAuthoredExercise) {
     hooks.saveAuthoredExercise(authoredPayload(record)).then((saved) => {
       hooks.onTrainDrillSaved?.(record)
       hooks.onAuthoredSaved?.(saved || record)
-      showBoundDrillList(record.section || saved?.title || record.title || record.code)
+      refreshTrainExerciseChoices()
       if (!options.quiet) {
         hooks.status?.(t('editor.menuSaved'))
         showToast(t('editor.updated', { name: saved?.title || record.title || record.code }))
@@ -560,20 +562,55 @@ export function saveBoundTrainDrill(options = {}) {
   return record
 }
 
+function clearTrainForm() {
+  const form = document.querySelector('#curriculum-editor')
+  if (!form) return
+  const titleField = form.querySelector('#ed-title')
+  const text = form.querySelector('#ed-text')
+  const noteField = form.querySelector('#ed-note')
+  const moveField = form.querySelector('#ed-move')
+  const pgnField = form.querySelector('#ed-pgn')
+  if (titleField) titleField.value = ''
+  if (text) text.value = ''
+  if (noteField) noteField.value = ''
+  if (moveField) moveField.value = ''
+  if (pgnField) pgnField.value = ''
+  showEngineGoal('')
+  setPgnOpen(false)
+  loadNotes(null)
+  writeFen(EMPTY)
+  resetBuilderLine(EMPTY)
+  setEntryOpen(true)
+  writeTrainDifficulty('easy')
+  showBoundDrillList(t('editor.newExercise'))
+  const lesson = document.querySelector('#lesson')
+  if (lesson) lesson.textContent = ''
+}
+
+export function prepareNewTrainExercise(options = {}) {
+  if (!trainNav) return
+  if (options.save && boundDrill && !creating && !boundDrill.external) commitBoundDrill()
+  releaseTrainBinding()
+  creating = true
+  authoringTrain = placementFromSelects()
+  clearTrainForm()
+}
+
 export function seedTeacherDrill(drill) {
   if (!active || !drill) return null
   const form = document.querySelector('#curriculum-editor')
   if (!form) return null
   const nextCode = drill.code || drill.id
-  if (boundDrill?.code && boundDrill.code !== nextCode) commitBoundDrill()
+  if (boundDrill?.code && boundDrill.code !== nextCode && !boundDrill.external && !creating) commitBoundDrill()
   rememberSectionOptions()
-  const saved = trainDrillRecord(nextCode)
+  const saved = drill.external ? null : trainDrillRecord(nextCode)
   const record = saved?.code && saved.code !== nextCode ? null : saved
-  const prompt = record?.prompt || drill.prompt || ''
-  const title = record?.title || drill.title || ''
-  const note = record?.title ? (record.note || '') : (record?.note && record.note !== drill.title ? record.note : '')
-  const move = record?.move || drill.move || ''
-  const storedFen = record?.fen || drill.fen
+  const hasRecord = Boolean(record)
+  const prompt = hasRecord ? String(record.prompt || '') : (drill.prompt || '')
+  const title = hasRecord ? String(record.title || drill.title || '') : (drill.title || '')
+  const note = hasRecord ? String(record.note || '') : ''
+  const move = hasRecord ? String(record.move || '') : (drill.move || '')
+  const storedFen = hasRecord && record.fen ? record.fen : drill.fen
   const fen = clickSquare(move) ? storedFen : fenAlignedToMove(storedFen, move)
   const pgn = record?.pgn || ''
   const moveField = form.querySelector('#ed-move')
@@ -587,15 +624,19 @@ export function seedTeacherDrill(drill) {
     level: drill.level || '',
     chapter: drill.chapter || '',
     section: drill.section || '',
+    sectionId: drill.sectionId || '',
+    difficulty: drill.difficulty || '',
     parentId: drill.parentId || '',
     afterId: drill.authored ? (drill.afterId || '') : (drill.afterId || drill.id || ''),
     ancestors: Array.isArray(drill.ancestors) ? drill.ancestors : [],
-    authored: Boolean(drill.authored),
+    authored: drill.external ? false : Boolean(drill.authored),
+    external: Boolean(drill.external),
     goal: drill.goal === 'mate' || drill.goal === 'advantage'
       ? drill.goal
       : (record?.goal === 'mate' || record?.goal === 'advantage' ? record.goal : ''),
   }
   creating = false
+  writeTrainDifficulty(drill.difficulty || record?.difficulty || '')
   showBoundDrillList(drill.section || boundDrill.code)
   hooks.showTrainHierarchy?.(drill.id)
   const text = form.querySelector('#ed-text')
@@ -610,6 +651,7 @@ export function seedTeacherDrill(drill) {
     if (field) field.readOnly = false
   }
   setEntryOpen(true)
+  loadNotes(record?.annotations)
   writeFen(fen)
   resetBuilderLine(fen)
   if (moveField) moveField.value = move
@@ -636,6 +678,7 @@ export function resumeTeacherEditor() {
 export function closeTeacherEditor() {
   releaseTrainBinding()
   active = false
+  paintTrainAuthoring(false)
   grab = null
   const form = document.querySelector('#curriculum-editor')
   const bar = document.querySelector('#fen-bar')
@@ -703,6 +746,7 @@ export function bindTeacherEditor() {
     fillItems()
     loadItem()
     revealCurrentEntry()
+    hooks.markLesson?.(subId)
   })
   form.querySelector('#ed-section').addEventListener('change', () => {
     if (editorNavLock) return
@@ -718,6 +762,19 @@ export function bindTeacherEditor() {
     fillItems()
     loadItem()
     revealCurrentEntry()
+  })
+  form.querySelector('#ed-train-item')?.addEventListener('change', () => {
+    if (editorNavLock) return
+    const value = form.querySelector('#ed-train-item').value
+    if (!value || value === 'new') {
+      const sectionValue = form.querySelector('#ed-section')?.value || ''
+      const picked = sectionValue ? findOutline(trainOutline, sectionValue) : null
+      clearTrainForm()
+      if (picked && (picked.drill || picked.authoredSection)) aimNewExercise(picked)
+      else prepareNewTrainExercise()
+      return
+    }
+    hooks.focusTrainDrill?.(value)
   })
   form.querySelector('#ed-item').addEventListener('change', () => {
     if (boundDrill || editorNavLock) return
@@ -753,6 +810,9 @@ export function bindTeacherEditor() {
   form.querySelector('#ed-title').addEventListener('input', () => {
     if (!boundDrill) return
     applyDrillTitle(form.querySelector('#ed-title').value)
+  })
+  form.querySelector('#ed-section-title')?.addEventListener('input', () => {
+    applySectionTitle(form.querySelector('#ed-section-title').value)
   })
   form.querySelector('#ed-record').addEventListener('click', toggleRecording)
   form.querySelector('#ed-move').addEventListener('input', () => {
@@ -1064,19 +1124,25 @@ function sectionChoices(parent) {
   const children = parent?.children || []
   const groups = children.filter((child) => !child.drill)
   const drills = children.filter((child) => child.drill)
+  const selected = document.querySelector('#ed-section')?.value || ''
+  const typed = readSectionTitle()
+  const labelFor = (id, fallback) => (id === selected && typed ? typed : fallback)
   if (groups.length && !drills.length) {
     return [
       { value: '', label: t('editor.chooseSection') },
-      ...groups.map((group) => ({ value: group.id, label: group.title })),
+      ...groups.map((group) => ({ value: group.id, label: labelFor(group.id, group.title) })),
       { value: 'new-section', label: t('editor.newSection') },
     ]
   }
+  const folders = groups.filter((group) => group.authoredSection)
   return [
+    ...folders.map((group) => ({ value: group.id, label: labelFor(group.id, group.title) })),
     ...drills.map((drill) => {
       const title = trainDrillRecord(drill.code || drill.id)?.title || drill.title
+      const fallback = drill.section || (drill.code ? `${drill.code} · ${title}` : title)
       return {
         value: drill.id,
-        label: drill.code ? `${drill.code} · ${title}` : title,
+        label: labelFor(drill.id, fallback),
       }
     }),
     { value: 'new', label: t('editor.newExercise') },
@@ -1108,14 +1174,14 @@ export function syncTrainHierarchy(outline, selectedId) {
     replaceSelect(form.querySelector('#ed-level'), outline.map((node) => ({ value: node.id, label: node.title })), level.id)
     replaceSelect(form.querySelector('#ed-sub'), chapterChoices(level), chapter.id)
     const parent = findOutline(outline, chapter.id) || level
-    const inside = !drill && boundDrill?.id && (boundDrill.parentId === parent.id || (parent.children || []).some((child) => child.id === boundDrill.id))
-    if (inside) trainAfterId = boundDrill.id
-    const sectionValue = authored ? authored.id : (drill ? drill.id : (inside ? boundDrill.id : 'new'))
+    const sectionValue = authored ? authored.id : (drill ? drill.id : 'new')
     replaceSelect(form.querySelector('#ed-section'), sectionChoices(parent), sectionValue)
   } finally {
     editorNavLock = false
   }
   syncEngineProbe()
+  refreshTrainExerciseChoices()
+  syncSectionTitleField()
   return true
 }
 
@@ -1123,6 +1189,183 @@ export function relabelTrainHierarchy(outline) {
   if (!trainNav || !trainSelectionId) return
   if (Array.isArray(outline)) trainOutline = outline
   syncTrainHierarchy(trainOutline, trainSelectionId)
+}
+
+function difficultyLabel(value) {
+  if (value === 'easy' || value === 'medium' || value === 'hard') return t(`editor.${value}`)
+  return ''
+}
+
+function readTrainDifficulty() {
+  const value = document.querySelector('#ed-band')?.value || 'easy'
+  return value === 'medium' || value === 'hard' ? value : 'easy'
+}
+
+function writeTrainDifficulty(value) {
+  const select = document.querySelector('#ed-band')
+  if (!select) return
+  select.value = value === 'medium' || value === 'hard' ? value : 'easy'
+}
+
+function paintTrainAuthoring(on) {
+  const itemField = document.querySelector('#ed-train-item-field')
+  const bandField = document.querySelector('#ed-band-field')
+  if (itemField) itemField.hidden = !on
+  if (bandField) bandField.hidden = !on
+  if (!on) {
+    const sectionTitle = document.querySelector('#ed-section-title-field')
+    if (sectionTitle) sectionTitle.hidden = true
+    shownSectionTitleFor = ''
+  }
+}
+
+function readSectionTitle() {
+  const field = document.querySelector('#ed-section-title')
+  const wrap = document.querySelector('#ed-section-title-field')
+  if (!field || wrap?.hidden) return ''
+  return field.value.trim()
+}
+
+function writeSectionTitle(value) {
+  const field = document.querySelector('#ed-section-title')
+  if (field) field.value = value || ''
+}
+
+function sectionLabelFor(id) {
+  const node = id ? findOutline(trainOutline, id) : null
+  if (node?.section) return node.section
+  if (node && !node.drill) return node.title || ''
+  if (node?.drill) {
+    const title = trainDrillRecord(node.code || node.id)?.title || node.title || ''
+    return node.code ? `${node.code} · ${title}` : title
+  }
+  const option = [...(document.querySelector('#ed-section')?.options || [])].find((item) => item.value === id)
+  return option?.textContent || ''
+}
+
+function syncSectionTitleField() {
+  const value = document.querySelector('#ed-section')?.value || ''
+  const wrap = document.querySelector('#ed-section-title-field')
+  const show = Boolean(trainNav && active && value && value !== 'new')
+  if (wrap) wrap.hidden = !show
+  if (!show) return
+  if (shownSectionTitleFor === value) return
+  shownSectionTitleFor = value
+  writeSectionTitle(value === 'new-section' ? '' : sectionLabelFor(value))
+}
+
+function applySectionTitle(title) {
+  const name = String(title || '').trim()
+  if (!name) return
+  const select = document.querySelector('#ed-section')
+  const option = select?.selectedOptions?.[0]
+  if (option && option.value && option.value !== 'new' && option.value !== 'new-section') option.textContent = name
+  if (boundDrill) boundDrill.section = name
+  if (authoringTrain) authoringTrain.section = name
+  const id = select?.value || ''
+  const node = id ? findOutline(trainOutline, id) : null
+  const groupId = node?.authoredSection ? node.id : (node?.sectionId ? `bundle-${node.sectionId}` : '')
+  const group = groupId ? document.querySelector(`[data-exercise-group="${CSS.escape(groupId)}"] strong`) : null
+  if (group) group.textContent = name
+}
+
+function sectionRenameKey() {
+  const value = document.querySelector('#ed-section')?.value || ''
+  if (!value || value === 'new' || value === 'new-section') return ''
+  const node = findOutline(trainOutline, value)
+  return node?.sectionId || value
+}
+
+async function persistSectionTitle() {
+  if (!trainNav || !hooks.renameTrainSection) return
+  const key = sectionRenameKey()
+  const title = readSectionTitle()
+  if (!key || !title) return
+  const value = document.querySelector('#ed-section')?.value || ''
+  if (title === sectionLabelFor(value)) return
+  await hooks.renameTrainSection({ id: key, title })
+  shownSectionTitleFor = ''
+  syncSectionTitleField()
+}
+
+function memberLabel(drill) {
+  const title = trainDrillRecord(drill.code || drill.id)?.title || drill.title || drill.code || drill.id
+  const head = drill.code ? `${drill.code} · ${title}` : title
+  const level = difficultyLabel(drill.difficulty)
+  return level ? `${head} · ${level}` : head
+}
+
+function sectionMembers(node) {
+  if (!node) return []
+  if (node.drill) return [node]
+  return (node.children || []).filter((child) => child.drill)
+}
+
+function refreshTrainExerciseChoices() {
+  const on = Boolean(trainNav && active)
+  paintTrainAuthoring(on)
+  syncSectionTitleField()
+  if (!on) return
+  const sectionValue = document.querySelector('#ed-section')?.value || ''
+  const node = sectionValue && sectionValue !== 'new' && sectionValue !== 'new-section'
+    ? findOutline(trainOutline, sectionValue)
+    : null
+  const members = sectionMembers(node)
+  const selected = !creating && members.some((drill) => drill.id === boundDrill?.id) ? boundDrill.id : 'new'
+  editorNavLock = true
+  try {
+    replaceSelect(document.querySelector('#ed-train-item'), [
+      ...members.map((drill) => ({ value: drill.id, label: memberLabel(drill) })),
+      { value: 'new', label: t('editor.newExercise') },
+    ], selected)
+  } finally {
+    editorNavLock = false
+  }
+  const select = document.querySelector('#ed-item')
+  const list = document.querySelector('#ed-list')
+  const head = document.querySelector('.editor-list-head')
+  if (head) head.hidden = false
+  if (select) {
+    select.replaceChildren()
+    members.forEach((drill, index) => {
+      const option = document.createElement('option')
+      option.value = String(index)
+      option.textContent = memberLabel(drill)
+      select.append(option)
+    })
+    const extra = document.createElement('option')
+    extra.value = String(members.length)
+    extra.textContent = t('editor.newExercise')
+    select.append(extra)
+    const current = members.findIndex((drill) => drill.id === boundDrill?.id)
+    select.value = String(!creating && current >= 0 ? current : members.length)
+  }
+  if (!list) return
+  list.hidden = false
+  list.replaceChildren()
+  members.forEach((drill) => {
+    const row = document.createElement('li')
+    row.className = 'editor-row'
+    if (!creating && boundDrill?.id === drill.id) row.classList.add('active')
+    const name = document.createElement('span')
+    name.className = 'editor-name'
+    name.textContent = memberLabel(drill)
+    const edit = document.createElement('button')
+    edit.type = 'button'
+    edit.textContent = t('editor.edit')
+    edit.addEventListener('click', () => hooks.focusTrainDrill?.(drill.id))
+    row.append(name, edit)
+    list.append(row)
+  })
+}
+
+function aimNewExercise(node) {
+  releaseTrainBinding()
+  creating = true
+  if (node?.id) trainSelectionId = node.id
+  authoringTrain = placementFromSelects()
+  refreshTrainExerciseChoices()
+  hooks.markTrainSelection?.(trainSelectionId)
 }
 
 function placementFromSelects() {
@@ -1135,19 +1378,29 @@ function placementFromSelects() {
     ? findOutline(trainOutline, sectionValue)
     : null
   const folder = sectionNode && !sectionNode.drill ? sectionNode : null
-  const parent = folder || (chapter && !chapter.drill ? chapter : level)
+  const drill = sectionNode?.drill ? sectionNode : null
+  const synthetic = Boolean(folder?.sectionId)
+  const chapterNode = chapter && !chapter.drill ? chapter : level
+  const parent = folder && !synthetic ? folder : chapterNode
   const ancestors = []
   if (level?.id) ancestors.push(level.id)
-  if (chapter?.id && chapter.id !== level?.id && !chapter.drill && chapter.id !== folder?.id) ancestors.push(chapter.id)
-  if (folder?.id && folder.id !== level?.id) ancestors.push(folder.id)
+  if (chapterNode?.id && chapterNode.id !== level?.id) ancestors.push(chapterNode.id)
+  if (folder && !synthetic && folder.id !== level?.id && folder.id !== chapterNode?.id) ancestors.push(folder.id)
   const afterId = folder
     ? lastDrillId(folder)
-    : (sectionValue && sectionValue !== 'new' ? sectionValue : (trainAfterId || lastDrillId(parent)))
+    : (drill ? drill.id : (sectionValue && sectionValue !== 'new' ? sectionValue : (trainAfterId || lastDrillId(parent))))
+  const sectionId = synthetic ? folder.sectionId : (drill ? drill.id : '')
+  const fallback = synthetic
+    ? (folder.title || '')
+    : (drill ? (drill.section || (drill.code ? `${drill.code} · ${drill.title || drill.code}` : (drill.title || ''))) : '')
+  const section = readSectionTitle() || fallback
   return {
     id: '',
     parentId: parent?.id || '',
     afterId: afterId === parent?.id ? '' : afterId,
     ancestors,
+    sectionId,
+    section,
   }
 }
 
@@ -1175,34 +1428,40 @@ function retargetTrain(which) {
         trainSelectionId = form.querySelector('#ed-sub')?.value || level.id
         if (sectionValue === 'new-section') {
           hooks.status?.(t('editor.newSectionHint'))
-          document.querySelector('#ed-title')?.focus()
+          shownSectionTitleFor = ''
+          syncSectionTitleField()
+          document.querySelector('#ed-section-title')?.focus()
         }
-      } else if (picked?.authoredSection) {
-        trainSelectionId = picked.id
-        trainAfterId = lastDrillId(picked)
-      } else if (picked && !picked.drill) {
+      } else if (picked && !picked.drill && !picked.authoredSection) {
         const sub = form.querySelector('#ed-sub')
         if (sub && [...sub.options].some((option) => option.value === picked.id)) sub.value = picked.id
         replaceSelect(form.querySelector('#ed-section'), sectionChoices(picked), 'new')
         trainSelectionId = picked.id
         trainAfterId = lastDrillId(picked)
-      } else if (sectionValue !== 'new') {
-        trainAfterId = sectionValue
-        trainSelectionId = sectionValue
-        editorNavLock = false
-        hooks.focusTrainDrill?.(sectionValue)
+      } else if (picked && (picked.drill || picked.authoredSection)) {
+        trainSelectionId = picked.id
+        trainAfterId = picked.drill ? picked.id : lastDrillId(picked)
+        aimNewExercise(picked)
         return
+      } else {
+        trainSelectionId = form.querySelector('#ed-sub')?.value || level.id
       }
     }
   } finally {
     editorNavLock = false
   }
-  if (creating) authoringTrain = placementFromSelects()
+  if ((document.querySelector('#ed-section')?.value || '') === 'new') {
+    prepareNewTrainExercise({ save: which !== 'section' })
+  }
+  else if (creating) authoringTrain = placementFromSelects()
+  syncSectionTitleField()
   hooks.markTrainSelection?.(trainSelectionId)
 }
 
 function fillLevels() {
   trainNav = false
+  shownSectionTitleFor = ''
+  paintTrainAuthoring(false)
   trainOutline = null
   trainSelectionId = ''
   trainAfterId = ''
@@ -1584,7 +1843,8 @@ function onPrimary() {
 }
 
 export function startNewEditorExercise() {
-  if (!active || !draft) return false
+  if (!active) return false
+  if (!trainNav && !draft) return false
   beginNew()
   document.querySelector('#ed-title')?.focus()
   return true
@@ -1606,7 +1866,14 @@ function trainPlacement() {
 
 function authoredPayload(record = {}) {
   const form = readForm()
-  const source = boundDrill?.authored ? boundDrill : (authoringTrain || (trainNav ? placementFromSelects() : null))
+  const source = creating && authoringTrain
+    ? authoringTrain
+    : (boundDrill?.authored ? boundDrill : (authoringTrain || (trainNav ? placementFromSelects() : null)))
+  const sectionId = source?.sectionId || record.sectionId || ''
+  const typedSection = readSectionTitle()
+  const section = typedSection || (sectionId
+    ? (source?.section || record.section || '')
+    : (record.section || source?.section || boundDrill?.section || ''))
   return {
     id: source?.id || record.id || '',
     code: source?.code || record.code || '',
@@ -1614,13 +1881,16 @@ function authoredPayload(record = {}) {
     afterId: source?.afterId || record.afterId || '',
     ancestors: source?.ancestors || record.ancestors || [],
     title: record.title || form.title,
-    section: record.section || boundDrill?.section || '',
+    section,
+    sectionId,
+    difficulty: readTrainDifficulty(),
     fen: record.fen || form.fen || currentFen(),
     prompt: record.prompt ?? form.text,
     note: record.note ?? form.note,
     move: record.move ?? form.move,
     pgn: record.pgn ?? form.pgn,
     goal: document.querySelector('#ed-eval')?.dataset.goal || source?.goal || record.goal || '',
+    annotations: record.annotations || clone(notes),
   }
 }
 
@@ -1632,7 +1902,9 @@ function bindAuthored(saved) {
     square: clickSquare(saved.move || form.move) ? String(saved.move || form.move).toLowerCase() : '',
     level: '',
     chapter: '',
-    section: `${saved.code} · ${saved.title}`,
+    section: saved.section || (saved.code && saved.title ? `${saved.code} · ${saved.title}` : (saved.title || saved.code || '')),
+    sectionId: saved.sectionId || '',
+    difficulty: saved.difficulty || readTrainDifficulty(),
     parentId: saved.parentId || '',
     afterId: saved.afterId || '',
     ancestors: Array.isArray(saved.ancestors) ? saved.ancestors : [],
@@ -1641,16 +1913,17 @@ function bindAuthored(saved) {
   }
   creating = false
   authoringTrain = null
-  showBoundDrillList(boundDrill.section)
+  writeTrainDifficulty(boundDrill.difficulty)
   hooks.onAuthoredSaved?.(saved)
+  refreshTrainExerciseChoices()
 }
 
 async function publishTrainSection() {
   if (authoringBusy) return
-  const title = String(document.querySelector('#ed-title')?.value || '').trim()
+  const title = readSectionTitle() || String(document.querySelector('#ed-title')?.value || '').trim()
   if (!title) {
     hooks.status?.(t('editor.needSectionTitle'))
-    document.querySelector('#ed-title')?.focus()
+    ;(document.querySelector('#ed-section-title') || document.querySelector('#ed-title'))?.focus()
     return
   }
   const parent = findOutline(trainOutline, document.querySelector('#ed-sub')?.value)
@@ -1703,6 +1976,28 @@ async function publishAuthoredExercise() {
 }
 
 function beginNew() {
+  if (trainNav) {
+    const sectionValue = document.querySelector('#ed-section')?.value || ''
+    const picked = sectionValue && sectionValue !== 'new' && sectionValue !== 'new-section'
+      ? findOutline(trainOutline, sectionValue)
+      : null
+    if (picked && (picked.drill || picked.authoredSection)) {
+      clearTrainForm()
+      aimNewExercise(picked)
+      document.querySelector('#ed-title')?.focus()
+      return
+    }
+    const section = document.querySelector('#ed-section')
+    editorNavLock = true
+    try {
+      if (section && [...section.options].some((option) => option.value === 'new')) section.value = 'new'
+    } finally {
+      editorNavLock = false
+    }
+    prepareNewTrainExercise()
+    document.querySelector('#ed-title')?.focus()
+    return
+  }
   if (!draft) return
   const placement = trainPlacement()
   if (sectionId === 'learn') {
@@ -1713,10 +2008,8 @@ function beginNew() {
   stopRecording({ resetBoard: true })
   editorNavLock = true
   try {
-    if (boundDrill) {
-      commitBoundDrill()
-      releaseTrainBinding()
-    } else if (!creating) persist()
+    if (boundDrill) releaseTrainBinding()
+    else if (!creating) persist()
     authoringTrain = placement
     if (trainNav) {
       const section = document.querySelector('#ed-section')
@@ -1813,8 +2106,22 @@ function persist() {
 }
 
 function save() {
+  if (trainNav) {
+    void saveTrain()
+    return
+  }
+  saveLesson()
+}
+
+async function saveTrain() {
+  try {
+    await persistSectionTitle()
+  } catch (err) {
+    hooks.status?.(err instanceof Error ? err.message : t('editor.fileFail'))
+    return
+  }
   const sectionValue = document.querySelector('#ed-section')?.value || ''
-  if (trainNav && (sectionValue === 'new-section' || sectionValue === '')) {
+  if (sectionValue === 'new-section' || sectionValue === '') {
     if (sectionValue === 'new-section') void publishTrainSection()
     else hooks.status?.(t('editor.chooseSection'))
     return
@@ -1839,14 +2146,43 @@ function save() {
     saveBoundTrainDrill()
     return
   }
-  if (!draft || !levelId || !subId) return
+  saveLesson()
+}
+
+function saveProblem(message) {
+  console.error(message)
+  hooks.status?.(message)
+  showToast(message)
+  return false
+}
+
+function emptyBoardFen(fen) {
+  return !fen || fenPlacement(fen) === '8/8/8/8/8/8/8/8'
+}
+
+function saveLesson() {
+  const sectionValue = document.querySelector('#ed-section')?.value || ''
+  if (!levelId || !subId || !currentSub()) return saveProblem(t('editor.needChapter'))
+  if (!sectionValue) return saveProblem(t('editor.needSection'))
+  if (!draft) draft = clone(currentSub()?.sections || {})
+  const form = readForm()
+  const boardFen = currentFen()
+  if (sectionId === 'learn') {
+    if (form.fen && placementRanks(form.fen) !== 8) return saveProblem(t('editor.needFen'))
+  } else if (emptyBoardFen(form.fen) || placementRanks(form.fen) !== 8 || !legalPosition(form.fen)) {
+    return saveProblem(t('editor.needFen'))
+  }
+  if (form.fen && placementRanks(form.fen) === 8 && placementRanks(boardFen) === 8
+    && fenPlacement(form.fen) !== fenPlacement(boardFen)) {
+    return saveProblem(t('editor.needFenSync'))
+  }
+  if (sectionId !== 'learn' && !String(form.move || '').trim()) return saveProblem(t('editor.needMove'))
   stopRecording({ resetBoard: true })
   if (sectionId !== 'learn' && !listItems()[itemIndex]) {
     addItem()
-    return
+    return true
   }
   rememberItem()
-  const form = readForm()
   if (sectionId === 'learn') assignLine(draft.learn, form.fen, form.move, true)
   else if (listItems()[itemIndex]) assignLine(listItems()[itemIndex], form.fen, form.move, true)
   const item = sectionId === 'learn' ? draft.learn : listItems()[itemIndex]
@@ -1856,12 +2192,18 @@ function save() {
     ? formatMoveList(item.solutionMoves)
     : formatSolution(item?.solutie)
   if (stored) document.querySelector('#ed-move').value = stored
-  saveSubchapterSections(levelId, subId, clone(draft))
+  const saved = saveSubchapterSections(levelId, subId, clone(draft))
+  if (!saved) return saveProblem(t('editor.saveFail'))
   fillItems()
   syncPanelHint()
   refreshPreviewCopy()
   hooks.status?.(t('editor.saved'))
   showToast(t('editor.updated', { name: exerciseCode(item, itemIndex) }))
+  return true
+}
+
+export function saveEditorLesson() {
+  return saveLesson()
 }
 
 export function currentTrainExport() {
@@ -1874,7 +2216,8 @@ export function currentTrainExport() {
 }
 
 function exportFile() {
-  save()
+  if (trainNav) save()
+  else if (!saveLesson()) return
   const blob = new Blob([exportThemeBackup()], { type: 'application/json' })
   const link = document.createElement('a')
   link.href = URL.createObjectURL(blob)
@@ -1909,7 +2252,7 @@ function preview() {
     if (record) hooks.previewTrain?.(record)
     return
   }
-  save()
+  if (!saveLesson()) return
   const level = getLevels().find((item) => item.id === levelId)
   const sub = currentSub()
   if (!level || !sub || !hooks.preview) return

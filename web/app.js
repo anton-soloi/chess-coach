@@ -1,3 +1,27 @@
+import {
+  beginCoachExercise,
+  coachChecksReady,
+  coachRemediationTarget,
+  coachRuleForExercise,
+  confirmCoachChecks,
+  loadCoachMemorySchema,
+  onProfileChange,
+  recordCoachAttempt,
+  recordMistake,
+  sessionProfile,
+  themeReminder,
+  weakThemes,
+} from './profile-store.js'
+import {
+  drillFromPuzzle,
+  ensurePuzzlePool,
+  nextPuzzlePage,
+  preparePuzzlePage,
+  puzzlePoolEnabled,
+  puzzlePoolPuzzles,
+  selectPuzzles,
+  setPuzzlePoolEnabled,
+} from './puzzle-pool.js'
 import { Chess, validateFen } from './vendor/chess.js'
 import { fenAlignedToMove, formatSolution, illegalSequenceMove, legalPosition, movePlayable, playTypedMove, sameMove, solutionLines, solutionMoves } from './notation.js'
 import { StockfishClient } from './engine/stockfish-client.js'
@@ -7,7 +31,7 @@ import { addMenuTheme, currentCurriculumLevel, deleteMenuTheme, getLevels, insta
 import { deletePracticeExercise, listPracticeExercises, resolveInteractiveLesson, saveLessonOverride, savePracticeExercise } from './interactive-lesson.js'
 import { closeLevels, isLevelsMode, loadLevels, markLessonDone, markLessonStarted, openLevels, refreshLevels } from './levels.js'
 import { closePedagogy, focusSavedExercise, hasSessionNext, isPedagogyOpen, isProcedureExamples, noteSessionResult, openPedagogy, pedagogyEvalVisible, pedagogyStep, pedagogyStepName, pedagogySubId, refreshPedagogy, resumePedagogy, takeSessionNext } from './pedagogy.js'
-import { bindTeacherEditor, captureLessonDocument, clearSavedAnnotations, closeTeacherEditor, currentTrainExport, editorMove, editorRemove, editorSelection, editorSquare, flushEditor, focusEditorLevel, focusEditorTheme, focusLessonDiagram, isTeacherEditor, openTeacherEditor, paintPositionLegality, refreshEditorChrome, relabelTrainHierarchy, resumeTeacherEditor, saveBoundTrainDrill, seedTeacherDrill, showLoadedLesson, showSavedAnnotations, stampNarrative, startNewEditorExercise, syncBoardAnnotations, syncTrainHierarchy, trainDrillRecord } from './editor.js'
+import { bindTeacherEditor, captureLessonDocument, clearSavedAnnotations, closeTeacherEditor, currentTrainExport, editorMove, editorRemove, editorSelection, editorSquare, flushEditor, focusEditorLevel, focusEditorTheme, focusLessonDiagram, isTeacherEditor, openTeacherEditor, paintPositionLegality, refreshEditorChrome, relabelTrainHierarchy, resumeTeacherEditor, prepareNewTrainExercise, saveBoundTrainDrill, saveEditorLesson, seedTeacherDrill, showLoadedLesson, showSavedAnnotations, stampNarrative, startNewEditorExercise, syncBoardAnnotations, syncTrainHierarchy, trainDrillRecord } from './editor.js'
 import { paintHintArrow } from './board-notes.js'
 import { clearHintArrow, hintArrow, mountHintCoach, noteHintMiss, openHintDiagram, refreshHintCoach } from './hint-coach.js'
 import { sectionsFromLesson } from './lesson-pack.js'
@@ -24,6 +48,8 @@ import { handlePiecePathSquare, mountPiecePath, piecePathActive, piecePathCanDra
 import { mountStudyClock, refreshStudyClock } from './study-clock.js'
 import { mountPgnImport } from './pgn-import.js'
 import { trainExerciseTree } from './train-exercises.js'
+import { closeConcentric, drillEloAccess, eloLockLabel, eloSnapshot, mountConcentric, openConcentric, refreshConcentric } from './concentric.js'
+import { eloAccess, summarizeBlocked } from './elo-layer.js'
 import { COACH_SEARCH, describeLine, goalFromLine, judgeTrainMove, playedUci, studentView } from './train-coach.js'
 
 const EXERCISE_FEN = '6b1/3k2p1/1p1b1p1p/1K3P1P/2B3P1/2P3B1/8/8 w - - 0 37'
@@ -792,6 +818,7 @@ const engine = new StockfishClient()
 const interactive = new InteractiveBoard(document.querySelector('#interactive-board'))
 let busy = false
 let mode = 'analysis'
+let themeSessionIds = null
 let task = null
 let lessonPromotion = null
 let curriculumLessonId = null
@@ -1060,7 +1087,7 @@ let liveSerial = 0
 
 function boardCovered() {
   const shell = document.querySelector('.shell')
-  return Boolean(shell?.classList.contains('levels-on') || shell?.classList.contains('masters-on'))
+  return Boolean(shell?.classList.contains('levels-on') || shell?.classList.contains('masters-on') || shell?.classList.contains('concentric-on'))
 }
 
 function viewingAsTeacher() {
@@ -2257,6 +2284,7 @@ function gradePracticeMove(chess, from, to) {
     return
   }
   if (!matchesTarget(played, spec)) {
+    pendingMiss = { san: played.san || '', uci: `${played.from}${played.to}${played.promotion || ''}` }
     const phase = offerGuide({}, {
       id: guide?.id,
       fen: practiceGate?.fen || currentFen(),
@@ -2538,6 +2566,7 @@ function submitPieceClick(square) {
   const grade = task.grade
   interactive.clearSelection()
   if (!correct) {
+    pendingMiss = { san: picked, uci: picked }
     const phase = offerGuide(activeDrill, {
       id: guide?.id,
       fen: currentFen(),
@@ -2637,7 +2666,8 @@ function prepareTrainCoach() {
   })()
 }
 
-function missCoach(item) {
+function missCoach(item, played) {
+  if (played) pendingMiss = { san: played.san || '', uci: `${played.from}${played.to}${played.promotion || ''}` }
   interactive.clearSelection()
   const fen = currentFen()
   const book = coachBook?.fen === fen ? coachBook : null
@@ -2729,7 +2759,7 @@ async function gradeTrainCoach(played) {
       return
     }
     if (afterChess.isGameOver()) {
-      missCoach(item)
+      missCoach(item, played)
       return
     }
     if (adoptBranch(played)) {
@@ -2757,8 +2787,14 @@ async function gradeTrainCoach(played) {
       checkmate: false,
       gameOver: false,
     })
+    const memory = noteCoachAttempt(played, student)
+    if (memory && !memory.solved) {
+      missCoach(item, played)
+      if (memory.next?.action === 'remediate') openCoachRemediation(memory)
+      return
+    }
     if (!verdict.ok && !scripted) {
-      missCoach(item)
+      missCoach(item, played)
       return
     }
     commitPlayed(played)
@@ -2820,6 +2856,7 @@ function offerLessonPromotion(from, to, color, letters) {
 
 function playLessonMove(chess, from, to, chosenPromotion) {
   if (replyLock || coachBusy || guide?.locked || guide?.playing) return
+  if (coachMoveBlocked()) return
   if (task?.drillCode && activeDrill?.code && task.drillCode !== activeDrill.code) return
   if (Array.isArray(task?.line)) solutie = task.line
   if (solutionClickSquare()) {
@@ -3173,14 +3210,111 @@ function guideWanted(item) {
   return true
 }
 
+function coachTheme(item) {
+  const drill = item?.themeId ? item : activeDrill
+  const themeId = drill?.themeId || item?.themeId || 'general'
+  return {
+    themeId,
+    label: drill?.themeLabel || item?.themeLabel || themeId,
+    exerciseId: drill?.id || item?.id || item?.code || '',
+  }
+}
+
+function coachStudentItem(item = activeDrill) {
+  if (!item || !studentSolving()) return null
+  return coachRuleForExercise(item) ? item : null
+}
+
+function coachMoveBlocked() {
+  const item = coachStudentItem()
+  if (!item || !task?.coach) return false
+  if (coachChecksReady(item)) return false
+  setStatus('Înainte să muți, confirmă cele 3 verificări ale regulii.')
+  showCheer('again', 'Înainte să muți, confirmă cele 3 verificări ale regulii.')
+  return true
+}
+
+function paintCoachChecks(item) {
+  const drill = coachStudentItem(item)
+  if (!drill || !taskActions) return
+  const started = beginCoachExercise({ ...drill, asStudent: true })
+  if (!started) return
+  taskActions.replaceChildren()
+  const confirmed = new Set()
+  for (const check of started.checks) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = check.label || check.id
+    button.addEventListener('click', () => {
+      confirmed.add(check.id)
+      button.disabled = true
+    })
+    taskActions.append(button)
+  }
+  const ready = document.createElement('button')
+  ready.type = 'button'
+  ready.textContent = 'Am făcut cele 3 verificări'
+  ready.addEventListener('click', () => {
+    const result = confirmCoachChecks({ ...drill, asStudent: true }, [...confirmed])
+    if (!result?.ready) {
+      setStatus('Mai bifează verificările rămase înainte de mutare.')
+      return
+    }
+    taskActions.replaceChildren()
+    setStatus('Verificările sunt confirmate. Poți muta.')
+  })
+  taskActions.append(ready)
+}
+
+function noteCoachAttempt(played, student) {
+  const item = coachStudentItem()
+  if (!item) return null
+  const mate = student?.mate != null && student.mate > 0
+  const evaluationPawns = student?.cp == null ? null : student.cp / 100
+  return recordCoachAttempt({
+    id: item.id,
+    code: item.code,
+    themeId: item.themeId,
+    exerciseId: item.id || item.code,
+    playedMove: played?.san || '',
+    evaluationPawns,
+    mate,
+    hintsUsed: Math.max(0, (guide?.misses || 1) - 1),
+    asStudent: true,
+  })
+}
+
+function openCoachRemediation(result) {
+  const targetId = coachRemediationTarget({ id: result?.exerciseId, code: result?.exerciseId, themeId: result?.rule?.themeId })
+  const node = findTrainNode(targetId) || trainDrillOrder().find((item) => item.id === targetId || item.code === targetId || String(item.code || '').toLowerCase() === targetId)
+  setStatus('Trei încercări au rămas sub 5.0. Reluăm exercițiul de remediere.')
+  if (node) openTrainDrill(node)
+}
+
 function offerGuide(item, spec) {
+  const playedMove = pendingMiss
+  pendingMiss = null
   if (!guideWanted(item)) return ''
   if (guide?.locked || guide?.playing) return 'locked'
   if (!guide) beginGuide(spec?.id || 'exercise')
   if (!guide) return ''
   guide.misses += 1
   paintGuide()
-  const text = guide.misses >= 3 ? t('guide.unsolved') : t(`guide.try${guide.misses}`)
+  const theme = coachTheme(item)
+  const reminder = guide.misses === 1 ? themeReminder(theme.themeId, theme.label) : ''
+  if (studentSolving() && sessionProfile()?.role !== 'teacher') {
+    recordMistake({
+      exerciseId: theme.exerciseId,
+      theme: theme.themeId,
+      label: theme.label,
+      playedMove: playedMove?.san || '',
+      bestMove: spec?.moves?.[0] || spec?.square || item?.correctMove || item?.square || '',
+      reasonTag: theme.themeId,
+      hintsUsed: Math.max(0, guide.misses - 1),
+    })
+  }
+  let text = guide.misses >= 3 ? t('guide.unsolved') : t(`guide.try${guide.misses}`)
+  if (reminder) text = `${reminder}\n\n${text}`
   const prompt = guide.prompt || ''
   if (lessonEl && guide.misses < 3) lessonEl.textContent = prompt ? `${prompt}\n\n${text}` : text
   if (lessonEl && guide.misses >= 3) lessonEl.textContent = `${t('guide.try3')}\n\n${text}`
@@ -3315,7 +3449,8 @@ function lineGuideSpec(item) {
   }
 }
 
-function rejectLineMove(item) {
+function rejectLineMove(item, played) {
+  if (played) pendingMiss = { san: played.san || '', uci: `${played.from}${played.to}${played.promotion || ''}` }
   if (item?.testing) {
     noteHintMiss()
     restoreStep()
@@ -3746,7 +3881,7 @@ function resolveStudentMove(played, item) {
     return
   }
   if (item?.testing) {
-    rejectLineMove(item)
+    rejectLineMove(item, played)
     return
   }
   const after = positionChessOf(played.after)
@@ -3759,7 +3894,7 @@ function resolveStudentMove(played, item) {
     void acceptIfSolving(played, item)
     return
   }
-  rejectLineMove(item)
+  rejectLineMove(item, played)
 }
 
 async function acceptIfSolving(played, item) {
@@ -3773,7 +3908,7 @@ async function acceptIfSolving(played, item) {
     if (!afterChess) {
       replyLock = false
       interactive.draggable = true
-      rejectLineMove(item)
+      rejectLineMove(item, played)
       return
     }
     if (afterChess.isCheckmate()) {
@@ -3811,7 +3946,7 @@ async function acceptIfSolving(played, item) {
     if (!verdict.ok) {
       replyLock = false
       interactive.draggable = true
-      rejectLineMove(item)
+      rejectLineMove(item, played)
       return
     }
     const bookSan = solutie[currentStepIndex + 1]
@@ -3842,7 +3977,7 @@ async function acceptIfSolving(played, item) {
     replyLock = false
     interactive.draggable = true
     setStatus(err instanceof Error ? err.message : String(err))
-    rejectLineMove(item)
+    rejectLineMove(item, played)
   }
 }
 
@@ -4125,6 +4260,11 @@ function advanceExercise() {
     openResolvedTrainNode(trainNext)
     return
   }
+  if (themeSessionIds && mode === 'train') {
+    themeSessionIds = null
+    setStatus(t('concentric.themeDone'))
+    return
+  }
   if (exam && exam.index < EXAM.length) {
     showExamItem()
     return
@@ -4233,12 +4373,22 @@ function clickPrompt(basePrompt, savedPrompt, rejectedMove) {
   return saved || base
 }
 
+function drillAnnotations(saved, base) {
+  const notes = saved?.annotations || base?.annotations
+  if (!notes || typeof notes !== 'object') return undefined
+  return {
+    arrows: Array.isArray(notes.arrows) ? notes.arrows.map((arrow) => ({ ...arrow })) : [],
+    highlights: Array.isArray(notes.highlights) ? notes.highlights.map((mark) => ({ ...mark })) : [],
+  }
+}
+
 function shapeTrainDrill(item, saved) {
   const raw = item || {}
   if (saved?.code && raw.code && saved.code !== raw.code) return { ...raw }
   const base = saved?.title ? { ...raw, title: saved.title } : raw
+  const annotations = drillAnnotations(saved, base)
   const fen = (saved ? saved.fen : '') || base.fen
-  const prompt = (saved ? saved.prompt : '') || base.prompt
+  const prompt = saved ? String(saved.prompt || '') : (base.prompt || '')
   const savedMove = saved ? String(saved.move || '').trim() : String(base.correctMove || '').trim()
   const parsed = trainSolution(savedMove)
   const catalogSquare = base.pieceClick ? squareName(base.square) : ''
@@ -4259,10 +4409,11 @@ function shapeTrainDrill(item, saved) {
       ok: t('pedagogy.moveSolved'),
       bad: t('pedagogy.tryAgain'),
       goal: saved?.goal === 'mate' || saved?.goal === 'advantage' ? saved.goal : (base.goal || ''),
+      annotations,
     }
   }
   if (!savedMove && saved && !catalogSquare && base.correctMove) {
-    return { ...base, fen, prompt }
+    return { ...base, fen, prompt, annotations }
   }
   const square = parsed.kind === 'click'
     ? parsed.tokens[0]
@@ -4278,12 +4429,14 @@ function shapeTrainDrill(item, saved) {
       solutie: [],
       accept: null,
       goal: saved?.goal === 'mate' || saved?.goal === 'advantage' ? saved.goal : (base.goal || ''),
+      annotations,
     }
   }
   return {
     ...base,
     fen,
-    prompt: clickPrompt(base.prompt, prompt, parsed.kind === 'move'),
+    annotations,
+    prompt: clickPrompt(saved ? '' : base.prompt, prompt, parsed.kind === 'move'),
     square,
     pieceClick: true,
     correctMove: '',
@@ -4356,6 +4509,7 @@ function armTask(item, onGrade) {
     refreshStudyClock()
     scheduleLiveEval()
     prepareTrainCoach()
+    paintCoachChecks(item)
     return
   }
   const line = startLine(item.fen, solutionMaterial(item, item.fen || currentFen()), item)
@@ -4388,6 +4542,7 @@ function markAsked(square) {
 }
 
 function presentItem(item, onGrade) {
+  showSavedAnnotations(item?.annotations || { arrows: [], highlights: [] })
   showPosition(item.fen)
   if (item.mark) markAsked(item.mark)
   armTask(item, onGrade)
@@ -4552,6 +4707,15 @@ function teacherEditorHooks() {
       else if (node.fen) openTrainDrill(node)
     },
     markTrainSelection,
+    markLesson(id) {
+      if (!id) return
+      const level = getLevels().find((item) => (item.subchapters || []).some((sub) => sub.id === id))
+      const sub = level?.subchapters?.find((item) => item.id === id)
+      const lessonId = (sub?.lessons || []).includes(id) ? id : (sub?.lessons || [])[0] || id
+      document.querySelectorAll('#curriculum-root .nav-item').forEach((item) => item.classList.remove('active'))
+      document.querySelector(`#curriculum-root [data-module="${CSS.escape(lessonId)}"]`)?.classList.add('active')
+      if (sub?.title) activityTitle.textContent = tx(sub.title)
+    },
     trainPlacement() {
       const ancestors = [...openExerciseGroups]
       return {
@@ -4560,6 +4724,20 @@ function teacherEditorHooks() {
         afterId: '',
         ancestors,
       }
+    },
+    async renameTrainSection(record) {
+      const saved = await api('/api/train-section-title', { method: 'POST', body: record })
+      if (Array.isArray(saved?.exercises)) authoredExercises = saved.exercises
+      if (Array.isArray(saved?.sections)) trainSections = saved.sections
+      const nextId = record?.id ? (`bundle-${record.id}`) : ''
+      renderExerciseList(publishedExercises)
+      const target = (nextId && findTrainNode(nextId)?.id) || findTrainNode(record?.id)?.id || record?.id
+      if (target) {
+        if (record?.id) openExerciseGroups.add(`bundle-${record.id}`)
+        syncTrainHierarchy(currentTrainOutline(), target)
+        markTrainSelection(target)
+      }
+      return saved
     },
     async saveTrainSection(record) {
       const saved = await api('/api/train-sections', { method: 'POST', body: record })
@@ -4585,7 +4763,9 @@ function teacherEditorHooks() {
       if (!record?.id) return
       for (const id of record.ancestors || []) openExerciseGroups.add(id)
       if (record.parentId) openExerciseGroups.add(record.parentId)
+      if (record.sectionId) openExerciseGroups.add(`bundle-${record.sectionId}`)
       renderExerciseList(publishedExercises)
+      syncTrainHierarchy(currentTrainOutline(), record.id)
       const node = findTrainNode(record.id)
       if (node) {
         activeDrill = materializeTrainDrill(node)
@@ -4687,7 +4867,9 @@ function showTeacherWorkspace(lessonId) {
   markSidebarLesson(id)
   syncEditorToLesson(id)
   const level = getLevels().find((item) => item.id === place?.levelId)
+  const sub = level?.subchapters?.find((item) => item.id === place?.subId)
   if (level) panelTitle.textContent = tx(level.title)
+  if (sub?.title) activityTitle.textContent = tx(sub.title)
   scheduleLiveEval()
 }
 
@@ -4966,7 +5148,9 @@ mountPiecePath({
 })
 
 function setMode(next) {
+  if (next !== 'train') themeSessionIds = null
   mode = next
+  closeConcentric()
   document.querySelectorAll('.modes .mode').forEach((item) => {
     item.classList.toggle('active', item.dataset.mode === next)
   })
@@ -5543,6 +5727,7 @@ function trainCopy(id) {
 }
 
 function openTrain(id) {
+  themeSessionIds = null
   clearTrainDrill()
   closeLevels()
   closeMasters()
@@ -5960,6 +6145,7 @@ function exportCurrentLesson() {
     return
   }
   rememberBuiltLesson()
+  if (isTeacherEditor() && !saveEditorLesson()) return
   const lesson = captureLessonDocument()
   if (!lesson) {
     flashLesson(t('lesson.missing'))
@@ -6018,6 +6204,11 @@ async function openPackedLesson(lesson) {
   }
   flashLesson(t('lesson.loaded'))
 }
+
+onProfileChange(() => {
+  paintSolvedDrills()
+  if (publishedExercises) renderExerciseList(publishedExercises)
+})
 
 onLang(() => {
   refreshHintCoach()
@@ -6156,6 +6347,8 @@ function openLevelSelector(focusId) {
 
 loadLevels(document.querySelector('#levels'))
 
+void loadCoachMemorySchema()
+
 loadCurriculum(document.querySelector('#curriculum-root')).then(() => {
   refreshLessonList()
   setAvatarLevel(currentCurriculumLevel() || 'tabla')
@@ -6232,8 +6425,9 @@ document.querySelectorAll('[data-home]').forEach((button) => {
   })
 })
 
-document.querySelectorAll('.nav-item:not(.sub):not(.nav-parent):not([data-home])').forEach((button) => {
+document.querySelectorAll('.nav-item:not(.sub):not(.nav-parent):not([data-home]):not([data-open-concentric])').forEach((button) => {
   button.addEventListener('click', () => {
+    closeConcentric()
     leavePiecePath()
     clearTask()
     endTrain()
@@ -6376,6 +6570,7 @@ let currentStepIndex = 0
 let stepFen = ''
 let lineAttempts = 3
 let guide = null
+let pendingMiss = null
 let guideToken = 0
 let replyTimer = 0
 let replyLock = false
@@ -6632,6 +6827,9 @@ function currentTrainOutline() {
     code: node.code || '',
     drill: Boolean(node.fen || node.exerciseId),
     authoredSection: Boolean(node.authoredSection),
+    sectionId: node.sectionId || '',
+    section: node.section || '',
+    difficulty: node.difficulty || '',
     children: (node.children || []).map(map),
   })
   return visibleTrainTree().map(map)
@@ -6674,6 +6872,7 @@ function selectTrainCategory(id) {
   else resumeTeacherEditor()
   pinTrainScreen()
   syncTrainHierarchy(currentTrainOutline(), id)
+  if ((document.querySelector('#ed-section')?.value || '') === 'new') prepareNewTrainExercise({ save: true })
   document.querySelectorAll('#exercise-list .nav-item').forEach((node) => node.classList.remove('active'))
   document.querySelector(`[data-exercise-group="${CSS.escape(id)}"]`)?.classList.add('active')
 }
@@ -6692,9 +6891,10 @@ function paintDrillTitle(record) {
 }
 
 function exerciseTitle(node) {
-  if (node.titleKey) return t(node.titleKey)
   const saved = node.code ? trainDrillRecord(node.code) : null
-  return saved?.title || node.title || ''
+  if (saved?.title) return saved.title
+  if (node.titleKey) return t(node.titleKey)
+  return node.title || ''
 }
 
 function renderExerciseNode(node) {
@@ -6721,7 +6921,10 @@ function renderExerciseNode(node) {
     button.dataset.drill = node.id
     if (activeDrillId === node.id) button.classList.add('active')
     const meta = document.createElement('span')
-    meta.textContent = node.code
+    const mark = node.difficulty === 'easy' || node.difficulty === 'medium' || node.difficulty === 'hard'
+      ? t(`editor.${node.difficulty}`)
+      : ''
+    meta.textContent = [node.code, mark].filter(Boolean).join(' · ')
     button.append(meta)
     button.addEventListener('click', (event) => {
       event.preventDefault()
@@ -6751,9 +6954,10 @@ function renderExerciseNode(node) {
     menu.hidden = !next
     button.classList.toggle('open', next)
     button.setAttribute('aria-expanded', String(next))
-    if (next) openExerciseGroups.add(node.id)
-    else openExerciseGroups.delete(node.id)
-    selectTrainCategory(node.id)
+    if (next) {
+      openExerciseGroups.add(node.id)
+      selectTrainCategory(node.id)
+    } else openExerciseGroups.delete(node.id)
   })
   for (const child of node.children || []) menu.append(renderExerciseNode(child))
   group.append(button, menu)
@@ -6767,6 +6971,183 @@ function renderExerciseList(items) {
   list.replaceChildren()
   for (const node of visibleTrainTree(apiItems)) list.append(renderExerciseNode(node))
   paintSolvedDrills()
+  paintRemediation(apiItems)
+  refreshConcentric()
+}
+
+function collectTrainLeaves(nodes, out = []) {
+  for (const node of nodes || []) {
+    if (node.fen || node.exerciseId) out.push(node)
+    if (node.children) collectTrainLeaves(node.children, out)
+  }
+  return out
+}
+
+function paintRemediation(apiItems) {
+  const box = document.querySelector('#coach-remediation')
+  const host = document.querySelector('#coach-remediation-list')
+  const label = document.querySelector('#coach-remediation-label')
+  const hint = document.querySelector('#coach-remediation-hint')
+  if (!box || !host) return
+  if (role === 'child') {
+    host.replaceChildren()
+    box.hidden = true
+    const wrap = document.querySelector('#puzzle-pool')
+    if (wrap) wrap.hidden = true
+    const themes = weakThemes().slice(0, 3)
+    if (!themes.length) return
+    const token = ++puzzleToken
+    preparePuzzlePage(themes.map((theme) => theme.theme))
+    ensurePuzzlePool().then((catalog) => {
+      if (token !== puzzleToken || !catalog) return
+      const pool = document.querySelector('#puzzle-pool')
+      if (pool) pool.hidden = true
+      const remediation = document.querySelector('#coach-remediation')
+      if (remediation) remediation.hidden = true
+      refreshConcentric()
+    })
+    return
+  }
+  if (label) label.textContent = t('coach.recommended')
+  if (hint) hint.textContent = t('coach.recommendedHint')
+  const themes = weakThemes().slice(0, 3)
+  const leaves = collectTrainLeaves(visibleTrainTree(apiItems))
+  const picked = []
+  for (const theme of themes) {
+    const failed = new Set(theme.failedExerciseIds || [])
+    const matches = leaves
+      .filter((node) => node.themeId === theme.theme || failed.has(node.id) || failed.has(node.code))
+      .sort((a, b) => Number(failed.has(b.id) || failed.has(b.code)) - Number(failed.has(a.id) || failed.has(a.code)))
+    for (const node of matches) {
+      if (picked.some((item) => item.id === node.id)) continue
+      picked.push(node)
+      if (picked.length >= 6) break
+    }
+    if (picked.length >= 6) break
+  }
+  host.replaceChildren()
+  box.hidden = !picked.length
+  paintPuzzlePool(themes)
+  for (const node of picked) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.className = 'nav-item sub'
+    const title = document.createElement('strong')
+    title.textContent = exerciseTitle(node)
+    const meta = document.createElement('span')
+    meta.textContent = node.themeLabel || node.code || ''
+    button.append(title, meta)
+    button.addEventListener('click', (event) => {
+      event.preventDefault()
+      event.stopPropagation()
+      expandTrainPath(node.id)
+      openTrainDrill(node)
+    })
+    host.append(button)
+  }
+}
+
+let puzzleToken = 0
+
+function puzzleGateItem(puzzle) {
+  return {
+    id: puzzle?.id,
+    fen: puzzle?.fen,
+    diagramFen: puzzle?.fen,
+    band: puzzle?.band,
+    theme: puzzle?.theme,
+    themeId: puzzle?.themeId || puzzle?.theme,
+    source: 'lichess',
+    external: true,
+  }
+}
+
+function paintPuzzlePool(themes) {
+  const token = ++puzzleToken
+  const wrap = document.querySelector('#puzzle-pool')
+  const box = document.querySelector('#coach-remediation')
+  if (!wrap || !box) return
+  wrap.hidden = true
+  if (role !== 'teacher') return
+  if (!themes.length) return
+  preparePuzzlePage(themes.map((theme) => theme.theme))
+  ensurePuzzlePool().then((catalog) => {
+    if (token !== puzzleToken || !catalog) return
+    refreshConcentric()
+    if (role !== 'teacher') {
+      wrap.hidden = true
+      return
+    }
+    wrap.hidden = false
+    if (box.hidden) box.hidden = false
+    const toggle = document.querySelector('#puzzle-pool-toggle')
+    const hint = document.querySelector('#puzzle-pool-hint')
+    const list = document.querySelector('#puzzle-pool-list')
+    const more = document.querySelector('#puzzle-pool-more')
+    const on = puzzlePoolEnabled()
+    if (toggle) {
+      toggle.textContent = t('coach.extra')
+      toggle.setAttribute('aria-pressed', String(on))
+      toggle.onclick = () => {
+        setPuzzlePoolEnabled(!puzzlePoolEnabled())
+        paintPuzzlePool(weakThemes().slice(0, 3))
+      }
+    }
+    if (hint) {
+      hint.hidden = !on
+      hint.textContent = t('coach.extraHint')
+    }
+    if (list) list.replaceChildren()
+    if (more) more.hidden = true
+    if (!on || !list) return
+    const teacher = role === 'teacher'
+    const themeIds = themes.map((theme) => theme.theme)
+    const elo = eloSnapshot()
+    const gate = (puzzle) => (elo
+      ? eloAccess(elo, puzzleGateItem(puzzle), { teacher })
+      : { open: true, reason: '' })
+    const blocked = summarizeBlocked(puzzlePoolPuzzles()
+      .filter((puzzle) => themeIds.includes(puzzle.theme))
+      .map(gate))
+    const selected = selectPuzzles(themes, undefined, (puzzle) => gate(puzzle).open)
+    const lockText = eloLockLabel(blocked)
+    if (!selected.puzzles.length) {
+      if (hint) {
+        hint.hidden = false
+        hint.textContent = lockText || t('coach.extraEmpty')
+      }
+      return
+    }
+    if (lockText && hint) {
+      hint.hidden = false
+      hint.textContent = lockText
+    }
+    for (const puzzle of selected.puzzles) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'nav-item sub'
+      const title = document.createElement('strong')
+      title.textContent = `${puzzle.label || puzzle.theme} · ${puzzle.rating}`
+      const meta = document.createElement('span')
+      meta.textContent = 'Lichess'
+      button.append(title, meta)
+      button.addEventListener('click', (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        const drill = drillFromPuzzle(puzzle, t('coach.extraPrompt', { theme: puzzle.label || puzzle.theme }))
+        openTrainDrill(drill)
+      })
+      list.append(button)
+    }
+    if (more && selected.total > selected.puzzles.length) {
+      more.hidden = false
+      more.textContent = t('coach.extraMore')
+      more.onclick = () => {
+        nextPuzzlePage(selected.total)
+        paintPuzzlePool(weakThemes().slice(0, 3))
+      }
+    }
+  })
 }
 
 function findTrainNode(id) {
@@ -6804,10 +7185,13 @@ function mirrorAuthored(record) {
     move,
     pgn: record.pgn || '',
     goal: record.goal === 'mate' || record.goal === 'advantage' ? record.goal : '',
+    annotations: record.annotations || { arrows: [], highlights: [] },
     square: /^[a-h][1-8]$/i.test(move) ? move.toLowerCase() : '',
     level: '',
     chapter: '',
     section: record.section || record.code,
+    sectionId: record.sectionId || '',
+    difficulty: record.difficulty === 'easy' || record.difficulty === 'medium' || record.difficulty === 'hard' ? record.difficulty : '',
   }
   localStorage.setItem('chesscoach.trainDrills', JSON.stringify(store))
 }
@@ -6857,6 +7241,7 @@ function rememberSolvedDrill(id) {
   ids.add(id)
   localStorage.setItem(TRAIN_SOLVED_KEY, JSON.stringify([...ids]))
   paintSolvedDrills()
+  refreshConcentric()
 }
 
 function trainDrillOrder(nodes = visibleTrainTree(), out = []) {
@@ -6868,7 +7253,8 @@ function trainDrillOrder(nodes = visibleTrainTree(), out = []) {
 }
 
 function nextTrainNode(id) {
-  const order = trainDrillOrder()
+  let order = trainDrillOrder()
+  if (themeSessionIds) order = order.filter((node) => themeSessionIds.has(node.id) || themeSessionIds.has(node.exerciseId))
   const index = order.findIndex((node) => node.id === id || node.exerciseId === id)
   if (index < 0) return null
   return order[index + 1] || null
@@ -6996,6 +7382,7 @@ function clearTrainDrill() {
 }
 
 function pinTrainScreen() {
+  closeConcentric()
   if (mode !== 'train') setMode('train')
   else syncSidebar('train')
   closeLevels()
@@ -7007,7 +7394,13 @@ function pinTrainScreen() {
   studentEvalStep = ''
 }
 
+function externalDrill(item) {
+  const id = String(item?.id || '')
+  return Boolean(item?.external || item?.source === 'lichess' || id.startsWith('lichess-'))
+}
+
 function materializeTrainDrill(item) {
+  if (externalDrill(item)) return item
   const code = item?.code || item?.id
   const saved = trainDrillRecord(code)
   if (!saved || (saved.code && code && saved.code !== code)) return item
@@ -7040,11 +7433,16 @@ function drillContext(item) {
     square: item.pieceClick === false ? '' : (item.square || ''),
     level: titles[0] || t('panel.exercises'),
     chapter: titles[1] || titles[0] || title,
-    section: code ? `${code} · ${title}` : title,
-    parentId: parents?.length ? parents[parents.length - 1].id : '',
+    section: item.section || (code ? `${code} · ${title}` : title),
+    sectionId: item.sectionId || '',
+    difficulty: item.difficulty || '',
+    parentId: item.parentId || (parents?.length ? parents[parents.length - 1].id : ''),
     afterId: item.authored ? (item.afterId || '') : (item.id || ''),
-    ancestors: (parents || []).map((node) => node.id),
-    authored: Boolean(item.authored),
+    ancestors: Array.isArray(item.ancestors) && item.ancestors.length
+      ? item.ancestors.slice()
+      : (parents || []).map((node) => node.id),
+    authored: Boolean(item.authored) && !externalDrill(item),
+    external: externalDrill(item),
   }
 }
 
@@ -7057,10 +7455,36 @@ function unlockTrainDrill(item) {
   if (!isTeacherEditor()) openTeacherEditor(teacherEditorHooks())
   else resumeTeacherEditor()
   const seeded = seedTeacherDrill(drillContext(item))
-  if (seeded?.prompt) lessonEl.textContent = seeded.prompt
+  if (seeded) lessonEl.textContent = seeded.prompt || ''
+}
+
+function startThemeSession(leaves) {
+  const playable = (leaves || []).filter((node) => node && (node.fen || node.exerciseId))
+  if (!playable.length) return
+  const ids = []
+  for (const node of playable) {
+    if (node.id) ids.push(node.id)
+    if (node.exerciseId) ids.push(node.exerciseId)
+  }
+  themeSessionIds = new Set(ids)
+  const solved = readSolvedDrills()
+  const next = playable.find((node) => !solved.has(node.id) && !(node.code && solved.has(node.code))) || playable[0]
+  if (mode !== 'train') setMode('train')
+  else closeConcentric()
+  openResolvedTrainNode(next)
 }
 
 function openTrainDrill(item) {
+  if (role !== 'teacher' && externalDrill(item)) return
+  const access = drillEloAccess(item, role === 'teacher')
+  if (!access.open && access.reason !== 'duplicate') {
+    setStatus(eloLockLabel(access))
+    return
+  }
+  if (!access.open) return
+  if (themeSessionIds && item && !themeSessionIds.has(item.id) && !themeSessionIds.has(item.exerciseId)) {
+    themeSessionIds = null
+  }
   hideSuccess()
   endTrain()
   leavePiecePath()
@@ -7081,6 +7505,7 @@ function openTrainDrill(item) {
     showPosition(item.fen)
     unlockTrainDrill(item)
   } else {
+    if (isTeacherEditor()) closeTeacherEditor()
     interactive.draggable = true
     presentItem(item, (correct) => showTaskFeedback(correct, item))
   }
@@ -7305,6 +7730,7 @@ document.querySelectorAll('.role').forEach((button) => {
       saveOpenProcedure({ toast: false, onlyIfChanged: true })
     }
     role = nextRole
+    refreshConcentric()
     document.querySelectorAll('.role').forEach((item) => item.classList.toggle('active', item === button))
     document.querySelector('#new-exercise').hidden = role !== 'teacher'
     setCurriculumStudent(role === 'child')
@@ -7396,8 +7822,9 @@ document.querySelectorAll('.role').forEach((button) => {
         const activeLesson = document.querySelector('#curriculum-root .nav-item.active')?.dataset.module
         if (activeLesson) syncEditorToLesson(activeLesson)
       }
-    } else if (mode === 'train' && activeDrill) {
-      const drill = materializeTrainDrill(activeDrill)
+    } else if (mode === 'train' && activeDrill && !externalDrill(activeDrill)) {
+      currentTrainExport()
+      const drill = materializeTrainDrill(findTrainNode(activeDrill.id) || activeDrill)
       activeDrill = drill
       closeTeacherEditor()
       interactive.draggable = true
@@ -7408,6 +7835,9 @@ document.querySelectorAll('.role').forEach((button) => {
       panelTitle.textContent = t('panel.exercises')
       activityTitle.textContent = exerciseTitle(drill)
       lessonEl.textContent = drill.prompt
+    } else if (mode === 'train' && activeDrill) {
+      closeTeacherEditor()
+      clearTrainDrill()
     } else {
       const savedMove = document.querySelector('#ed-move')?.value.trim()
       const savedPgn = document.querySelector('#ed-pgn')?.value.trim()
@@ -7516,6 +7946,28 @@ document.querySelector('#ex-delete').addEventListener('click', async () => {
   }
 })
 
+mountConcentric({
+  getTree: () => visibleTrainTree(),
+  isTeacher: () => role === 'teacher',
+  shouldShowMenu: () => mode === 'menu' && !piecePathActive(),
+  onOpen() {
+    if (isLevelsMode()) closeLevels()
+    if (isMastersMode()) closeMasters()
+  },
+  getLichessPuzzles: () => puzzlePoolPuzzles(),
+  onTrain(leaves) {
+    startThemeSession(leaves)
+  },
+})
+
+document.querySelectorAll('[data-open-concentric]').forEach((button) => {
+  button.addEventListener('click', (event) => {
+    event.preventDefault()
+    event.stopPropagation()
+    openConcentric()
+  })
+})
+
 async function bootExercises() {
   renderExerciseList([])
   await refreshAuthored()
@@ -7552,7 +8004,6 @@ async function bootExercises() {
   }
 }
 
-bootExercises()
 mountWelcome({
   onApplyRole(nextRole) {
     const button = document.querySelector(`.roles .role[data-role="${nextRole}"]`)
@@ -7560,6 +8011,7 @@ mountWelcome({
     button.click()
   },
 })
+bootExercises()
 engine.ready().then(() => {
   if (!statusEl.textContent || statusEl.dataset.loading === '1') {
     statusEl.dataset.loading = ''
