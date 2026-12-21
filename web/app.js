@@ -23,6 +23,8 @@ import {
   setPuzzlePoolEnabled,
 } from './puzzle-pool.js'
 import { Chess, validateFen } from './vendor/chess.js'
+import { Chess960Game, applyEngineMove, chess960Fen, createGamePosition, normalizeChess960Id, randomChess960Id } from './chess960.js'
+import { legalMovesOfType, legalPieceTypes, pickAnnouncedType, squaresForPieceType } from './brain-hand.js'
 import { fenAlignedToMove, formatSolution, illegalSequenceMove, legalPosition, movePlayable, playTypedMove, sameMove, solutionLines, solutionMoves } from './notation.js'
 import { StockfishClient } from './engine/stockfish-client.js'
 import { coachQuestion } from './tutor.js'
@@ -758,10 +760,15 @@ const TRAIN_COPY = {
     badge: 'PUZZLE',
     text: 'Dă mat într-o mutare. Ceasul pornește doar pentru partea care gândește. Analiza motorului judecă răspunsul.',
   },
-  random: {
-    title: 'Random games',
-    badge: 'RANDOM',
-    text: 'Poziție scoasă dintr-o deschidere aleatoare. Alb ești tu, negrul e motorul. Fiecare parte are 5 minute.',
+  chess960: {
+    title: 'Șah 960',
+    badge: '960',
+    text: 'Alege un ID între 0 și 959 sau pornește o poziție aleatoare. Rocada duce regele pe g1/c1 și turnul pe f1/d1.',
+  },
+  brainhand: {
+    title: 'Creier și Mână',
+    badge: 'BRAIN',
+    text: 'Creierul anunță tipul piesei, iar Mâna execută mutarea. Poți juca tu Creierul, tu Mâna sau doi jucători locali.',
   },
   custom: {
     title: 'Custom game',
@@ -870,9 +877,20 @@ let practiceGate = null
 let liveFen = ''
 let applyingHistory = false
 
+let pgnReview960 = false
+const TRAIN_SESSION_KEY = 'chesscoach.trainSession'
+
+function reviewChess960() {
+  return Boolean(pgnReview960 || train?.variant === 'chess960')
+}
+
+function rulesGame(fen) {
+  return reviewChess960() ? new Chess960Game(fen) : new Chess(fen)
+}
+
 function canonicalFen(fen) {
   try {
-    return new Chess(fen).fen()
+    return rulesGame(fen).fen()
   } catch {
     return String(fen || '').trim()
   }
@@ -881,7 +899,7 @@ function canonicalFen(fen) {
 function historyFromLine(fen, moves) {
   let chess
   try {
-    chess = new Chess(fen)
+    chess = rulesGame(fen)
   } catch {
     return fen ? [String(fen).trim()] : []
   }
@@ -1068,6 +1086,7 @@ function drawBoard() {
     const check = validateFen(currentFen())
     setStatus(check.ok ? 'FEN invalid' : check.error)
     paintPositionLegality(currentFen())
+    paintBrainHints()
     scheduleLiveEval()
     return
   }
@@ -1078,6 +1097,7 @@ function drawBoard() {
   syncBoardAnnotations(interactive.whiteAtBottom)
   paintHintArrow(document.querySelector('#board-notes'), hintArrow(), interactive.whiteAtBottom)
   paintPositionLegality(currentFen())
+  paintBrainHints()
   scheduleLiveEval()
 }
 
@@ -1167,7 +1187,8 @@ function scheduleLiveEval() {
 
 async function runLiveEval(serial) {
   const fen = currentFen()
-  if (!validateFen(fen).ok) {
+  const chess960 = train?.variant === 'chess960'
+  if (!chess960 && !validateFen(fen).ok) {
     if (serial === liveSerial) paintEval(null, fen)
     return
   }
@@ -1176,6 +1197,8 @@ async function runLiveEval(serial) {
   try {
     const { promise } = engine.requestLive(fen, {
       depth: 15,
+      chess960,
+      engineFen: chess960 ? new Chess960Game(fen).engineFen() : fen,
       onInfo: (info) => {
         if (serial !== liveSerial || currentFen() !== fen) return
         paintEngineInfo(fen, info)
@@ -5214,6 +5237,9 @@ function endTrain() {
   interactive.setBlindfold(false)
   interactive.lastMove = null
   interactive.resetClocks()
+  interactive.rulesOf = null
+  interactive.setHintSquares([])
+  pgnReview960 = false
   fenInput.readOnly = false
   lockEval(solving())
   hidePgnPanel()
@@ -5245,6 +5271,8 @@ function presentPgnGame(game, { sound = false } = {}) {
   fenInput.readOnly = true
   interactive.clearSelection()
   interactive.lastMove = null
+  pgnReview960 = game.variant === 'chess960'
+  interactive.rulesOf = pgnReview960 ? (fen) => new Chess960Game(fen) : null
   publishLine(game.startFen, game.san, false)
   currentMoveIndex = 0
   liveFen = historyFENs[0] || game.startFen
@@ -5327,10 +5355,119 @@ function selectTrainPiece(chess, square) {
   return { from, to: square, promotion }
 }
 
+function pieceLabel(type) {
+  const name = t(`piece.${type}`)
+  return name ? name.charAt(0).toUpperCase() + name.slice(1) : String(type || '').toUpperCase()
+}
+
+function paintBrainHints() {
+  if (!interactive) return
+  if (train?.kind === 'game' && train.mode === 'brain_and_hand' && train.announced && train.phase === 'hand') {
+    interactive.setHintSquares(squaresForPieceType(train.chess, train.announced))
+    return
+  }
+  interactive.setHintSquares([])
+}
+
+function persistTrainSession() {
+  if (!train || train.kind !== 'game') return
+  const payload = {
+    id: train.id,
+    variant: train.variant || 'standard',
+    chess960Id: train.chess960Id ?? null,
+    mode: train.mode || (train.blindfold ? 'blindfold' : 'normal'),
+    fen: train.chess.fen(),
+    startFen: train.startFen,
+    moves: train.moves,
+    meta: train.meta || [],
+    human: train.human,
+    brainRole: train.brainRole || '',
+    pgn: trainPgn(),
+  }
+  localStorage.setItem(TRAIN_SESSION_KEY, JSON.stringify(payload))
+}
+
+function trainPgn() {
+  if (!train?.chess) return ''
+  const headers = [
+    '[Event "Chess Coach"]',
+    `[Variant "${train.variant === 'chess960' ? 'Chess960' : 'Standard'}"]`,
+  ]
+  if (train.variant === 'chess960') {
+    headers.push(`[Chess960 "${train.chess960Id}"]`)
+    headers.push('[SetUp "1"]')
+    headers.push(`[FEN "${train.startFen}"]`)
+  }
+  const body = []
+  for (let i = 0; i < train.moves.length; i += 1) {
+    const note = train.meta?.[i]?.brain ? ` {${t('train.brainNote', { piece: pieceLabel(train.meta[i].brain) })}}` : ''
+    if (i % 2 === 0) body.push(`${Math.floor(i / 2) + 1}. ${train.moves[i]}${note}`)
+    else body[body.length - 1] += ` ${train.moves[i]}${note}`
+  }
+  return `${headers.join('\n')}\n\n${body.join(' ')} *`.trim()
+}
+
+function showGameTools() {
+  if (!train || train.kind !== 'game') return
+  if (train.id !== 'chess960' && train.id !== 'brainhand') return
+  if (taskActions.querySelector('[data-train-tool="undo"]')) return
+  const undo = document.createElement('button')
+  undo.type = 'button'
+  undo.dataset.trainTool = 'undo'
+  undo.textContent = t('train.undo')
+  undo.addEventListener('click', undoTrainGame)
+  const restart = document.createElement('button')
+  restart.type = 'button'
+  restart.dataset.trainTool = 'restart'
+  restart.textContent = t('train.restart')
+  restart.addEventListener('click', () => startGame(train.restartOptions))
+  taskActions.append(undo, restart)
+}
+
+function undoTrainGame() {
+  if (!train || train.kind !== 'game' || busy) return
+  if (!train.chess.undo) return
+  const steps = train.brainRole === 'local' || train.moves.length < 2 ? 1 : 2
+  for (let i = 0; i < steps && train.moves.length; i += 1) {
+    train.chess.undo()
+    train.moves.pop()
+    train.meta?.pop()
+  }
+  train.over = false
+  train.announced = ''
+  train.phase = ''
+  fenInput.value = train.chess.fen()
+  interactive.lastMove = null
+  publishLine(train.startFen, train.moves, true)
+  drawBoard()
+  paintMoves()
+  persistTrainSession()
+  void continueTrainTurn()
+}
+
+function humanCanMoveBoard() {
+  if (!train || train.kind !== 'game' || train.over) return false
+  if (train.mode !== 'brain_and_hand') return train.chess.turn() === train.human
+  if (train.phase !== 'hand') return false
+  if (train.brainRole === 'local') return true
+  if (train.brainRole === 'ai-brain') return train.chess.turn() === 'w'
+  return false
+}
+
 function playGameSquare(square) {
-  if (busy || train.chess.turn() !== train.human) return
+  if (busy || !humanCanMoveBoard()) {
+    if (train?.mode === 'brain_and_hand' && train.phase === 'brain') setStatus(t('train.pickPiece'))
+    return
+  }
   const spec = selectTrainPiece(train.chess, square)
   if (!spec) return
+  if (train.mode === 'brain_and_hand' && train.announced) {
+    const piece = train.chess.get(spec.from)
+    if (piece?.type !== train.announced) {
+      setStatus(t('train.handOnly'))
+      return
+    }
+  }
   let played
   try {
     played = train.chess.move(spec)
@@ -5339,7 +5476,7 @@ function playGameSquare(square) {
     return
   }
   if (commitGameMove(played)) return
-  void engineReply()
+  void continueTrainTurn()
 }
 
 function playGradedSquare(square) {
@@ -5369,11 +5506,22 @@ function paintMoves() {
     note.className = 'verdict train-moves'
     resultEl.append(note)
   }
-  note.textContent = train.moves.length ? train.moves.join(' ') : t('train.noMoves')
+  if (!train.moves.length) {
+    note.textContent = t('train.noMoves')
+    return
+  }
+  note.textContent = train.moves.map((san, index) => {
+    const brain = train.meta?.[index]?.brain
+    return brain ? `${san} (${t('train.brainNote', { piece: pieceLabel(brain) })})` : san
+  }).join(' ')
 }
 
 function commitGameMove(played) {
   train.moves.push(played.san)
+  train.meta = train.meta || []
+  train.meta.push({ san: played.san, brain: train.announced || '' })
+  train.announced = ''
+  train.phase = ''
   interactive.lastMove = train.blindfold ? null : { from: played.from, to: played.to }
   if (train.blindfold) interactive.showBlindGhost(played)
   else interactive.clearBlindGhost()
@@ -5382,8 +5530,15 @@ function commitGameMove(played) {
   if (played?.color) interactive.addIncrement(played.color)
   drawBoard()
   playMoveEffect(played)
-  if (gameOverCheck()) return true
+  if (gameOverCheck()) {
+    persistTrainSession()
+    return true
+  }
   paintMoves()
+  persistTrainSession()
+  if (train.variant === 'chess960' || train.mode === 'brain_and_hand') {
+    publishLine(train.startFen, train.moves, true)
+  }
   return false
 }
 
@@ -5413,11 +5568,149 @@ function gameOverCheck() {
   return true
 }
 
+function gameAnalysis() {
+  const chess960 = train?.variant === 'chess960'
+  return {
+    ...analysisOptions(),
+    chess960,
+    engineFen: chess960 && train.chess.engineFen ? train.chess.engineFen() : train.chess.fen(),
+  }
+}
+
+async function continueTrainTurn() {
+  if (!train || train.over || train.kind !== 'game') return
+  if (train.mode === 'brain_and_hand') {
+    await brainHandTurn()
+    return
+  }
+  await engineReply()
+}
+
+async function brainHandTurn() {
+  if (!train || train.over) return
+  const side = train.chess.turn()
+  interactive.setTurn(side)
+  if (train.brainRole === 'local') {
+    train.phase = 'brain'
+    paintBrainButtons()
+    setStatus(t('train.pickPiece'))
+    return
+  }
+  if (side === 'b') {
+    await engineReply()
+    return
+  }
+  if (train.brainRole === 'you-brain') {
+    train.phase = 'brain'
+    paintBrainButtons()
+    setStatus(t('train.pickPiece'))
+    return
+  }
+  await announceBrainPiece()
+}
+
+function paintBrainButtons() {
+  const types = legalPieceTypes(train.chess)
+  const buttons = types.map((type) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = type.toUpperCase()
+    button.title = pieceLabel(type)
+    button.addEventListener('click', () => { void chooseBrainPiece(type) })
+    return button
+  })
+  const call = document.createElement('p')
+  call.className = 'brain-call'
+  call.textContent = t('train.pickPiece')
+  taskActions.replaceChildren(call, ...buttons)
+  showGameTools()
+}
+
+async function chooseBrainPiece(type) {
+  if (!train || train.over || train.phase !== 'brain') return
+  if (!legalPieceTypes(train.chess).includes(type)) return
+  train.announced = type
+  lessonEl.textContent = t('train.pieceCall', { piece: pieceLabel(type) })
+  if (train.brainRole === 'local') {
+    train.phase = 'hand'
+    paintBrainHints()
+    setStatus(t('train.handOnly'))
+    return
+  }
+  await playHandMove(type)
+}
+
+async function announceBrainPiece() {
+  busy = true
+  lockEval(true)
+  try {
+    await engine.ready()
+    if (train.variant === 'chess960') await engine.setChess960(true)
+    else await engine.setChess960(false)
+    const result = await engine.analyze(train.chess.fen(), gameAnalysis())
+    const type = pickAnnouncedType(train.chess, result.bestMove)
+    train.announced = type
+    train.phase = 'hand'
+    lessonEl.textContent = t('train.pieceCall', { piece: pieceLabel(type) })
+    setStatus(t('train.pieceCall', { piece: pieceLabel(type) }))
+    paintBrainHints()
+    interactive.setTurn('w')
+  } catch (err) {
+    setStatus(err instanceof Error ? err.message : String(err))
+  } finally {
+    busy = false
+    lockEval(evalLocked())
+  }
+}
+
+async function playHandMove(type) {
+  busy = true
+  lockEval(true)
+  const side = train.chess.turn()
+  setStatus(t('train.thinking', { side: sideName(side) }))
+  try {
+    await engine.ready()
+    if (train.variant === 'chess960') await engine.setChess960(true)
+    else await engine.setChess960(false)
+    const result = await engine.analyze(train.chess.fen(), { ...gameAnalysis(), multiPv: 12 })
+    let uci = ''
+    for (const line of result.lines || []) {
+      const candidate = line.pv?.[0] || ''
+      const from = candidate.slice(0, 2)
+      if (from && train.chess.get(from)?.type === type) {
+        uci = candidate
+        break
+      }
+    }
+    if (!uci) {
+      const fallback = legalMovesOfType(train.chess, type)[0]
+      if (fallback) uci = `${fallback.from}${fallback.to}${fallback.promotion || ''}`
+    }
+    if (!uci) {
+      setStatus(t('train.noEngineMove'))
+      return
+    }
+    const played = applyEngineMove(train.chess, uci, train.variant === 'chess960')
+    const ended = commitGameMove(played)
+    engineLine.textContent = t('train.engineLine', { side: sideName(side), time: formatEngineTime(result.timeMs), san: played.san })
+    if (!ended) void continueTrainTurn()
+  } catch (err) {
+    setStatus(err instanceof Error ? err.message : String(err))
+  } finally {
+    busy = false
+    lockEval(evalLocked())
+  }
+}
+
 async function engineReply() {
   if (!train || train.over || train.kind !== 'game') return
   const side = train.chess.turn()
-  if (side === train.human) {
+  if (train.mode !== 'brain_and_hand' && side === train.human) {
     interactive.setTurn(side)
+    return
+  }
+  if (train.mode === 'brain_and_hand' && side === 'w' && train.brainRole !== 'local') {
+    await brainHandTurn()
     return
   }
   busy = true
@@ -5427,8 +5720,9 @@ async function engineReply() {
   const fen = train.chess.fen()
   try {
     await engine.ready()
+    await engine.setChess960(train.variant === 'chess960')
     const result = await engine.analyze(fen, {
-      ...analysisOptions(),
+      ...gameAnalysis(),
       onInfo: (info) => paintEngineInfo(fen, info),
     })
     if (!train || train.over) return
@@ -5439,18 +5733,15 @@ async function engineReply() {
       interactive.stop()
       return
     }
-    const played = train.chess.move({
-      from: uci.slice(0, 2),
-      to: uci.slice(2, 4),
-      promotion: uci[4],
-    })
+    const played = applyEngineMove(train.chess, uci, train.variant === 'chess960')
     if (train.blindfold) resultEl.replaceChildren()
     else showResult(result)
     const ended = commitGameMove(played)
     engineLine.textContent = t('train.engineLine', { side: sideName(side), time: formatEngineTime(result.timeMs), san: played.san })
     if (!ended) {
       setStatus(t('train.moved', { side: sideName(side), san: played.san }))
-      interactive.setTurn(train.human)
+      if (train.mode === 'brain_and_hand') void continueTrainTurn()
+      else interactive.setTurn(train.human)
     }
   } catch (err) {
     setStatus(err instanceof Error ? err.message : String(err))
@@ -5564,7 +5855,11 @@ async function gradePlayed(fen, played) {
 function playTrainNotation(text) {
   if (!train || train.over || train.setup || busy) return
   if (train.kind === 'game') {
-    if (train.chess.turn() !== train.human) {
+    if (!humanCanMoveBoard() && !(train.mode !== 'brain_and_hand' && train.chess.turn() === train.human)) {
+      setStatus(train.mode === 'brain_and_hand' ? t('train.pickPiece') : t('train.wait'))
+      return
+    }
+    if (train.mode !== 'brain_and_hand' && train.chess.turn() !== train.human) {
       setStatus(t('train.wait'))
       return
     }
@@ -5575,8 +5870,13 @@ function playTrainNotation(text) {
       setStatus(t('status.notLegal'))
       return
     }
+    if (train.mode === 'brain_and_hand' && train.announced && played.piece !== train.announced) {
+      train.chess.undo?.()
+      setStatus(t('train.handOnly'))
+      return
+    }
     if (commitGameMove(played)) return
-    void engineReply()
+    void continueTrainTurn()
     return
   }
   let trial
@@ -5654,7 +5954,7 @@ function showCustomSetup() {
     const whiteMs = clampMinutes(white.querySelector('input').value) * 60000
     const blackMs = clampMinutes(black.querySelector('input').value) * 60000
     taskActions.replaceChildren()
-    startGame({ id: 'custom', fen, whiteMs, blackMs, blindfold: false })
+    startGame({ id: 'custom', fen, whiteMs, blackMs, blindfold: false, variant: 'standard', chess960Id: null, mode: 'normal' })
     activityTitle.textContent = t('train.customTitle')
   })
   taskActions.append(white, black, start)
@@ -5662,19 +5962,90 @@ function showCustomSetup() {
   setStatus(t('train.pickTimes'))
 }
 
-function randomFen() {
-  const chess = new Chess()
-  const plies = 6 + Math.floor(Math.random() * 7)
-  for (let i = 0; i < plies; i += 1) {
-    const moves = chess.moves({ verbose: true })
-    if (!moves.length || chess.isGameOver()) break
-    chess.move(moves[Math.floor(Math.random() * moves.length)])
+function showChess960Setup() {
+  train = { kind: 'setup', setup: true, id: 'chess960', over: false }
+  fenInput.readOnly = true
+  interactive.setBlindfold(false)
+  interactive.lastMove = null
+  showPosition(chess960Fen(518))
+  taskActions.replaceChildren()
+  const idField = document.createElement('label')
+  idField.className = 'field'
+  idField.append(document.createTextNode(t('train.fixed960')))
+  const input = document.createElement('input')
+  input.id = 'chess960-id'
+  input.type = 'number'
+  input.min = '0'
+  input.max = '959'
+  input.value = '518'
+  idField.append(input)
+  const random = document.createElement('button')
+  random.type = 'button'
+  random.textContent = t('train.random960')
+  const start = document.createElement('button')
+  start.type = 'button'
+  start.textContent = t('train.start')
+  const begin = (id) => {
+    const safe = normalizeChess960Id(id)
+    if (safe == null) {
+      setStatus(t('train.fixed960'))
+      return
+    }
+    taskActions.replaceChildren()
+    startGame({
+      id: 'chess960',
+      fen: chess960Fen(safe),
+      whiteMs: 30 * 60000,
+      blackMs: 30 * 60000,
+      blindfold: false,
+      variant: 'chess960',
+      chess960Id: safe,
+      mode: 'normal',
+    })
   }
-  return chess.fen()
+  random.addEventListener('click', () => begin(randomChess960Id()))
+  start.addEventListener('click', () => begin(input.value))
+  taskActions.append(idField, random, start)
+  setStatus(t('train.chess960Text'))
+}
+
+function showBrainHandSetup() {
+  train = { kind: 'setup', setup: true, id: 'brainhand', over: false }
+  fenInput.readOnly = true
+  interactive.setBlindfold(false)
+  showPosition(START_FEN)
+  taskActions.replaceChildren()
+  const roles = [
+    ['you-brain', 'train.roleYouBrain'],
+    ['ai-brain', 'train.roleAiBrain'],
+    ['local', 'train.roleLocal'],
+  ]
+  for (const [roleId, key] of roles) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = t(key)
+    button.addEventListener('click', () => {
+      taskActions.replaceChildren()
+      startGame({
+        id: 'brainhand',
+        fen: START_FEN,
+        whiteMs: 10 * 60000,
+        blackMs: 10 * 60000,
+        blindfold: false,
+        variant: 'standard',
+        chess960Id: null,
+        mode: 'brain_and_hand',
+        brainRole: roleId,
+      })
+    })
+    taskActions.append(button)
+  }
+  setStatus(t('train.pickRole'))
 }
 
 function startGame(options) {
-  const chess = new Chess(options.fen)
+  const variant = options.variant === 'chess960' ? 'chess960' : 'standard'
+  const chess = createGamePosition(options.fen, variant)
   train = {
     kind: 'game',
     id: options.id,
@@ -5684,7 +6055,18 @@ function startGame(options) {
     over: false,
     setup: false,
     moves: [],
+    meta: [],
+    variant,
+    chess960Id: variant === 'chess960' ? normalizeChess960Id(options.chess960Id) : null,
+    mode: options.mode || (options.blindfold ? 'blindfold' : 'normal'),
+    brainRole: options.brainRole || '',
+    startFen: chess.fen(),
+    announced: '',
+    phase: '',
+    restartOptions: { ...options },
   }
+  interactive.rulesOf = variant === 'chess960' ? (fen) => new Chess960Game(fen) : null
+  pgnReview960 = variant === 'chess960'
   interactive.onFlag = (side) => {
     if (!train || train.over || train.kind !== 'game') return
     train.over = true
@@ -5706,10 +6088,20 @@ function startGame(options) {
   fenInput.readOnly = true
   setMoveField('')
   resultEl.replaceChildren()
+  if (variant === 'chess960') {
+    activityTitle.textContent = `${t('train.chess960Title')} · ${t('train.id960', { id: train.chess960Id })}`
+  }
   drawBoard()
   lockEval(true)
+  showGameTools()
+  persistTrainSession()
+  if (variant === 'chess960' || train.mode === 'brain_and_hand') publishLine(train.startFen, [], true)
   if (chess.isGameOver()) {
     gameOverCheck()
+    return
+  }
+  if (train.mode === 'brain_and_hand') {
+    void continueTrainTurn()
     return
   }
   if (chess.turn() !== train.human) void engineReply()
@@ -5717,7 +6109,7 @@ function startGame(options) {
 }
 
 function trainCopy(id) {
-  const key = { quest: 'quest', puzzle: 'puzzle', random: 'random', custom: 'custom', classical: 'classical', blindfold: 'blind', pgn: 'pgn' }[id]
+  const key = { quest: 'quest', puzzle: 'puzzle', chess960: 'chess960', brainhand: 'brainhand', custom: 'custom', classical: 'classical', blindfold: 'blind', pgn: 'pgn' }[id]
   if (!key) return null
   return {
     title: t(`train.${key}Title`),
@@ -5777,12 +6169,16 @@ function openTrain(id) {
     beginGuide(`puzzle:${PUZZLE_FEN}`)
     return
   }
-  if (id === 'random') {
-    startGame({ id, fen: randomFen(), whiteMs: 5 * 60000, blackMs: 5 * 60000, blindfold: false })
+  if (id === 'chess960') {
+    showChess960Setup()
+    return
+  }
+  if (id === 'brainhand') {
+    showBrainHandSetup()
     return
   }
   if (id === 'classical') {
-    startGame({ id, fen: START_FEN, whiteMs: 30 * 60000, blackMs: 30 * 60000, blindfold: false })
+    startGame({ id, fen: START_FEN, whiteMs: 30 * 60000, blackMs: 30 * 60000, blindfold: false, variant: 'standard', chess960Id: null, mode: 'normal' })
     return
   }
   if (id === 'blindfold') {
@@ -5793,6 +6189,9 @@ function openTrain(id) {
       blackMs: 10 * 60 * 1000,
       incrementMs: 3 * 1000,
       blindfold: true,
+      variant: 'standard',
+      chess960Id: null,
+      mode: 'blindfold',
     })
   }
 }

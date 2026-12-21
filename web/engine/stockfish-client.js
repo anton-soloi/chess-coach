@@ -2,6 +2,7 @@
 // Binarele sunt build-ul oficial stockfish.js (GPLv3): stockfish-19-lite-single.js/.wasm.
 
 import { Chess, validateFen } from '../vendor/chess.js'
+import { Chess960Game } from '../chess960.js'
 import { collectSearch, lossInCentipawns, parseScoreLine, scoreForMover } from './uci.js'
 
 // Nu adăuga „,worker” în hash. În acest build condiția devine adevărată și
@@ -32,16 +33,18 @@ function playUserMove(fen, moveText) {
   }
 }
 
-function withSan(fen, line) {
-  const chess = new Chess(fen)
+function withSan(fen, line, chess960 = false) {
+  const chess = chess960 ? new Chess960Game(fen) : new Chess(fen)
   const pvSan = []
   for (const uci of line.pv) {
     try {
-      const played = chess.move({
-        from: uci.slice(0, 2),
-        to: uci.slice(2, 4),
-        promotion: uci[4],
-      })
+      const played = chess960
+        ? chess.move(uci)
+        : chess.move({
+            from: uci.slice(0, 2),
+            to: uci.slice(2, 4),
+            promotion: uci[4],
+          })
       pvSan.push(played.san)
     } catch {
       pvSan.push(uci)
@@ -51,6 +54,16 @@ function withSan(fen, line) {
   return { ...line, san: pvSan[0] || line.move, pvSan }
 }
 
+function fenAccepted(fen, chess960) {
+  if (!chess960) return validateFen(String(fen || '').trim())
+  try {
+    new Chess960Game(String(fen || '').trim())
+    return { ok: true }
+  } catch (err) {
+    return { ok: false, error: err instanceof Error ? err.message : String(err) }
+  }
+}
+
 export class StockfishClient {
   #worker
   #pending = null
@@ -58,6 +71,7 @@ export class StockfishClient {
   #ready
   #restarting = false
   #liveId = 0
+  #chess960 = false
 
   constructor() {
     this.#bootWorker()
@@ -85,6 +99,16 @@ export class StockfishClient {
     return this.#ready
   }
 
+  setChess960(enabled) {
+    const next = Boolean(enabled)
+    return this.#enqueue(async () => {
+      if (this.#chess960 === next) return
+      this.#post(`setoption name UCI_Chess960 value ${next ? 'true' : 'false'}`)
+      await this.#waitFor('isready', (line) => line === 'readyok', 30000)
+      this.#chess960 = next
+    })
+  }
+
   analyze(fen, options = {}) {
     this.#cancelLive()
     return this.#enqueue(() => this.#analyze(fen, options))
@@ -95,12 +119,15 @@ export class StockfishClient {
     if (this.#pending?.live) this.#post('stop')
     const promise = this.#enqueue(async () => {
       if (id !== this.#liveId) return null
-      const check = validateFen(String(fen || '').trim())
+      const chess960 = Boolean(options.chess960)
+      const check = fenAccepted(fen, chess960)
       if (!check.ok) return null
       return this.#analyze(fen, {
         depth: options.depth ?? 15,
         multiPv: 1,
         live: true,
+        chess960,
+        engineFen: options.engineFen,
         onInfo: options.onInfo,
         onProgress: options.onProgress,
       })
@@ -181,20 +208,27 @@ export class StockfishClient {
   }
 
   async #analyze(fen, options) {
-    const check = validateFen(fen.trim())
+    const chess960 = Boolean(options.chess960)
+    const check = fenAccepted(fen, chess960)
     if (!check.ok) throw new Error(check.error)
 
     const depth = options.depth ?? 15
     const multiPv = options.multiPv ?? 3
     const movetime = Number(options.movetime) || 0
     const cleanFen = fen.trim()
+    const engineFen = String(options.engineFen || cleanFen).trim()
     const started = performance.now()
     const go = movetime > 0
       ? `go depth ${depth} movetime ${Math.round(movetime)}`
       : `go depth ${depth}`
 
+    if (this.#chess960 !== chess960) {
+      this.#post(`setoption name UCI_Chess960 value ${chess960 ? 'true' : 'false'}`)
+      await this.#waitFor('isready', (line) => line === 'readyok', 30000)
+      this.#chess960 = chess960
+    }
     this.#post(`setoption name MultiPV value ${multiPv}`)
-    this.#post(`position fen ${cleanFen}`)
+    this.#post(`position fen ${engineFen}`)
     const output = await this.#waitFor(
       go,
       (line) => line.startsWith('bestmove'),
@@ -210,7 +244,7 @@ export class StockfishClient {
       bestMove: search.bestMove,
       depth: search.depth,
       timeMs: search.timeMs > 0 ? search.timeMs : measured,
-      lines: search.lines.map((line) => withSan(cleanFen, line)),
+      lines: search.lines.map((line) => withSan(cleanFen, line, chess960)),
     }
   }
 

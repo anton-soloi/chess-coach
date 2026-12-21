@@ -75,6 +75,8 @@ export class InteractiveBoard {
     this.lastMove = null
     this.selected = null
     this.fen = ''
+    this.rulesOf = null
+    this.hintSquares = []
     this.countdown = false
     this.remaining = { w: 0, b: 0 }
     this.spent = { w: 0, b: 0 }
@@ -190,8 +192,15 @@ export class InteractiveBoard {
     const targets = new Set()
     if (square && this.showTargets && !this.blindfold) {
       try {
-        const chess = new Chess(this.fen)
-        for (const move of chess.moves({ square, verbose: true })) targets.add(move.to)
+        const chess = this.rulesOf ? this.rulesOf(this.fen) : new Chess(this.fen)
+        for (const move of chess.moves({ square, verbose: true })) {
+          targets.add(move.to)
+          if (move.castle) {
+            targets.add(move.castle.rookFrom)
+            targets.add(move.castle.kingFrom)
+            targets.add(move.castle.kingTo)
+          }
+        }
       } catch {
         targets.clear()
       }
@@ -199,11 +208,19 @@ export class InteractiveBoard {
     for (const cell of this.boardEl.querySelectorAll('.square')) {
       cell.classList.toggle('selected', cell.dataset.square === square)
       cell.classList.toggle('target', targets.has(cell.dataset.square))
+      cell.classList.toggle('brain-hand', this.hintSquares.includes(cell.dataset.square))
     }
   }
 
   clearSelection() {
     this.markSelected(null)
+  }
+
+  setHintSquares(squares) {
+    this.hintSquares = Array.isArray(squares) ? squares : []
+    for (const cell of this.boardEl.querySelectorAll('.square')) {
+      cell.classList.toggle('brain-hand', this.hintSquares.includes(cell.dataset.square))
+    }
   }
 
   draw(fen) {
@@ -232,6 +249,7 @@ export class InteractiveBoard {
         if (this.lastMove && !this.blindfold && (name === this.lastMove.from || name === this.lastMove.to)) {
           cell.classList.add('moved')
         }
+        if (this.hintSquares.includes(name)) cell.classList.add('brain-hand')
         cell.setAttribute('aria-label', name)
         cell.addEventListener('pointerdown', (event) => this.#pointerDown(event, name))
         const square = placed.map.get(name)

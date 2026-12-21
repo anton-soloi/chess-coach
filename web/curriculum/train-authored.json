@@ -2099,6 +2099,25 @@
       "move": "Nc6#",
       "pgn": "",
       "goal": "mate"
+    },
+    {
+      "id": "cx-116",
+      "code": "CX-116",
+      "parentId": "pawn-endings",
+      "afterId": "cx-104",
+      "ancestors": [
+        "pawn-endings"
+      ],
+      "title": "#1",
+      "section": "Câmpurile corespondente",
+      "sectionId": "cx-104",
+      "difficulty": "easy",
+      "fen": "4k3/8/4p3/4P3/8/3K4/8/8 w - - 0 1",
+      "prompt": "Două câmpuri — unul pentru Regele alb și unul pentru Regele negru — se numesc corespondente dacă, în poziția dată, cel care este obligat să mute din câmpul său pierde (sau cedează un avantaj decisiv, cum ar fi pătrunderea regelui advers sau pierderea remizei).\n\nCum se leagă de opoziția clasică\n\nOpoziția simplă este un caz particular: doi regi pe aceeași linie, coloană sau diagonală, despărțiți de un număr impar de câmpuri.\nCâmpurile corespondente apar când tabla este „îngrădită” de pioni blocați, marginile tablei sau culoare/paritate: perechile de câmpuri nu mai stau neapărat față în față, ci formează o rețea de reciprocitate (de exemplu, d4 corespunde cu f6, sau c4 cu e7, în funcție de structură).\n\nRegula de aur (cum funcționează în practică)\nReciprocitatea: Dacă. de exemplu câmpul d6 este corespondent cu f5, iar jucătorul la mutare vrea să păstreze rezultatul dorit (victorie sau remiză), el trebuie să ocupe câmpul său corespondent după ce adversarul a mutat — sau să-l forțeze pe adversar să intre într-un zugzwang.\n\nLanțul / „hartă” câmpurilor: Într-un final cu pioni blocați, o pereche de câmpuri corespondente atrage după sine alte perechi. De multe ori, un câmp de „rezervă” (un tempo) rupe simetria și inversează cine câștigă.\n\nTriangularea ca instrument: Când un rege are un câmp suplimentar în apropiere (un triunghi), el poate pierde un tempo și să-i paseze adversarului mutarea pe câmpul corespondent nefavorabil.\n\nDe ce contează în finalul de pioni - evită calculul „orb” al fiecărei ramuri: În loc să recalculezi de la zero de fiecare dată, îți faci o hartă a câmpurilor-cheie (pătrundere, apărare, așteptare). Clarifică zugzwang-ul reciproc: Multe finaluri care par „egale” la prima vedere se decid prin cine deține perechea corectă de câmpuri când se intră în zona critică.",
+      "note": "Legătura cu diagrama : Pe o coloană blocată (e5–e6), principiul te ajută să vezi rapid că nu contează doar „cine e în față”, ci ce pereche de câmpuri de pe flancuri ține sub control pătrunderea. \n\nCum le determini la tablă (metodă rapidă)\n\nÎncepe din poziția finală (retrograd): Identifică mai întâi câmpurile de pătrundere sau de mat/transformare decisive (unde se decide partida).\nStabilește perechile terminale: Vezi cine trebuie să fie la mutare acolo pentru a pierde.\n\nRevino înapoi cu un pas: Câmpurile din care se ajunge forțat în perechea terminală devin, la rândul lor, corespondente — cu atenție la câmpurile moarte (impas/pat sau pierdere de pion).",
+      "move": "Kc4",
+      "pgn": "",
+      "goal": "advantage"
     }
   ]
 }

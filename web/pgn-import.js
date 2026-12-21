@@ -1,10 +1,12 @@
 // Import PGN: împarte fișierul în partide și reia linia principală cu chess.js.
 // Nu atinge DOM-ul. Montarea de mai jos doar leagă formularul de aceste funcții.
 
+import { Chess960Game, chess960Fen, normalizeChess960Id } from './chess960.js'
+
 export const MAX_PGN_BYTES = 1_500_000
 const MAX_GAMES = 30
 
-const HEADER_KEYS = ['Event', 'White', 'Black', 'Result', 'Date', 'FEN', 'Opening']
+const HEADER_KEYS = ['Event', 'White', 'Black', 'Result', 'Date', 'FEN', 'Opening', 'Variant', 'Chess960', 'SetUp']
 const HEADER_LINE = /^\[[A-Za-z0-9_]+\s+".*"\]$/
 const MOVE_TOKEN = /(?:O-O-O|0-0-0|O-O|0-0|(?:[KQRBN])?[a-h](?:x[a-h])?[1-8])/i
 const RESULT_TOKEN = /^(?:1-0|0-1|1\/2-1\/2|\*)$/
@@ -118,12 +120,23 @@ function playedGame(chess, headers) {
     startFen: history[0].before,
     san: history.map((move) => move.san),
     ply: history.length,
+    variant: chess instanceof Chess960Game ? 'chess960' : 'standard',
+    chess960Id: normalizeChess960Id(headers.Chess960),
   }
 }
 
+function chess960Game(headers) {
+  const variant = String(headers.Variant || '')
+  const id = normalizeChess960Id(headers.Chess960)
+  if (!/chess\s*960|fischer/i.test(variant) && id == null) return null
+  const fen = headers.FEN || chess960Fen(id ?? 518)
+  return new Chess960Game(fen)
+}
+
 function playMainline(Chess, headers, moves) {
-  const chess = new Chess()
-  if (headers.FEN) {
+  const special = chess960Game(headers)
+  const chess = special || new Chess()
+  if (!special && headers.FEN) {
     try {
       chess.load(headers.FEN)
     } catch {
