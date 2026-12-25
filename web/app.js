@@ -1384,8 +1384,8 @@ function showProcedureCourse(procedure) {
   interactive.clearSelection()
   fenInput.value = storedFen || START_FEN
   drawBoard()
-  badge.textContent = procedure.code || procedure.id
-  activityTitle.textContent = tx(procedure.title)
+  badge.textContent = procedure.code || tx(procedure.title) || procedure.id
+  activityTitle.textContent = tx(procedure.title) || lessonTitle(procedure.id)
   const child = role === 'child'
   const definition = document.querySelector('#procedure-definition')
   const notes = document.querySelector('#procedure-rest')
@@ -6247,6 +6247,8 @@ function syncEditorToLesson(id) {
   const place = themeForLesson(id)
   if (place) {
     focusLessonDiagram(place.levelId, place.subId)
+    const title = lessonTitle(id)
+    if (title && title !== id) activityTitle.textContent = title
     return
   }
   const button = document.querySelector(`#curriculum-root [data-module="${CSS.escape(id)}"]`)

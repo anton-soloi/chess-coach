@@ -431,19 +431,42 @@ function rememberSectionOptions() {
   }))
 }
 
+const LESSON_SECTIONS = [
+  { value: 'learn', i18n: 'editor.learn' },
+  { value: 'examples', i18n: 'editor.examples' },
+  { value: 'practice', i18n: 'editor.practice' },
+  { value: 'evaluation', i18n: 'editor.evaluation' },
+]
+
 function restoreSectionOptions() {
   const select = document.querySelector('#ed-section')
-  if (!select || !sectionTemplate) return
-  const keep = sectionTemplate.some((option) => option.value === sectionId) ? sectionId : 'examples'
+  if (!select) return
+  const source = sectionTemplate?.length ? sectionTemplate : LESSON_SECTIONS.map((item) => ({
+    value: item.value,
+    text: t(item.i18n),
+    i18n: item.i18n,
+  }))
+  const keep = source.some((option) => option.value === sectionId) ? sectionId : 'learn'
   select.replaceChildren()
-  for (const item of sectionTemplate) {
+  for (const item of source) {
     const option = document.createElement('option')
     option.value = item.value
     if (item.i18n) option.dataset.i18n = item.i18n
-    option.textContent = item.text
+    option.textContent = item.i18n ? t(item.i18n) : item.text
     select.append(option)
   }
+  sectionId = keep
   select.value = keep
+}
+
+function leaveTrainEditor() {
+  if (!trainNav && !boundDrill) return
+  boundDrill = null
+  creating = false
+  authoringTrain = null
+  rememberSectionOptions()
+  restoreSectionOptions()
+  fillLevels()
 }
 
 function pinSelect(select, value, label) {
@@ -1459,12 +1482,14 @@ function retargetTrain(which) {
 }
 
 function fillLevels() {
+  rememberSectionOptions()
   trainNav = false
   shownSectionTitleFor = ''
   paintTrainAuthoring(false)
   trainOutline = null
   trainSelectionId = ''
   trainAfterId = ''
+  restoreSectionOptions()
   const select = document.querySelector('#ed-level')
   select.replaceChildren()
   for (const level of getLevels()) {
@@ -2306,10 +2331,7 @@ function writeBuilderLine(moves, pgn) {
 
 export function showLoadedLesson(nextLevelId, nextSubId) {
   if (!active || !nextLevelId || !nextSubId) return false
-  if (boundDrill) {
-    releaseTrainBinding()
-    fillLevels()
-  }
+  leaveTrainEditor()
   levelId = nextLevelId
   subId = nextSubId
   sectionId = 'learn'
@@ -2362,10 +2384,7 @@ function syncPanelHint() {
 
 export function focusLessonDiagram(nextLevelId, nextSubId) {
   if (!active || !nextLevelId || !nextSubId) return false
-  if (boundDrill) {
-    releaseTrainBinding()
-    fillLevels()
-  }
+  leaveTrainEditor()
   const form = document.querySelector('#curriculum-editor')
   const levelSelect = form?.querySelector('#ed-level')
   const sectionSelect = form?.querySelector('#ed-section')
@@ -2395,10 +2414,7 @@ export function focusLessonDiagram(nextLevelId, nextSubId) {
 
 export function focusEditorLevel(nextLevelId, nextSubId = '') {
   if (!active || !nextLevelId) return false
-  if (boundDrill) {
-    releaseTrainBinding()
-    fillLevels()
-  }
+  leaveTrainEditor()
   const form = document.querySelector('#curriculum-editor')
   const levelSelect = form?.querySelector('#ed-level')
   const subSelect = form?.querySelector('#ed-sub')
@@ -2429,6 +2445,7 @@ export function focusEditorLevel(nextLevelId, nextSubId = '') {
 
 export function focusEditorTheme(nextLevelId, nextSubId) {
   if (!active) return false
+  leaveTrainEditor()
   const form = document.querySelector('#curriculum-editor')
   const levelSelect = form?.querySelector('#ed-level')
   const subSelect = form?.querySelector('#ed-sub')
