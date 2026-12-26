@@ -36,7 +36,7 @@
       "id": "cx-003",
       "code": "CX-003",
       "parentId": "pillsbury",
-      "afterId": "cx-003",
+      "afterId": "cx-002",
       "ancestors": [
         "mate-2",
         "pillsbury"
@@ -52,7 +52,7 @@
       "id": "cx-004",
       "code": "CX-004",
       "parentId": "pillsbury",
-      "afterId": "cx-004",
+      "afterId": "cx-003",
       "ancestors": [
         "mate-2",
         "pillsbury"
@@ -488,7 +488,7 @@
       "fen": "5r2/4Qpkp/5Np1/6P1/5n2/5q2/5P2/4R1K1 w - - 0 1",
       "prompt": "Albul mută",
       "note": "Tiparul de mat",
-      "move": "QXf8+",
+      "move": "Qxf8+",
       "pgn": "",
       "goal": "mate"
     },
