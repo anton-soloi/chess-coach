@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chesscoach://teacher-agent/validated-exercise.schema.json",
+  "title": "Exercițiu Train validat de Agentul pentru Profesor",
+  "description": "Contract read-only pentru un exercițiu din web/curriculum/train-authored.json. Agentul nu rescrie fișierul. Câmpurile turn, reviewStatus și warnings sunt produse de audit, nu sunt încă stocate în sursă.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "code",
+    "sectionId",
+    "parentId",
+    "ancestors",
+    "fen",
+    "turn",
+    "move",
+    "goal",
+    "difficulty",
+    "title",
+    "prompt",
+    "note",
+    "reviewStatus",
+    "warnings"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cx-[0-9]{3,}$",
+      "description": "Identificator unic, stabil, în fișier. Exemplu: cx-117."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^CX-[0-9]{3,}$",
+      "description": "Codul afișat profesorului. Unic. Exemplu: CX-117."
+    },
+    "sectionId": {
+      "type": "string",
+      "description": "Ancora secțiunii. Poate fi id-ul unui exercițiu (cx-114), id-ul unui nod din arborele Train (fork) sau id-ul din train-sections.json (section-001). Gol înseamnă secțiune nelegată."
+    },
+    "parentId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Capitolul din arborele Train. Trebuie să coincidă cu ultimul element din ancestors."
+    },
+    "ancestors": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Drumul de la nivel până la capitol, fără duplicat. Ultimul element este parentId."
+    },
+    "fen": {
+      "type": "string",
+      "description": "FEN cu 8 rânduri și 6 câmpuri. Culoarea la mutare este w sau b."
+    },
+    "turn": {
+      "type": "string",
+      "enum": ["w", "b"],
+      "description": "Culoarea la mutare, derivată din FEN. Nu este câmp salvat în train-authored.json."
+    },
+    "move": {
+      "type": "string",
+      "minLength": 2,
+      "description": "Mutarea cerută, în notație algebrică modernă (SAN). Exemple: Re8+, Bg5, Kc4, Nc6#."
+    },
+    "goal": {
+      "type": "string",
+      "enum": ["mate", "advantage"],
+      "description": "Obiectivul exercițiului: mat sau avantaj."
+    },
+    "difficulty": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Titlul scurt al exercițiului."
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Enunțul pentru elev: cine mută și ce trebuie găsit. Nu înlocuiește lecția."
+    },
+    "note": {
+      "type": "string",
+      "description": "Observația profesorului: ce piesă sau idee trebuie privită. Poate fi goală doar înainte de revizie."
+    },
+    "reviewStatus": {
+      "type": "string",
+      "enum": ["pending", "accepted", "revise"],
+      "description": "Starea propusă de agent. Nu se scrie înapoi în train-authored.json."
+    },
+    "warnings": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Avertismentele auditului pentru această intrare. Nu se scriu înapoi în sursă."
+    }
+  }
+}
