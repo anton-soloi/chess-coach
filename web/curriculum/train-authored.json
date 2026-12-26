@@ -2137,6 +2137,84 @@
       "move": "Re8+",
       "pgn": "",
       "goal": "mate"
+    },
+    {
+      "id": "cx-118",
+      "code": "CX-118",
+      "parentId": "back-rank",
+      "afterId": "cx-055",
+      "ancestors": [
+        "mate",
+        "back-rank"
+      ],
+      "title": "#18",
+      "section": "",
+      "sectionId": "",
+      "difficulty": "hard",
+      "fen": "5rk1/pp3ppp/8/4P3/1Pq1N3/P2Q3P/b5P1/4R2K w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Qxc4",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-119",
+      "code": "CX-119",
+      "parentId": "basic",
+      "afterId": "fork",
+      "ancestors": [
+        "basic"
+      ],
+      "title": "#2",
+      "section": "TB.01 · Furculița",
+      "sectionId": "fork",
+      "difficulty": "hard",
+      "fen": "rn2kb1r/ppp1pppp/8/4N3/1n5q/8/PPP1QPPP/RNBR2K1 w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Bg5",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-120",
+      "code": "CX-120",
+      "parentId": "basic",
+      "afterId": "cx-119",
+      "ancestors": [
+        "basic"
+      ],
+      "title": "#3",
+      "section": "TB.01 · Furculița",
+      "sectionId": "cx-119",
+      "difficulty": "hard",
+      "fen": "rnbqkb1r/1p2pp1p/pn4p1/3NP1B1/8/5N2/PPP3PP/R2QKB1R w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Nf6+",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-121",
+      "code": "CX-121",
+      "parentId": "back-rank",
+      "afterId": "cx-118",
+      "ancestors": [
+        "mate",
+        "back-rank"
+      ],
+      "title": "#19",
+      "section": "",
+      "sectionId": "",
+      "difficulty": "medium",
+      "fen": "r5k1/p4ppp/1nQ1p3/2p5/2P2B2/q5P1/P3PPKP/1R6 w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Qxa8+",
+      "pgn": "",
+      "goal": "mate"
     }
   ]
 }
