@@ -1826,7 +1826,8 @@ body:not(.student) .side:has(#curriculum-editor:not([hidden])) > #teacher {
   gap: 6px;
 }
 
-.teacher-desk .field[hidden] { display: none; }
+.teacher-desk .field[hidden],
+.teacher-desk label.field[hidden] { display: none; }
 
 .teacher-desk .field select,
 .teacher-desk .field input,

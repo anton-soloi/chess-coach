@@ -420,10 +420,17 @@ export function trainDrillRecord(code) {
   return record && typeof record === 'object' ? record : null
 }
 
+function lessonSectionValues() {
+  return LESSON_SECTIONS.map((item) => item.value)
+}
+
 function rememberSectionOptions() {
-  if (sectionTemplate) return
+  if (sectionTemplate?.length === LESSON_SECTIONS.length
+    && sectionTemplate.every((option, index) => option.value === LESSON_SECTIONS[index].value)) return
   const select = document.querySelector('#ed-section')
   if (!select) return
+  const values = [...select.options].map((option) => option.value)
+  if (values.length !== LESSON_SECTIONS.length || !lessonSectionValues().every((value) => values.includes(value))) return
   sectionTemplate = [...select.options].map((option) => ({
     value: option.value,
     text: option.textContent,
@@ -441,7 +448,7 @@ const LESSON_SECTIONS = [
 function restoreSectionOptions() {
   const select = document.querySelector('#ed-section')
   if (!select) return
-  const source = sectionTemplate?.length ? sectionTemplate : LESSON_SECTIONS.map((item) => ({
+  const source = LESSON_SECTIONS.map((item) => ({
     value: item.value,
     text: t(item.i18n),
     i18n: item.i18n,
@@ -459,13 +466,26 @@ function restoreSectionOptions() {
   select.value = keep
 }
 
+function clearTrainSectionTitle() {
+  shownSectionTitleFor = ''
+  writeSectionTitle('')
+  const wrap = document.querySelector('#ed-section-title-field')
+  if (wrap) wrap.hidden = true
+}
+
 function leaveTrainEditor() {
-  if (!trainNav && !boundDrill) return
   boundDrill = null
   creating = false
   authoringTrain = null
+  trainNav = false
+  trainOutline = null
+  trainSelectionId = ''
+  trainAfterId = ''
   rememberSectionOptions()
+  if (!lessonSectionValues().includes(sectionId)) sectionId = 'learn'
   restoreSectionOptions()
+  clearTrainSectionTitle()
+  paintTrainAuthoring(false)
   fillLevels()
 }
 
@@ -1239,6 +1259,7 @@ function paintTrainAuthoring(on) {
     const sectionTitle = document.querySelector('#ed-section-title-field')
     if (sectionTitle) sectionTitle.hidden = true
     shownSectionTitleFor = ''
+    writeSectionTitle('')
   }
 }
 
@@ -1271,7 +1292,11 @@ function syncSectionTitleField() {
   const wrap = document.querySelector('#ed-section-title-field')
   const show = Boolean(trainNav && active && value && value !== 'new')
   if (wrap) wrap.hidden = !show
-  if (!show) return
+  if (!show) {
+    shownSectionTitleFor = ''
+    writeSectionTitle('')
+    return
+  }
   if (shownSectionTitleFor === value) return
   shownSectionTitleFor = value
   writeSectionTitle(value === 'new-section' ? '' : sectionLabelFor(value))
@@ -1473,11 +1498,11 @@ function retargetTrain(which) {
   } finally {
     editorNavLock = false
   }
+  syncSectionTitleField()
   if ((document.querySelector('#ed-section')?.value || '') === 'new') {
     prepareNewTrainExercise({ save: which !== 'section' })
   }
   else if (creating) authoringTrain = placementFromSelects()
-  syncSectionTitleField()
   hooks.markTrainSelection?.(trainSelectionId)
 }
 
@@ -1489,7 +1514,9 @@ function fillLevels() {
   trainOutline = null
   trainSelectionId = ''
   trainAfterId = ''
+  if (!lessonSectionValues().includes(sectionId)) sectionId = 'learn'
   restoreSectionOptions()
+  clearTrainSectionTitle()
   const select = document.querySelector('#ed-level')
   select.replaceChildren()
   for (const level of getLevels()) {
@@ -2019,6 +2046,7 @@ function beginNew() {
     } finally {
       editorNavLock = false
     }
+    syncSectionTitleField()
     prepareNewTrainExercise()
     document.querySelector('#ed-title')?.focus()
     return

@@ -1269,6 +1269,7 @@ function renderModule(module, open) {
     if (tx(sub.title)) {
       const label = document.createElement('div')
       label.className = 'submenu-label'
+      label.dataset.subchapter = sub.subchapterId || sub.id || ''
       label.textContent = tx(sub.title)
       menu.append(label)
     }

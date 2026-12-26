@@ -4870,6 +4870,19 @@ function teacherEditorHooks() {
   }
 }
 
+function curriculumBadgeText(lessonId) {
+  const resolved = resolveInteractiveLesson(lessonId, lessonCatalogs(), {
+    title: lessonTitle(lessonId),
+    code: lessonId,
+    fen: START_FEN,
+  })
+  const code = String(resolved?.code || '').trim()
+  if (code && code !== lessonId) return code
+  const title = lessonTitle(lessonId)
+  if (title && title !== lessonId) return title
+  return code || lessonId
+}
+
 function showTeacherWorkspace(lessonId) {
   clearTask()
   leaveExercise()
@@ -4892,7 +4905,10 @@ function showTeacherWorkspace(lessonId) {
   const level = getLevels().find((item) => item.id === place?.levelId)
   const sub = level?.subchapters?.find((item) => item.id === place?.subId)
   if (level) panelTitle.textContent = tx(level.title)
-  if (sub?.title) activityTitle.textContent = tx(sub.title)
+  const title = lessonTitle(id)
+  if (title && title !== id) activityTitle.textContent = title
+  else if (sub?.title) activityTitle.textContent = tx(sub.title)
+  badge.textContent = curriculumBadgeText(id)
   scheduleLiveEval()
 }
 
@@ -6226,7 +6242,19 @@ document.querySelector('.sidebar').addEventListener('click', (event) => {
     return
   }
   const chapter = event.target.closest('[data-level-module]')
-  if (chapter && role === 'teacher') syncEditorToModule(chapter.dataset.levelModule)
+  if (chapter && role === 'teacher') {
+    syncEditorToModule(chapter.dataset.levelModule)
+    const level = levelForModule(chapter.dataset.levelModule)
+    if (level) {
+      const selection = editorSelection()
+      const current = getLevels().find((item) => item.id === (selection?.levelId || level.id))
+      badge.textContent = current ? tx(current.title) : tx(level.title)
+      if (current) activityTitle.textContent = tx(current.title)
+    }
+    return
+  }
+  const subchapter = event.target.closest('[data-subchapter]')
+  if (subchapter && role === 'teacher') syncEditorToChapter(subchapter.dataset.subchapter)
 })
 
 document.querySelector('.sidebar').addEventListener('dblclick', (event) => {
@@ -6240,6 +6268,21 @@ function syncEditorToModule(moduleId) {
   if (role !== 'teacher' || !isTeacherEditor()) return
   const level = levelForModule(moduleId)
   if (level) focusEditorLevel(level.id)
+}
+
+function syncEditorToChapter(subId) {
+  if (role !== 'teacher' || !isTeacherEditor() || !subId) return
+  const place = themeForLesson(subId)
+  if (!place) return
+  if (place.levelId && currentCurriculumLevel() !== place.levelId) setCurriculumLevel(place.levelId)
+  focusLessonDiagram(place.levelId, place.subId)
+  const level = getLevels().find((item) => item.id === place.levelId)
+  const sub = level?.subchapters?.find((item) => item.id === place.subId)
+  if (level) panelTitle.textContent = tx(level.title)
+  if (sub?.title) {
+    activityTitle.textContent = tx(sub.title)
+    badge.textContent = tx(sub.title)
+  }
 }
 
 function syncEditorToLesson(id) {
