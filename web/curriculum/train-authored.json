@@ -164,9 +164,11 @@
       "fen": "1bkr3r/1p1n1ppp/p1p5/1N1p4/3P4/6BP/PP3PP1/2R2BK1 w - - 0 1",
       "prompt": "Albul mută și câștigă",
       "note": "Poziția caracteristică matului lui Boden",
-      "move": "",
+      "move": "Na7+",
       "pgn": "",
-      "goal": ""
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-011",
@@ -178,13 +180,15 @@
         "boden"
       ],
       "title": "Boden's Mate #5",
-      "section": "",
+      "section": "CX-011 · Boden's Mate #5",
       "fen": "2kr3r/pp1nbq2/2p1p2p/5bp1/3PN3/5QB1/PPP3PP/K2R1B1R w - - 0 1",
       "prompt": "Albul mută și câștigă",
       "note": "Configurația favorabilă matului lui Boden",
-      "move": "",
+      "move": "Nd6+",
       "pgn": "",
-      "goal": ""
+      "goal": "advantage",
+      "sectionId": "",
+      "difficulty": "hard"
     },
     {
       "id": "cx-012",
@@ -214,13 +218,15 @@
         "boden"
       ],
       "title": "Boden's Mate #7",
-      "section": "",
+      "section": "CX-013 · Boden's Mate #7",
       "fen": "2kr3r/1p1n2pp/2p2pb1/p7/2B1p3/PPR1P1BP/2Pq1PQ1/1K5R w - - 0 1",
       "prompt": "Albul mută",
       "note": "Configurația favorabilă matului lui Boden",
-      "move": "",
+      "move": "Rd3",
       "pgn": "",
-      "goal": ""
+      "goal": "advantage",
+      "sectionId": "",
+      "difficulty": "hard"
     },
     {
       "id": "cx-014",
@@ -232,13 +238,15 @@
         "boden"
       ],
       "title": "Boden's Mate #8",
-      "section": "",
+      "section": "CX-014 · Boden's Mate #8",
       "fen": "7b/pqp2k1p/2bpp1pB/4P2R/1r3P2/1B4QP/2P4K/8 w - - 0 1",
       "prompt": "Albul mută",
       "note": "Configurația favorabilă matului lui Boden",
-      "move": "",
+      "move": "Rf5+",
       "pgn": "",
-      "goal": ""
+      "goal": "advantage",
+      "sectionId": "",
+      "difficulty": "medium"
     },
     {
       "id": "cx-015",
@@ -250,13 +258,15 @@
         "boden"
       ],
       "title": "Boden's Mate #9",
-      "section": "",
+      "section": "CX-015 · Boden's Mate #9",
       "fen": "2kr2r1/1ppn4/2p1pq1p/b7/N7/5QB1/1PP2P1P/R4BK1 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Nb6+",
       "pgn": "",
-      "goal": ""
+      "goal": "advantage",
+      "sectionId": "",
+      "difficulty": "medium"
     },
     {
       "id": "cx-016",
@@ -268,13 +278,15 @@
         "boden"
       ],
       "title": "Boden's Mate #10",
-      "section": "",
-      "fen": "4RK1R/1BQ1NPPP/8/1PP4p/1P1n4/p1q5/b4pp1/1kb1r3 b - - 0 1",
+      "section": "CX-016 · Boden's Mate #10",
+      "fen": "3r1bk1/1pp4b/5q1p/4n1P1/p4PP1/8/PPPN1QB1/R1KR4 b - - 0 1",
       "prompt": "Negru mută",
       "note": "",
-      "move": "",
+      "move": "Ne6+",
       "pgn": "",
-      "goal": ""
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "hard"
     },
     {
       "id": "cx-017",
@@ -380,9 +392,11 @@
       "fen": "r4kr1/1p2ppb1/p4qpp/2p5/2B1P3/1Q1P1n1P/PP3PKP/R1B2R2 b - - 0 1",
       "prompt": "Murphy, Benjamin vs. Egan, Bill\n0-1 AUS-chT II Australia 1995 Round: 2 ECO: A34\n\nNegru mută",
       "note": "",
-      "move": "",
+      "move": "Nh4+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-023",
@@ -520,13 +534,15 @@
         "arabian"
       ],
       "title": "Arabian Mate#7",
-      "section": "",
+      "section": "CX-030 · Arabian Mate#7",
       "fen": "6k1/p2nr2p/4N1p1/2PpQ3/1p1P4/2q4P/6P1/5RK1 w - - 0 1",
       "prompt": "Albul mută",
       "note": "Tiparul de mat",
-      "move": "QB8+",
+      "move": "Qb8+",
       "pgn": "",
-      "goal": ""
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-031",
@@ -1763,17 +1779,17 @@
       "ancestors": [
         "pawn-endings"
       ],
-      "title": "Schiță de triunghiulație",
+      "title": "Triangulația",
       "section": "Triunghiulația",
       "themeId": "triangulation",
       "sectionId": "cx-099",
-      "difficulty": "medium",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "difficulty": "easy",
+      "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Kc4",
       "pgn": "",
-      "goal": "",
+      "goal": "advantage",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -1785,7 +1801,7 @@
       "ancestors": [
         "pawn-endings"
       ],
-      "title": "Schiță de opoziție",
+      "title": "Opoziția",
       "section": "Opoziția",
       "themeId": "opposition",
       "sectionId": "cx-100",
@@ -1793,9 +1809,9 @@
       "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Kb2",
       "pgn": "",
-      "goal": "",
+      "goal": "advantage",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -1807,7 +1823,7 @@
       "ancestors": [
         "pawn-endings"
       ],
-      "title": "Schiță de zugzwang",
+      "title": "Zugzwang-ul",
       "section": "Zugzwang-ul",
       "themeId": "zugzwang",
       "sectionId": "cx-101",
@@ -1815,9 +1831,9 @@
       "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Kb2",
       "pgn": "",
-      "goal": "",
+      "goal": "advantage",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -1829,7 +1845,7 @@
       "ancestors": [
         "pawn-endings"
       ],
-      "title": "Schiță de autopat",
+      "title": "Self-stalemate",
       "section": "Autopatul",
       "themeId": "self-stalemate",
       "sectionId": "cx-102",
@@ -1837,9 +1853,9 @@
       "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Kb2",
       "pgn": "",
-      "goal": "",
+      "goal": "advantage",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -1851,38 +1867,17 @@
       "ancestors": [
         "pawn-endings"
       ],
-      "title": "Schiță de câmpuri corespondente",
+      "title": "Câmpuri corespondente",
       "section": "Câmpurile corespondente",
       "themeId": "corresponding",
       "sectionId": "cx-104",
       "difficulty": "medium",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "fen": "6k1/3p4/3p4/3P4/4P1p1/6P1/8/K7 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "",
+      "move": "Kb1",
       "pgn": "",
-      "goal": "",
-      "agentReady": false,
-      "status": "needs-position"
-    },
-    {
-      "id": "cx-105",
-      "code": "CX-105",
-      "parentId": "pawn-endings",
-      "afterId": "active-king",
-      "ancestors": [
-        "pawn-endings"
-      ],
-      "title": "Poziție cu multe piese",
-      "section": "",
-      "sectionId": "cx-105",
-      "difficulty": "medium",
-      "fen": "1r4r1/2p3pk/2bp1n2/2p1pP1q/P1PnP3/2N4B/P2B2QK/5R1R w - - 0 1",
-      "prompt": "",
-      "note": "",
-      "move": "",
-      "pgn": "",
-      "goal": "",
+      "goal": "advantage",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -2215,6 +2210,25 @@
       "move": "Qxa8+",
       "pgn": "",
       "goal": "mate"
+    },
+    {
+      "id": "cx-122",
+      "code": "CX-122",
+      "parentId": "basic",
+      "afterId": "cx-117",
+      "ancestors": [
+        "basic"
+      ],
+      "title": "#3",
+      "section": "Legătura (The pin)",
+      "sectionId": "cx-114",
+      "difficulty": "hard",
+      "fen": "1r4r1/2p3pk/2bp1n2/2p1pP1q/P1PnP3/2N4B/P2B2QK/5R1R w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Kg1",
+      "pgn": "",
+      "goal": "advantage"
     }
   ]
 }
