@@ -1,0 +1,2573 @@
+{
+  "mode": "dry-run",
+  "source": "D:\\ChessCoach\\web\\curriculum\\train-authored.json",
+  "duplicateDecisions": [
+    {
+      "id": "cx-023-cx-024",
+      "title": "CX-023 vs CX-024",
+      "kind": "exercise-duplicate",
+      "sameFenAndMove": true,
+      "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
+      "move": "e8=Q+",
+      "keepHint": "cx-023",
+      "repeatHint": "cx-024",
+      "decision": "pending",
+      "autoDelete": false,
+      "needs_manual_review": true,
+      "members": [
+        {
+          "id": "cx-023",
+          "code": "CX-023",
+          "title": "Balestra Mate #8",
+          "section": "",
+          "sectionId": "",
+          "themeId": null,
+          "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
+          "move": "e8=Q+",
+          "prompt": "Yanofsky, Daniel Abraham vs. Reshevsky, Samuel Herman\n1-0 Dallas Dallas 1957 ECO: C97\n\nAlbul mută",
+          "note": "",
+          "status": null,
+          "agentReady": null,
+          "role": "exercițiu",
+          "anchor": false
+        },
+        {
+          "id": "cx-024",
+          "code": "CX-024",
+          "title": "Balestra Mate #9",
+          "section": "",
+          "sectionId": "",
+          "themeId": null,
+          "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
+          "move": "e8=Q+",
+          "prompt": "Abdusattorov, Nodirbek vs. Golizadeh, Asghar\n1-0 Early Titled Tuesday intern op Chess.com INT 08 Feb 2022 Round: 1 ECO: B92\n\nAlbul mută",
+          "note": "",
+          "status": null,
+          "agentReady": null,
+          "role": "exercițiu",
+          "anchor": false
+        }
+      ],
+      "differences": [
+        "enunțurile diferă, deși poziția și mutarea sunt aceleași",
+        "titlurile diferă: „Balestra Mate #8” / „Balestra Mate #9”"
+      ],
+      "question": "Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?"
+    },
+    {
+      "id": "cx-033-cx-034",
+      "title": "CX-033 vs CX-034",
+      "kind": "exercise-duplicate",
+      "sameFenAndMove": true,
+      "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
+      "move": "Qxh3+",
+      "keepHint": "cx-033",
+      "repeatHint": "cx-034",
+      "decision": "pending",
+      "autoDelete": false,
+      "needs_manual_review": true,
+      "members": [
+        {
+          "id": "cx-033",
+          "code": "CX-033",
+          "title": "Arabian Mat#10",
+          "section": "",
+          "sectionId": "",
+          "themeId": null,
+          "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
+          "move": "Qxh3+",
+          "prompt": "Negrul mută",
+          "note": "Tiparul de mat",
+          "status": null,
+          "agentReady": null,
+          "role": "exercițiu",
+          "anchor": false
+        },
+        {
+          "id": "cx-034",
+          "code": "CX-034",
+          "title": "Arabian Mate#11",
+          "section": "",
+          "sectionId": "",
+          "themeId": null,
+          "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
+          "move": "Qxh3+",
+          "prompt": "Albul mută",
+          "note": "Tiparul de mat.",
+          "status": null,
+          "agentReady": null,
+          "role": "exercițiu",
+          "anchor": false
+        }
+      ],
+      "differences": [
+        "enunțurile diferă, deși poziția și mutarea sunt aceleași",
+        "titlurile diferă: „Arabian Mat#10” / „Arabian Mate#11”",
+        "CX-034 spune „Albul mută”, dar FEN-ul dă mutarea negrului"
+      ],
+      "question": "Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?"
+    },
+    {
+      "id": "cx-100-cx-101-cx-102",
+      "title": "CX-100 / CX-101 / CX-102",
+      "kind": "anchor-sketch-placeholder",
+      "sameFenAndMove": true,
+      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "move": "Kb2",
+      "keepHint": "",
+      "repeatHint": "",
+      "decision": "pending",
+      "autoDelete": false,
+      "needs_manual_review": true,
+      "members": [
+        {
+          "id": "cx-100",
+          "code": "CX-100",
+          "title": "Opoziția",
+          "section": "Opoziția",
+          "sectionId": "cx-100",
+          "themeId": "opposition",
+          "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+          "move": "Kb2",
+          "prompt": "",
+          "note": "",
+          "status": "needs-position",
+          "agentReady": false,
+          "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+          "anchor": true
+        },
+        {
+          "id": "cx-101",
+          "code": "CX-101",
+          "title": "Zugzwang-ul",
+          "section": "Zugzwang-ul",
+          "sectionId": "cx-101",
+          "themeId": "zugzwang",
+          "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+          "move": "Kb2",
+          "prompt": "",
+          "note": "",
+          "status": "needs-position",
+          "agentReady": false,
+          "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+          "anchor": true
+        },
+        {
+          "id": "cx-102",
+          "code": "CX-102",
+          "title": "Self-stalemate",
+          "section": "Autopatul",
+          "sectionId": "cx-102",
+          "themeId": "self-stalemate",
+          "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+          "move": "Kb2",
+          "prompt": "",
+          "note": "",
+          "status": "needs-position",
+          "agentReady": false,
+          "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+          "anchor": true
+        }
+      ],
+      "differences": [
+        "cele trei intrări sunt ancore de secțiune și schițe (status needs-position, agentReady false), nu exerciții pregătite",
+        "fiecare are alt titlu de temă (Opoziția, Zugzwang-ul, Autopatul), dar aceeași poziție-substitut și aceeași mutare Kb2",
+        "un exercițiu pregătit din același capitol, de exemplu CX-107, are status ready, agentReady true și texte didactice proprii"
+      ],
+      "question": "Înlocuiești poziția-substitut pe fiecare temă, păstrând ancorele și codurile, sau unești schițele după revizie?"
+    }
+  ],
+  "manualReview": [
+    {
+      "id": "cx-014",
+      "code": "CX-014",
+      "title": "Boden's Mate #8",
+      "fen": "7b/pqp2k1p/2bpp1pB/4P2R/1r3P2/1B4QP/2P4K/8 w - - 0 1",
+      "move": "Rf5+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "revizie manuală cerută; FEN-ul și mutarea rămân neschimbate"
+    },
+    {
+      "id": "cx-015",
+      "code": "CX-015",
+      "title": "Boden's Mate #9",
+      "fen": "2kr2r1/1ppn4/2p1pq1p/b7/N7/5QB1/1PP2P1P/R4BK1 w - - 0 1",
+      "move": "Nb6+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "revizie manuală cerută; FEN-ul și mutarea rămân neschimbate"
+    },
+    {
+      "id": "cx-023",
+      "code": "CX-023",
+      "title": "Balestra Mate #8",
+      "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
+      "move": "e8=Q+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
+    },
+    {
+      "id": "cx-024",
+      "code": "CX-024",
+      "title": "Balestra Mate #9",
+      "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
+      "move": "e8=Q+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
+    },
+    {
+      "id": "cx-033",
+      "code": "CX-033",
+      "title": "Arabian Mat#10",
+      "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
+      "move": "Qxh3+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
+    },
+    {
+      "id": "cx-034",
+      "code": "CX-034",
+      "title": "Arabian Mate#11",
+      "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
+      "move": "Qxh3+",
+      "role": "exercițiu",
+      "needs_manual_review": true,
+      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
+    },
+    {
+      "id": "cx-100",
+      "code": "CX-100",
+      "title": "Opoziția",
+      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "move": "Kb2",
+      "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+      "needs_manual_review": true,
+      "reason": "duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate"
+    },
+    {
+      "id": "cx-101",
+      "code": "CX-101",
+      "title": "Zugzwang-ul",
+      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "move": "Kb2",
+      "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+      "needs_manual_review": true,
+      "reason": "duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate"
+    },
+    {
+      "id": "cx-102",
+      "code": "CX-102",
+      "title": "Self-stalemate",
+      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "move": "Kb2",
+      "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
+      "needs_manual_review": true,
+      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
+    }
+  ],
+  "heldDrafts": [
+    {
+      "id": "cx-015",
+      "code": "CX-015",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Boden's Mate #9”."
+        },
+        "note": {
+          "from": "",
+          "to": "Cei doi nebuni lucrează pe diagonale încrucișate. Regele advers rămâne fără ieșire când aceste diagonale se taie lângă el. Mutarea de verificat este Nb6+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-023",
+      "code": "CX-023",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-024",
+      "code": "CX-024",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-033",
+      "code": "CX-033",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-034",
+      "code": "CX-034",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-100",
+      "code": "CX-100",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Citește opoziția regilor și alege câmpul din care adversarul trebuie să cedeze."
+        },
+        "note": {
+          "from": "",
+          "to": "Opoziția așază regii față în față, cu un număr impar de câmpuri între ei. Cine nu este la mutare păstrează opoziția. Mutarea de verificat este Kb2."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-101",
+      "code": "CX-101",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea după care adversarul este obligat să strice poziția."
+        },
+        "note": {
+          "from": "",
+          "to": "Zugzwang-ul apare când orice mutare a adversarului înrăutățește poziția. În finalul de pioni, acest lucru vine adesea din opoziție sau din câmpurile cheie. Mutarea de verificat este Kb2."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    },
+    {
+      "id": "cx-102",
+      "code": "CX-102",
+      "approved": false,
+      "needs_manual_review": true,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Verifică dacă regele poate fi lăsat fără mutare legală și dacă aceasta este ținta poziției."
+        },
+        "note": {
+          "from": "",
+          "to": "Autopatul lasă partea la mutare fără mutare legală, deși regele nu este în șah. În final, acest rezultat poate salva o poziție pierdută. Mutarea de verificat este Kb2."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ],
+      "holdReason": "schița este reținută până la decizia manuală"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "cx-001",
+      "code": "CX-001",
+      "title": "Pillsbury's mate #3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        },
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută matul lui Pillsbury. Alege mutarea abia după ce ai văzut câmpurile de fugă ale regelui."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-002",
+      "code": "CX-002",
+      "title": "Pillbury mate #4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-003",
+      "code": "CX-003",
+      "title": "Pillsbury mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-004",
+      "code": "CX-004",
+      "title": "Pillsbury mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-005",
+      "code": "CX-005",
+      "title": "Pillsbury mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-006",
+      "code": "CX-006",
+      "title": "Pillsbury mate #8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-007",
+      "code": "CX-007",
+      "title": "Pillsbury mate #9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-008",
+      "code": "CX-008",
+      "title": "Pillsbury mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-009",
+      "code": "CX-009",
+      "title": "Boden's mate #1",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        },
+        "note": {
+          "from": "",
+          "to": "Cei doi nebuni lucrează pe diagonale încrucișate. Regele advers rămâne fără ieșire când aceste diagonale se taie lângă el. Mutarea de verificat este Ba6#."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-012",
+      "code": "CX-012",
+      "title": "Boden's Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-016",
+      "code": "CX-016",
+      "title": "Boden's Mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "note": {
+          "from": "",
+          "to": "Cei doi nebuni lucrează pe diagonale încrucișate. Regele advers rămâne fără ieșire când aceste diagonale se taie lângă el. Mutarea de verificat este Ne6+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-017",
+      "code": "CX-017",
+      "title": "Balaestra Mate #2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Bc7#."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-018",
+      "code": "CX-018",
+      "title": "Balestra Mate #3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf6+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-019",
+      "code": "CX-019",
+      "title": "Balestra Mate #4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf8+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-020",
+      "code": "CX-020",
+      "title": "Balestra Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-021",
+      "code": "CX-021",
+      "title": "Balestra Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qxh3+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-022",
+      "code": "CX-022",
+      "title": "balestra Mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Nh4+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-025",
+      "code": "CX-025",
+      "title": "Balestra Mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qe7+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-026",
+      "code": "CX-026",
+      "title": "Balestra Mate #11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        },
+        "note": {
+          "from": "",
+          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qh4+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-027",
+      "code": "CX-027",
+      "title": "Arabian Mate #4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-028",
+      "code": "CX-028",
+      "title": "Arabian Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-029",
+      "code": "CX-029",
+      "title": "Arabian Mate#6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-031",
+      "code": "CX-031",
+      "title": "Arabina Mate#8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-032",
+      "code": "CX-032",
+      "title": "Arabian Mate#9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-035",
+      "code": "CX-035",
+      "title": "Arabian Mate#12",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-036",
+      "code": "CX-036",
+      "title": "Arabian mate#13",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-037",
+      "code": "CX-037",
+      "title": "Arabian Mate#14",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-038",
+      "code": "CX-038",
+      "title": "Arabian Mate#15",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-039",
+      "code": "CX-039",
+      "title": "Anastasia's Mate#5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-040",
+      "code": "CX-040",
+      "title": "Anastasia Mate#6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-041",
+      "code": "CX-041",
+      "title": "Anastasia Mate#7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-042",
+      "code": "CX-042",
+      "title": "Anastasia Mate#8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-043",
+      "code": "CX-043",
+      "title": "Anastasia Mate#9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-044",
+      "code": "CX-044",
+      "title": "Anastasia Mate#10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-045",
+      "code": "CX-045",
+      "title": "Anastasia Mate#11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-046",
+      "code": "CX-046",
+      "title": "Anastasia Mate#12",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-047",
+      "code": "CX-047",
+      "title": "Blind Swine Mate #4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-048",
+      "code": "CX-048",
+      "title": "Blind Swine Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-049",
+      "code": "CX-049",
+      "title": "Blind Swine Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-050",
+      "code": "CX-050",
+      "title": "Blind Swine Mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-051",
+      "code": "CX-051",
+      "title": "Blind Swine Mate #8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-052",
+      "code": "CX-052",
+      "title": "Blind Swine Mate #9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-053",
+      "code": "CX-053",
+      "title": "Blind Swine Mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-054",
+      "code": "CX-054",
+      "title": "Blind Swine Mate #11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-055",
+      "code": "CX-055",
+      "title": "Back-Rank Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-056",
+      "code": "CX-056",
+      "title": "Back-Rank Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-057",
+      "code": "CX-057",
+      "title": "Back-Rank Mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-058",
+      "code": "CX-058",
+      "title": "Back-Rank Mate #8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-059",
+      "code": "CX-059",
+      "title": "Back-Rank Mate #9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-060",
+      "code": "CX-060",
+      "title": "#10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-061",
+      "code": "CX-061",
+      "title": "Back-Rank Mate #11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-062",
+      "code": "CX-062",
+      "title": "Back-Rank Mate #12",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-063",
+      "code": "CX-063",
+      "title": "Back-Rank Mate #13",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-064",
+      "code": "CX-064",
+      "title": "Back-Rank Mate #14",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-065",
+      "code": "CX-065",
+      "title": "Back-Rank Mate #15",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-066",
+      "code": "CX-066",
+      "title": "Back-Rank Mate #16",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-067",
+      "code": "CX-067",
+      "title": "Back-Rank Mate #17",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-068",
+      "code": "CX-068",
+      "title": "Hook Mate #4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-069",
+      "code": "CX-069",
+      "title": "Hook Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-070",
+      "code": "CX-070",
+      "title": "Hook Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-071",
+      "code": "CX-071",
+      "title": "Hook Mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-072",
+      "code": "CX-072",
+      "title": "Hook Mate #8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-073",
+      "code": "CX-073",
+      "title": "Hook Mate #9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-074",
+      "code": "CX-074",
+      "title": "Hook Mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-075",
+      "code": "CX-075",
+      "title": "Hook Mate #11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-076",
+      "code": "CX-076",
+      "title": "Hook Mate #12",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-077",
+      "code": "CX-077",
+      "title": "Hook Mate #13",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-078",
+      "code": "CX-078",
+      "title": "Hook Mate #14",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-079",
+      "code": "CX-079",
+      "title": "Hook Mate #15",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-080",
+      "code": "CX-080",
+      "title": "Smothered Mate #5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-081",
+      "code": "CX-081",
+      "title": "Smothered Mate #6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-082",
+      "code": "CX-082",
+      "title": "Smothered Mate #7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-083",
+      "code": "CX-083",
+      "title": "Smothered Mate #8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-084",
+      "code": "CX-084",
+      "title": "Smothered Mate #9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-085",
+      "code": "CX-085",
+      "title": "Smothered Mate #10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-086",
+      "code": "CX-086",
+      "title": "#1",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "easy"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-087",
+      "code": "CX-087",
+      "title": "#2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-088",
+      "code": "CX-088",
+      "title": "#3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-089",
+      "code": "CX-089",
+      "title": "#4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-090",
+      "code": "CX-090",
+      "title": "#5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-091",
+      "code": "CX-091",
+      "title": "#6",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-092",
+      "code": "CX-092",
+      "title": "#7",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-093",
+      "code": "CX-093",
+      "title": "#8",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "mate"
+        },
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-094",
+      "code": "CX-094",
+      "title": "#9",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-095",
+      "code": "CX-095",
+      "title": "#10",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-096",
+      "code": "CX-096",
+      "title": "#11",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-097",
+      "code": "CX-097",
+      "title": "Dublu șah",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "difficulty": {
+          "from": "",
+          "to": "medium"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-098",
+      "code": "CX-098",
+      "title": "Zidurile de pioni",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "advantage"
+        },
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Desenează pătratul pionului și calculează dacă regele advers îl poate opri. Alege mutarea abia după acest calcul."
+        },
+        "note": {
+          "from": "",
+          "to": "Pătratul pornește de la pion și ajunge pe linia de promovare, cu latura egală cu drumul rămas. Observă dacă regele advers este în interiorul pătratului. Mutarea de verificat este d5."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-099",
+      "code": "CX-099",
+      "title": "Triangulația",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută triunghiul prin care regele pierde un timp și îi lasă adversarului mutarea. Alege mutarea abia după ce ai văzut câmpurile de așteptare."
+        },
+        "note": {
+          "from": "",
+          "to": "Triangulația mută regele pe trei câmpuri ca să schimbe cine este la mutare. Perechea de câmpuri corespondente decide cine cedează. Mutarea de verificat este Kc4."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-104",
+      "code": "CX-104",
+      "title": "Câmpuri corespondente",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Găsește câmpul corespondent pentru rege. Alege mutarea abia după ce ai văzut perechea de câmpuri."
+        },
+        "note": {
+          "from": "",
+          "to": "Două câmpuri sunt corespondente dacă, în poziția dată, cine este la mutare din câmpul său pierde opoziția sau pătrunderea. Pe coloana blocată, harta acestor perechi înlocuiește calculul orb. Mutarea de verificat este Kb1."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-106",
+      "code": "CX-106",
+      "title": "Pionul c și regele de pe e4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "advantage"
+        },
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Desenează pătratul pionului și calculează dacă regele advers îl poate opri. Alege mutarea abia după acest calcul."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-107",
+      "code": "CX-107",
+      "title": "Regele de pe câmpul de promovare",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "advantage"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-108",
+      "code": "CX-108",
+      "title": "Pionii de pe g5 și h5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "advantage"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-110",
+      "code": "CX-110",
+      "title": "Regele alb fără pion",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Desenează pătratul pionului și calculează dacă regele advers îl poate opri. Alege mutarea abia după acest calcul."
+        },
+        "note": {
+          "from": "",
+          "to": "Pătratul pornește de la pion și ajunge pe linia de promovare, cu latura egală cu drumul rămas. Observă dacă regele advers este în interiorul pătratului. Mutarea de verificat este Ka4."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-111",
+      "code": "CX-111",
+      "title": "Regele care se retrage",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Desenează pătratul pionului și calculează dacă regele advers îl poate opri. Alege mutarea abia după acest calcul."
+        },
+        "note": {
+          "from": "",
+          "to": "Pătratul pornește de la pion și ajunge pe linia de promovare, cu latura egală cu drumul rămas. Observă dacă regele advers este în interiorul pătratului. Mutarea de verificat este Kb1."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-112",
+      "code": "CX-112",
+      "title": "Regele alb taie drumul",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "goal": {
+          "from": "",
+          "to": "advantage"
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-113",
+      "code": "CX-113",
+      "title": "Regii de pe prima linie",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Calculează drumul regelui advers și așază-ți regele pe câmpurile de trecere. Alege mutarea abia după ce ai văzut acest drum."
+        },
+        "note": {
+          "from": "",
+          "to": "Blocarea regelui advers înseamnă să îi ocupi câmpurile de trecere cu propriul rege. Drumul drept și drumul în zigzag costă același număr de mutări. Mutarea de verificat este Kb1."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-114",
+      "code": "CX-114",
+      "title": "#1",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Negrul mută. Caută ideea legăturii. Numește piesa care nu se poate mișca, apoi alege mutarea."
+        },
+        "note": {
+          "from": "",
+          "to": "Legătura ține o piesă pe linia regelui sau a unei piese mai valoroase. Piesa legată nu poate opri atacul. Mutarea de verificat este Qxh3+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-115",
+      "code": "CX-115",
+      "title": "Dublu șah și mat",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută Dublu șah. Alege mutarea abia după ce ai văzut câmpurile de fugă ale regelui."
+        },
+        "note": {
+          "from": "",
+          "to": "Dublul șah apare când o singură mutare face ca două piese să atace regele. Regele trebuie să mute. Mutarea de verificat este Nc6#."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-117",
+      "code": "CX-117",
+      "title": "#2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "note": {
+          "from": "",
+          "to": "Legătura ține o piesă pe linia regelui sau a unei piese mai valoroase. Piesa legată nu poate opri atacul. Mutarea de verificat este Re8+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-118",
+      "code": "CX-118",
+      "title": "#18",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „matul pe ultima linie”."
+        },
+        "note": {
+          "from": "",
+          "to": "Matul pe ultima linie apare când regele este închis de propriii pioni. Caută coloana sau linia pe care piesa grea poate intra. Mutarea de verificat este Qxc4."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-119",
+      "code": "CX-119",
+      "title": "#2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută furculița. Găsește piesa care atacă două ținte deodată."
+        },
+        "note": {
+          "from": "",
+          "to": "Furculița atacă două ținte cu aceeași piesă. Notează ambele ținte înainte de a juca. Mutarea de verificat este Bg5."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-120",
+      "code": "CX-120",
+      "title": "#3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută furculița. Găsește piesa care atacă două ținte deodată."
+        },
+        "note": {
+          "from": "",
+          "to": "Furculița atacă două ținte cu aceeași piesă. Notează ambele ținte înainte de a juca. Mutarea de verificat este Nf6+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-121",
+      "code": "CX-121",
+      "title": "#19",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută matul pe ultima linie. Alege mutarea abia după ce ai văzut câmpurile de fugă ale regelui."
+        },
+        "note": {
+          "from": "",
+          "to": "Matul pe ultima linie apare când regele este închis de propriii pioni. Caută coloana sau linia pe care piesa grea poate intra. Mutarea de verificat este Qxa8+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-122",
+      "code": "CX-122",
+      "title": "#3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută ideea legăturii. Numește piesa care nu se poate mișca, apoi alege mutarea."
+        },
+        "note": {
+          "from": "",
+          "to": "Legătura ține o piesă pe linia regelui sau a unei piese mai valoroase. Piesa legată nu poate opri atacul. Mutarea de verificat este Kg1."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    }
+  ],
+  "markers": [
+    {
+      "id": "cx-014",
+      "code": "CX-014",
+      "needs_manual_review": true,
+      "duplicateGroup": "",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-015",
+      "code": "CX-015",
+      "needs_manual_review": true,
+      "duplicateGroup": "",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-023",
+      "code": "CX-023",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-023-cx-024",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-024",
+      "code": "CX-024",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-023-cx-024",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-033",
+      "code": "CX-033",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-033-cx-034",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-034",
+      "code": "CX-034",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-033-cx-034",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-100",
+      "code": "CX-100",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-100-cx-101-cx-102",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-101",
+      "code": "CX-101",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-100-cx-101-cx-102",
+      "reviewDecision": "pending",
+      "approved": false
+    },
+    {
+      "id": "cx-102",
+      "code": "CX-102",
+      "needs_manual_review": true,
+      "duplicateGroup": "cx-100-cx-101-cx-102",
+      "reviewDecision": "pending",
+      "approved": false
+    }
+  ],
+  "applyRequires": [
+    "--apply",
+    "--confirm DA",
+    "--tranche texts|markers"
+  ]
+}

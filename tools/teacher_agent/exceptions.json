@@ -1,0 +1,4 @@
+{
+  "allowSectionAnchorSelfId": true,
+  "allowedCodeGaps": ["CX-103", "CX-105"]
+}

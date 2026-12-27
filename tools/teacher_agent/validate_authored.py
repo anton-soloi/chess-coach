@@ -15,6 +15,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = ROOT / 'web' / 'curriculum' / 'train-authored.json'
 DEFAULT_SECTIONS = ROOT / 'web' / 'curriculum' / 'train-sections.json'
+DEFAULT_EXCEPTIONS = Path(__file__).resolve().parent / 'exceptions.json'
+STRICT_POLICY = {
+    'allowSectionAnchorSelfId': False,
+    'allowedCodeGaps': [],
+}
 
 REQUIRED = ('id', 'code', 'title', 'fen')
 SAN_TOKEN = re.compile(
@@ -87,7 +92,46 @@ def section_anchor(exercises) -> dict[str, dict]:
     return {str(item.get('id') or ''): item for item in exercises if item.get('id')}
 
 
-def audit(data, sections) -> dict:
+def load_policy(path: Path | None = None) -> dict:
+    target = path or DEFAULT_EXCEPTIONS
+    if not target.is_file():
+        return dict(STRICT_POLICY)
+    data = load_json(target)
+    if not isinstance(data, dict):
+        return dict(STRICT_POLICY)
+    gaps = data.get('allowedCodeGaps') if isinstance(data.get('allowedCodeGaps'), list) else []
+    return {
+        'allowSectionAnchorSelfId': bool(data.get('allowSectionAnchorSelfId')),
+        'allowedCodeGaps': [str(item).strip() for item in gaps if str(item).strip()],
+    }
+
+
+def section_children(exercises, ident: str) -> list[dict]:
+    return [
+        item for item in exercises
+        if str(item.get('id') or '').strip() != ident
+        and str(item.get('sectionId') or '').strip() == ident
+    ]
+
+
+def is_section_anchor(item, exercises) -> bool:
+    ident = str(item.get('id') or '').strip()
+    section_id = str(item.get('sectionId') or '').strip()
+    section = str(item.get('section') or '').strip()
+    if not ident or section_id != ident:
+        return False
+    if section_children(exercises, ident):
+        return True
+    if not section:
+        return False
+    same_title = [
+        other for other in exercises
+        if str(other.get('section') or '').strip() == section
+    ]
+    return len(same_title) == 1
+
+
+def audit(data, sections, policy=None) -> dict:
     errors = []
     warnings = []
     if not isinstance(data, dict) or not isinstance(data.get('exercises'), list):
@@ -97,7 +141,9 @@ def audit(data, sections) -> dict:
             'entries': [],
         }
     exercises = data['exercises']
-    anchors = section_anchor([item for item in exercises if isinstance(item, dict)])
+    policy = policy if isinstance(policy, dict) else load_policy()
+    records = [item for item in exercises if isinstance(item, dict)]
+    anchors = section_anchor(records)
     outline = known_outline_ids(anchors.values(), sections)
     seen_ids = {}
     seen_codes = {}
@@ -172,7 +218,9 @@ def audit(data, sections) -> dict:
             row_warnings.append('sectionId este setat, dar titlul secțiunii este gol')
         if section_id:
             if section_id == ident:
-                row_warnings.append('sectionId indică propriul exercițiu')
+                allowed_anchor = policy.get('allowSectionAnchorSelfId') and is_section_anchor(item, records)
+                if not allowed_anchor:
+                    row_warnings.append('sectionId indică propriul exercițiu')
             elif section_id not in outline:
                 errors.append(f'{label}: sectionId {section_id} nu există în exerciții, secțiuni sau arbore')
             anchor = anchors.get(section_id)
@@ -210,9 +258,11 @@ def audit(data, sections) -> dict:
     numbers = sorted(int(match.group(1)) for code in seen_codes if (match := CODE_NUM.fullmatch(code)))
     if numbers:
         missing = [number for number in range(numbers[0], numbers[-1] + 1) if number not in set(numbers)]
-        if missing:
-            shown = ', '.join(f'CX-{number:03d}' for number in missing[:12])
-            extra = '' if len(missing) <= 12 else f' și încă {len(missing) - 12}'
+        allowed = set(policy.get('allowedCodeGaps') or [])
+        blocked = [number for number in missing if f'CX-{number:03d}' not in allowed]
+        if blocked:
+            shown = ', '.join(f'CX-{number:03d}' for number in blocked[:12])
+            extra = '' if len(blocked) <= 12 else f' și încă {len(blocked) - 12}'
             warnings.append(f'lacune în șirul de coduri: {shown}{extra}')
     for title, ids in section_titles.items():
         if len(ids) > 1:
@@ -268,7 +318,7 @@ def main(argv: list[str]) -> int:
             sections = stored.get('sections') if isinstance(stored, dict) else []
         except json.JSONDecodeError:
             sections = []
-    report = audit(data, sections if isinstance(sections, list) else [])
+    report = audit(data, sections if isinstance(sections, list) else [], load_policy())
     print_summary(source, report)
     return 1 if report.get('errors') else 0
 
