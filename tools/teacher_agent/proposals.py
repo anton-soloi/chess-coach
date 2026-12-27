@@ -5,42 +5,12 @@ Nu scrie în train-authored.json. FEN-ul și mutările existente rămân neschim
 
 from __future__ import annotations
 
+import re
+
 MANUAL_IDS = {
     'cx-014',
     'cx-015',
-    'cx-100',
-    'cx-101',
 }
-
-DUPLICATE_GROUPS = (
-    {
-        'id': 'cx-023-cx-024',
-        'title': 'CX-023 vs CX-024',
-        'keepHint': 'cx-023',
-        'repeatHint': 'cx-024',
-        'ids': ('cx-023', 'cx-024'),
-        'kind': 'exercise-duplicate',
-    },
-    {
-        'id': 'cx-033-cx-034',
-        'title': 'CX-033 vs CX-034',
-        'keepHint': 'cx-033',
-        'repeatHint': 'cx-034',
-        'ids': ('cx-033', 'cx-034'),
-        'kind': 'exercise-duplicate',
-    },
-    {
-        'id': 'cx-100-cx-101-cx-102',
-        'title': 'CX-100 / CX-101 / CX-102',
-        'keepHint': '',
-        'repeatHint': '',
-        'ids': ('cx-100', 'cx-101', 'cx-102'),
-        'kind': 'anchor-sketch-placeholder',
-    },
-)
-
-DUPLICATE_IDS = {ident for group in DUPLICATE_GROUPS for ident in group['ids']}
-REVIEW_IDS = MANUAL_IDS | DUPLICATE_IDS
 
 FILLABLE = ('difficulty', 'goal', 'prompt', 'note')
 MARKER_FIELDS = ('needs_manual_review', 'duplicateGroup', 'reviewDecision')
@@ -270,66 +240,153 @@ def duplicate_entry(item) -> dict:
     }
 
 
-def build_duplicate_decisions(exercises) -> list[dict]:
-    records = by_id(exercises)
-    decisions = []
-    for group in DUPLICATE_GROUPS:
-        members = [duplicate_entry(records[ident]) for ident in group['ids'] if ident in records]
-        fens = {item['fen'] for item in members}
-        moves = {item['move'] for item in members}
-        same_position = len(fens) == 1 and len(moves) == 1 and bool(members)
+def is_needs_position_anchor(item) -> bool:
+    return is_section_anchor(item) and item.get('agentReady') is False
+
+
+def position_key(item) -> tuple[str, str] | None:
+    fen = str(item.get('fen') or '').strip()
+    move = str(item.get('move') or '').strip()
+    if fen and move:
+        return fen, move
+    return None
+
+
+def member_ids(group) -> tuple[str, ...]:
+    ids = []
+    for member in group.get('members') or []:
+        ident = str(member.get('id') or '').strip()
+        if ident:
+            ids.append(ident)
+    if not ids:
+        ids = [str(value).strip() for value in group.get('ids') or [] if str(value).strip()]
+    return tuple(sorted(ids))
+
+
+def group_title(members) -> str:
+    codes = [str(item.get('code') or item.get('id') or '') for item in members]
+    if len(codes) == 2:
+        return f'{codes[0]} vs {codes[1]}'
+    return ' / '.join(codes)
+
+
+def live_duplicate_groups(exercises) -> list[dict]:
+    buckets = {}
+    for item in exercises:
+        key = position_key(item)
+        if key is None:
+            continue
+        buckets.setdefault(key, []).append(item)
+    groups = []
+    for (fen, move), rows in buckets.items():
+        if len(rows) < 2:
+            continue
+        members = [duplicate_entry(item) for item in rows]
         differences = []
-        if group['kind'] == 'exercise-duplicate' and len(members) == 2:
-            first, second = members
-            if first['prompt'] != second['prompt']:
-                differences.append('enunțurile diferă, deși poziția și mutarea sunt aceleași')
-            if first['title'] != second['title']:
-                differences.append(f"titlurile diferă: „{first['title']}” / „{second['title']}”")
-            turn = turn_of(first['fen'])
-            for item in members:
-                prompt = item['prompt'].lower()
-                if turn == 'b' and 'albul mută' in prompt:
-                    differences.append(f"{item['code']} spune „Albul mută”, dar FEN-ul dă mutarea negrului")
-                if turn == 'w' and 'negrul mută' in prompt:
-                    differences.append(f"{item['code']} spune „Negrul mută”, dar FEN-ul dă mutarea albului")
-        if group['kind'] == 'anchor-sketch-placeholder':
-            differences.append(
-                'cele trei intrări sunt ancore de secțiune și schițe (status needs-position, agentReady false), nu exerciții pregătite'
-            )
-            differences.append(
-                'fiecare are alt titlu de temă (Opoziția, Zugzwang-ul, Autopatul), dar aceeași poziție-substitut și aceeași mutare Kb2'
-            )
-            differences.append(
-                'un exercițiu pregătit din același capitol, de exemplu CX-107, are status ready, agentReady true și texte didactice proprii'
-            )
-        decisions.append({
-            'id': group['id'],
-            'title': group['title'],
-            'kind': group['kind'],
-            'sameFenAndMove': same_position,
-            'fen': next(iter(fens), ''),
-            'move': next(iter(moves), ''),
-            'keepHint': group['keepHint'],
-            'repeatHint': group['repeatHint'],
+        prompts = {item['prompt'] for item in members}
+        titles = {item['title'] for item in members}
+        if len(prompts) > 1:
+            differences.append('enunțurile diferă, deși poziția și mutarea sunt aceleași')
+        if len(titles) > 1:
+            differences.append('titlurile diferă: ' + ' / '.join(f'„{title}”' for title in sorted(titles)))
+        groups.append({
+            'id': '-'.join(item['id'] for item in members),
+            'title': group_title(members),
+            'kind': 'exercise-duplicate',
+            'sameFenAndMove': True,
+            'fen': fen,
+            'move': move,
+            'keepHint': members[0]['id'],
+            'repeatHint': members[1]['id'] if len(members) > 1 else '',
             'decision': 'pending',
             'autoDelete': False,
             'needs_manual_review': True,
             'members': members,
+            'ids': [item['id'] for item in members],
             'differences': differences,
-            'question': (
-                'Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?'
-                if group['kind'] == 'exercise-duplicate'
-                else 'Înlocuiești poziția-substitut pe fiecare temă, păstrând ancorele și codurile, sau unești schițele după revizie?'
-            ),
+            'question': 'Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?',
         })
-    return decisions
+    groups.sort(key=lambda item: item['title'])
+    return groups
 
 
-def review_reason(ident: str) -> str:
-    if ident in DUPLICATE_IDS and ident in MANUAL_IDS:
+def resolved_duplicate_groups(exercises, previous) -> list[dict]:
+    records = by_id(exercises)
+    live_keys = {member_ids(group) for group in live_duplicate_groups(exercises)}
+    resolved = []
+    seen = set()
+    for old in previous or []:
+        key = member_ids(old)
+        if len(key) < 2:
+            key = tuple(sorted(str(value).strip() for value in (old.get('ids') or []) if str(value).strip()))
+        if len(key) < 2:
+            key = tuple(sorted(set(re.findall(r'cx-\d+', str(old.get('id') or '')))))
+        if len(key) < 2 or key in live_keys or key in seen:
+            continue
+        seen.add(key)
+        members = [duplicate_entry(records[ident]) for ident in key if ident in records]
+        fens = {item['fen'] for item in members}
+        moves = {item['move'] for item in members}
+        same_position = len(members) >= 2 and len(fens) == 1 and len(moves) == 1
+        if same_position:
+            continue
+        missing = [ident for ident in key if ident not in records]
+        differences = []
+        if missing:
+            differences.append('membri lipsă față de raportul anterior: ' + ', '.join(missing))
+        if len(members) >= 2 and not same_position:
+            differences.append('poziția sau mutarea nu mai coincid pentru toți membrii rămași')
+        elif len(members) < 2:
+            differences.append('grupul nu mai are cel puțin doi membri')
+        resolved.append({
+            'id': old.get('id') or '-'.join(key),
+            'title': old.get('title') or group_title(members) or '-'.join(key),
+            'kind': old.get('kind') or 'exercise-duplicate',
+            'sameFenAndMove': False,
+            'fen': next(iter(fens), '') if len(fens) == 1 else '',
+            'move': next(iter(moves), '') if len(moves) == 1 else '',
+            'keepHint': '',
+            'repeatHint': '',
+            'decision': 'resolved',
+            'autoDelete': False,
+            'needs_manual_review': False,
+            'members': members,
+            'ids': list(key),
+            'differences': differences,
+            'question': 'Grupul anterior nu mai este un duplicat activ de poziție și mutare.',
+        })
+    return resolved
+
+
+def build_duplicate_decisions(exercises, previous=None) -> list[dict]:
+    return live_duplicate_groups(exercises) + resolved_duplicate_groups(exercises, previous)
+
+
+def needs_position_anchors(exercises) -> list[dict]:
+    rows = []
+    for item in exercises:
+        if not is_needs_position_anchor(item):
+            continue
+        rows.append({
+            'id': str(item.get('id') or ''),
+            'code': str(item.get('code') or ''),
+            'title': str(item.get('title') or ''),
+            'section': str(item.get('section') or ''),
+            'sectionId': str(item.get('sectionId') or ''),
+            'fen': str(item.get('fen') or ''),
+            'move': str(item.get('move') or ''),
+            'status': item.get('status'),
+            'agentReady': item.get('agentReady'),
+            'role': role_of(item),
+        })
+    return rows
+
+
+def review_reason(ident: str, duplicate_ids: set[str]) -> str:
+    if ident in duplicate_ids and ident in MANUAL_IDS:
         return 'duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate'
-    if ident in DUPLICATE_IDS:
-        return 'duplicat confirmat de poziție și mutare; așteaptă decizia manuală'
+    if ident in duplicate_ids:
+        return 'duplicat de poziție și mutare detectat la rulare; așteaptă decizia manuală'
     if ident in MANUAL_IDS:
         return 'revizie manuală cerută; FEN-ul și mutarea rămân neschimbate'
     return ''
@@ -355,16 +412,35 @@ def empty_fields(item) -> dict:
     return fields
 
 
-def build_proposals(exercises) -> dict:
+def build_proposals(exercises, previous=None) -> dict:
     records = [item for item in exercises if isinstance(item, dict)]
-    decisions = build_duplicate_decisions(records)
+    previous_groups = []
+    if isinstance(previous, dict):
+        previous_groups = previous.get('duplicateDecisions') or []
+    decisions = build_duplicate_decisions(records, previous_groups)
+    duplicate_ids = {
+        member.get('id')
+        for group in decisions
+        if group.get('decision') == 'pending'
+        for member in group.get('members') or []
+        if member.get('id')
+    }
+    review_ids = set(MANUAL_IDS) | duplicate_ids
+    group_by_member = {}
+    for group in decisions:
+        if group.get('decision') != 'pending':
+            continue
+        for member in group.get('members') or []:
+            ident = str(member.get('id') or '')
+            if ident:
+                group_by_member[ident] = group.get('id') or ''
     drafts = []
     held = []
     manual = []
     for item in records:
         ident = str(item.get('id') or '').strip()
         code = str(item.get('code') or '').strip()
-        review = ident in REVIEW_IDS
+        review = ident in review_ids
         fields = empty_fields(item)
         if review:
             manual.append({
@@ -375,12 +451,15 @@ def build_proposals(exercises) -> dict:
                 'move': str(item.get('move') or ''),
                 'role': role_of(item),
                 'needs_manual_review': True,
-                'reason': review_reason(ident),
+                'reason': review_reason(ident, duplicate_ids),
             })
             if fields:
                 held.append({
                     'id': ident,
                     'code': code,
+                    'section': str(item.get('section') or ''),
+                    'sectionId': str(item.get('sectionId') or ''),
+                    'parentId': str(item.get('parentId') or ''),
                     'approved': False,
                     'needs_manual_review': True,
                     'apply': False,
@@ -395,6 +474,9 @@ def build_proposals(exercises) -> dict:
             'id': ident,
             'code': code,
             'title': str(item.get('title') or ''),
+            'section': str(item.get('section') or ''),
+            'sectionId': str(item.get('sectionId') or ''),
+            'parentId': str(item.get('parentId') or ''),
             'approved': False,
             'needs_manual_review': False,
             'apply': False,
@@ -407,13 +489,14 @@ def build_proposals(exercises) -> dict:
             'id': item['id'],
             'code': item['code'],
             'needs_manual_review': True,
-            'duplicateGroup': next((group['id'] for group in DUPLICATE_GROUPS if item['id'] in group['ids']), ''),
+            'duplicateGroup': group_by_member.get(item['id'], ''),
             'reviewDecision': 'pending',
             'approved': False,
         })
     return {
         'mode': 'dry-run',
         'duplicateDecisions': decisions,
+        'needsPositionAnchors': needs_position_anchors(records),
         'manualReview': manual,
         'heldDrafts': held,
         'drafts': drafts,
@@ -428,14 +511,19 @@ def render_markdown(payload: dict) -> str:
         '',
         'Nicio modificare nu este aplicată în `web/curriculum/train-authored.json`.',
         'FEN-ul și mutările existente rămân neschimbate. Nicio intrare nu este ștearsă.',
-        'Lacunele `CX-103` și `CX-105` rămân permise.',
+        'Lacunele de cod permise rămân cele din `exceptions.json`.',
         '',
         '## Decizie duplicate',
         '',
-        'Fiecare grup așteaptă o decizie manuală. Agentul nu șterge și nu unește intrări.',
+        'Grupurile active sunt calculate după FEN și mutare, doar când există cel puțin doi membri.',
+        'Agentul nu șterge și nu unește intrări.',
         '',
     ]
-    for group in payload.get('duplicateDecisions') or []:
+    decisions = payload.get('duplicateDecisions') or []
+    if not decisions:
+        lines.append('Niciun duplicat activ de poziție și mutare.')
+        lines.append('')
+    for group in decisions:
         lines.append(f"### {group.get('title')}")
         lines.append('')
         lines.append(f"- Tip: `{group.get('kind')}`")
@@ -444,15 +532,15 @@ def render_markdown(payload: dict) -> str:
             lines.append(f"- FEN: `{group.get('fen')}`")
         if group.get('move'):
             lines.append(f"- Mutare: `{group.get('move')}`")
-        if group.get('keepHint') and group.get('repeatHint'):
+        if group.get('decision') == 'pending' and group.get('keepHint') and group.get('repeatHint'):
             lines.append(f"- `{group.get('repeatHint')}` repetă `{group.get('keepHint')}`")
-        lines.append('- Decizie: `pending`')
+        lines.append(f"- Decizie: `{group.get('decision') or 'pending'}`")
         lines.append('- Ștergere automată: nu')
         lines.append('')
         for member in group.get('members') or []:
             lines.append(
                 f"- {member.get('code')} (`{member.get('id')}`): {member.get('title')}. "
-                f"Rol: {member.get('role')}. Mutare: `{member.get('move')}`."
+                f"Rol: {member.get('role')}. FEN: `{member.get('fen')}`. Mutare: `{member.get('move')}`."
             )
         if group.get('differences'):
             lines.append('')
@@ -462,7 +550,18 @@ def render_markdown(payload: dict) -> str:
         lines.append('')
         lines.append(group.get('question') or '')
         lines.append('')
-    lines.extend(['## Revizie manuală', ''])
+    lines.extend(['## Ancore needs-position', ''])
+    anchors = payload.get('needsPositionAnchors') or []
+    if not anchors:
+        lines.append('Nicio ancoră needs-position.')
+        lines.append('')
+    for item in anchors:
+        lines.append(
+            f"- {item.get('code')} (`{item.get('id')}`): {item.get('title')}. "
+            f"FEN: `{item.get('fen')}`. Mutare: `{item.get('move')}`. "
+            f"status: `{item.get('status')}`, agentReady: false."
+        )
+    lines.extend(['', '## Revizie manuală', ''])
     for item in payload.get('manualReview') or []:
         move = item.get('move') or '(fără mutare)'
         lines.append(
@@ -479,7 +578,7 @@ def render_markdown(payload: dict) -> str:
             lines.append(f"- `{name}`: `{change.get('to')}`")
         lines.append('')
     lines.extend(['## Schițe pentru câmpuri goale', ''])
-    lines.append('Toate schițele au `approved: false`. Aplicarea textelor cere aprobare explicită în `draft_texts.json`.')
+    lines.append('Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se păstrează doar dacă textul schiței nu s-a schimbat.')
     lines.append('')
     for item in payload.get('drafts') or []:
         fields = item.get('fields') or {}
@@ -497,6 +596,7 @@ def draft_texts_payload(payload: dict) -> dict:
         'mode': payload.get('mode') or 'dry-run',
         'source': payload.get('source'),
         'duplicateDecisions': payload.get('duplicateDecisions') or [],
+        'needsPositionAnchors': payload.get('needsPositionAnchors') or [],
         'manualReview': payload.get('manualReview') or [],
         'heldDrafts': payload.get('heldDrafts') or [],
         'drafts': payload.get('drafts') or [],
@@ -505,14 +605,70 @@ def draft_texts_payload(payload: dict) -> dict:
     }
 
 
-def apply_markers(data, payload) -> int:
+def draft_signature(draft) -> tuple:
+    fields = draft.get('fields') or {}
+    packed = []
+    for name in sorted(fields):
+        change = fields.get(name) or {}
+        packed.append((name, str(change.get('from') or ''), str(change.get('to') or '')))
+    return (
+        str(draft.get('id') or ''),
+        bool(draft.get('needs_manual_review')),
+        tuple(packed),
+    )
+
+
+def marker_signature(marker) -> tuple:
+    return (
+        str(marker.get('id') or ''),
+        str(marker.get('duplicateGroup') or ''),
+        str(marker.get('reviewDecision') or ''),
+    )
+
+
+def merge_approvals(payload: dict, previous: dict | None) -> dict:
+    if not isinstance(previous, dict):
+        return payload
+    previous_drafts = {}
+    for draft in (previous.get('drafts') or []) + (previous.get('heldDrafts') or []):
+        previous_drafts[str(draft.get('id') or '')] = draft
+    for draft in (payload.get('drafts') or []) + (payload.get('heldDrafts') or []):
+        old = previous_drafts.get(str(draft.get('id') or ''))
+        if old and old.get('approved') and draft_signature(old) == draft_signature(draft):
+            draft['approved'] = True
+        else:
+            draft['approved'] = False
+    previous_markers = {str(marker.get('id') or ''): marker for marker in previous.get('markers') or []}
+    for marker in payload.get('markers') or []:
+        old = previous_markers.get(str(marker.get('id') or ''))
+        if old and old.get('approved') and marker_signature(old) == marker_signature(marker):
+            marker['approved'] = True
+        else:
+            marker['approved'] = False
+    payload['proposals'] = payload.get('drafts') or []
+    return payload
+
+
+def matches_filters(item, section: str = '', parent: str = '') -> bool:
+    if parent and str(item.get('parentId') or '').strip() != parent:
+        return False
+    if section:
+        wanted = section.strip().lower()
+        section_name = str(item.get('section') or '').strip().lower()
+        section_id = str(item.get('sectionId') or '').strip().lower()
+        if wanted not in (section_name, section_id) and wanted not in section_name:
+            return False
+    return True
+
+
+def apply_markers(data, payload, section: str = '', parent: str = '') -> int:
     by_ident = by_id(data.get('exercises') or [])
     changed = 0
     for marker in payload.get('markers') or []:
         if not marker.get('approved'):
             continue
         item = by_ident.get(str(marker.get('id') or ''))
-        if item is None:
+        if item is None or not matches_filters(item, section, parent):
             continue
         item['needs_manual_review'] = True
         if marker.get('duplicateGroup'):
@@ -522,17 +678,20 @@ def apply_markers(data, payload) -> int:
     return changed
 
 
-def apply_texts(data, payload) -> int:
+def apply_texts(data, payload, field: str = '', section: str = '', parent: str = '') -> int:
     by_ident = by_id(data.get('exercises') or [])
     changed = 0
+    wanted_field = str(field or '').strip()
     for draft in payload.get('drafts') or []:
         if not draft.get('approved') or draft.get('needs_manual_review'):
             continue
         item = by_ident.get(str(draft.get('id') or ''))
-        if item is None:
+        if item is None or not matches_filters(item, section, parent):
             continue
         for name, change in (draft.get('fields') or {}).items():
             if name not in FILLABLE:
+                continue
+            if wanted_field and name != wanted_field:
                 continue
             current = str(item.get(name) or '').strip()
             if name in ('goal', 'difficulty'):
@@ -551,9 +710,9 @@ def apply_texts(data, payload) -> int:
     return changed
 
 
-def apply_proposals(data, payload, tranche: str = '') -> int:
+def apply_proposals(data, payload, tranche: str = '', field: str = '', section: str = '', parent: str = '') -> int:
     if tranche == 'markers':
-        return apply_markers(data, payload)
+        return apply_markers(data, payload, section, parent)
     if tranche == 'texts':
-        return apply_texts(data, payload)
+        return apply_texts(data, payload, field, section, parent)
     return 0

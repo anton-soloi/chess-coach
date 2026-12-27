@@ -27,6 +27,14 @@ SAN_TOKEN = re.compile(
 )
 CODE_NUM = re.compile(r'^CX-(\d+)$')
 PIECES = set('pnbrqkPNBRQK')
+WHITE_TASK = re.compile(
+    r'\b(?:albul\s+(?:mut[aă]|muit[aă]|la\s+mutare)|white\s+to\s+move)\b',
+    re.IGNORECASE,
+)
+BLACK_TASK = re.compile(
+    r'\b(?:negru[l]?\s+(?:mut[aă]|la\s+mutare)|black\s+to\s+move)\b',
+    re.IGNORECASE,
+)
 
 
 def load_json(path: Path):
@@ -58,6 +66,25 @@ def fen_problem(fen: str) -> str:
     if not parts[4].isdigit() or not parts[5].isdigit():
         return 'contoarele FEN nu sunt numere'
     return ''
+
+
+def color_contradiction(prompt: str, turn: str) -> str:
+    text = str(prompt or '')
+    if not text.strip() or turn not in ('w', 'b'):
+        return ''
+    says_white = bool(WHITE_TASK.search(text))
+    says_black = bool(BLACK_TASK.search(text))
+    if turn == 'b' and says_white and not says_black:
+        return 'enunțul spune că mută albul, dar FEN-ul dă mutarea negrului'
+    if turn == 'w' and says_black and not says_white:
+        return 'enunțul spune că mută negrul, dar FEN-ul dă mutarea albului'
+    return ''
+
+
+def is_needs_position_anchor(item) -> bool:
+    ident = str(item.get('id') or '').strip()
+    section_id = str(item.get('sectionId') or '').strip()
+    return bool(ident) and section_id == ident and item.get('agentReady') is False
 
 
 def san_problem(move: str) -> str:
@@ -234,6 +261,12 @@ def audit(data, sections, policy=None) -> dict:
             section_titles.setdefault(section or '(fără titlu)', set()).add(section_id or '(gol)')
         if not str(item.get('prompt') or '').strip():
             row_warnings.append('enunțul este gol')
+        else:
+            color_warning = color_contradiction(item.get('prompt') or '', turn)
+            if color_warning:
+                row_warnings.append(color_warning)
+        if is_needs_position_anchor(item):
+            row_warnings.append('ancoră needs-position')
         if not str(item.get('note') or '').strip():
             row_warnings.append('observația este goală')
         after_id = str(item.get('afterId') or '').strip()

@@ -574,13 +574,15 @@
         "arabian"
       ],
       "title": "Arabian Mat#10",
-      "section": "",
-      "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
-      "prompt": "Negrul mută",
+      "section": "CX-033 · Arabian Mat#10",
+      "fen": "6k1/R7/1p4p1/2b1pnN1/4N3/1P6/P5rP/4K3 w - - 0 1",
+      "prompt": "This pattern has been around for literally centuries — people were playing this before engines, before clocks, before lichess even existed 😂\n\nIt's the rook and knight tag team, and it's all about trapping the king in the corner. The knight and the rook get right up next to the enemy king and work together so perfectly that the king has nowhere to run 🐴♜\n\nHere's the actual setup: the king is stuck in the corner (like h8). Your knight sits on f6 — one knight's-jump away from the corner — and from there it covers g8 AND defends your rook. Then the rook slides to h7, delivering check. The king can't take the rook because the knight is guarding it. Can't run to g8 because the knight covers it. Can't go to g7 because the rook covers it. Total lockdown 🔐\n\nThat's the beauty of it — the knight and rook cover every single square between them. Neither piece could do it alone, but together they're airtight 💡\n\nThe best part? Your opponent usually never sees it coming. They're focused on your queen, your bishops, whatever — and meanwhile your rook and knight are quietly setting up the assassination in the corner 🤫\n\nIf you know this pattern, you'll start finding it in your online games and your opponents will have NO idea what just happened 😭",
       "note": "Tiparul de mat",
-      "move": "Qxh3+",
+      "move": "Nf6+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-034",

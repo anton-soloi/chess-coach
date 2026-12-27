@@ -2,76 +2,74 @@
 
 Nicio modificare nu este aplicată în `web/curriculum/train-authored.json`.
 FEN-ul și mutările existente rămân neschimbate. Nicio intrare nu este ștearsă.
-Lacunele `CX-103` și `CX-105` rămân permise.
+Lacunele de cod permise rămân cele din `exceptions.json`.
 
 ## Decizie duplicate
 
-Fiecare grup așteaptă o decizie manuală. Agentul nu șterge și nu unește intrări.
+Grupurile active sunt calculate după FEN și mutare, doar când există cel puțin doi membri.
+Agentul nu șterge și nu unește intrări.
 
 ### CX-023 vs CX-024
 
 - Tip: `exercise-duplicate`
-- Aceeași poziție și mutare: da
+- Aceeași poziție și mutare: nu
 - FEN: `8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1`
 - Mutare: `e8=Q+`
-- `cx-024` repetă `cx-023`
-- Decizie: `pending`
+- Decizie: `resolved`
 - Ștergere automată: nu
 
-- CX-023 (`cx-023`): Balestra Mate #8. Rol: exercițiu. Mutare: `e8=Q+`.
+- CX-023 (`cx-023`): Balestra Mate #8. Rol: exercițiu. FEN: `8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1`. Mutare: `e8=Q+`.
 
-Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?
+Diferențe:
+- membri lipsă față de raportul anterior: cx-024
+- grupul nu mai are cel puțin doi membri
+
+Grupul anterior nu mai este un duplicat activ de poziție și mutare.
 
 ### CX-033 vs CX-034
 
 - Tip: `exercise-duplicate`
-- Aceeași poziție și mutare: da
-- FEN: `7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1`
-- Mutare: `Qxh3+`
-- `cx-034` repetă `cx-033`
-- Decizie: `pending`
+- Aceeași poziție și mutare: nu
+- Decizie: `resolved`
 - Ștergere automată: nu
 
-- CX-033 (`cx-033`): Arabian Mat#10. Rol: exercițiu. Mutare: `Qxh3+`.
-- CX-034 (`cx-034`): Arabian Mate#11. Rol: exercițiu. Mutare: `Qxh3+`.
+- CX-033 (`cx-033`): Arabian Mat#10. Rol: exercițiu. FEN: `6k1/R7/1p4p1/2b1pnN1/4N3/1P6/P5rP/4K3 w - - 0 1`. Mutare: `Nf6+`.
+- CX-034 (`cx-034`): Arabian Mate#11. Rol: exercițiu. FEN: `7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1`. Mutare: `Qxh3+`.
 
 Diferențe:
-- enunțurile diferă, deși poziția și mutarea sunt aceleași
-- titlurile diferă: „Arabian Mat#10” / „Arabian Mate#11”
-- CX-034 spune „Albul mută”, dar FEN-ul dă mutarea negrului
+- poziția sau mutarea nu mai coincid pentru toți membrii rămași
 
-Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?
+Grupul anterior nu mai este un duplicat activ de poziție și mutare.
 
 ### CX-100 / CX-101 / CX-102
 
 - Tip: `anchor-sketch-placeholder`
 - Aceeași poziție și mutare: nu
-- FEN: `1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1`
-- Mutare: `Kf7`
-- Decizie: `pending`
+- Decizie: `resolved`
 - Ștergere automată: nu
 
-- CX-100 (`cx-100`): Opoziția. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). Mutare: `Kb2`.
-- CX-101 (`cx-101`): Zugzwang-ul. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). Mutare: `Kf7`.
-- CX-102 (`cx-102`): Self-stalemate. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). Mutare: `Rb3+`.
+- CX-100 (`cx-100`): Opoziția. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). FEN: `8/8/8/8/p7/5P1k/8/K7 w - - 0 1`. Mutare: `Kb2`.
+- CX-101 (`cx-101`): Zugzwang-ul. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). FEN: `7k/6pp/4K2b/8/8/8/8/B7 w - - 0 1`. Mutare: `Kf7`.
+- CX-102 (`cx-102`): Self-stalemate. Rol: ancoră de secțiune / schiță (status needs-position, agentReady false). FEN: `1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1`. Mutare: `Rb3+`.
 
 Diferențe:
-- cele trei intrări sunt ancore de secțiune și schițe (status needs-position, agentReady false), nu exerciții pregătite
-- fiecare are alt titlu de temă (Opoziția, Zugzwang-ul, Autopatul), dar aceeași poziție-substitut și aceeași mutare Kb2
-- un exercițiu pregătit din același capitol, de exemplu CX-107, are status ready, agentReady true și texte didactice proprii
+- poziția sau mutarea nu mai coincid pentru toți membrii rămași
 
-Înlocuiești poziția-substitut pe fiecare temă, păstrând ancorele și codurile, sau unești schițele după revizie?
+Grupul anterior nu mai este un duplicat activ de poziție și mutare.
+
+## Ancore needs-position
+
+- CX-098 (`cx-098`): Zidurile de pioni. FEN: `5k2/8/pppppppp/8/PPPPPPPP/8/8/5K2 w - - 0 1`. Mutare: `d5`. status: `needs-position`, agentReady: false.
+- CX-099 (`cx-099`): Triangulația. FEN: `2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1`. Mutare: `Kc4`. status: `needs-position`, agentReady: false.
+- CX-100 (`cx-100`): Opoziția. FEN: `8/8/8/8/p7/5P1k/8/K7 w - - 0 1`. Mutare: `Kb2`. status: `needs-position`, agentReady: false.
+- CX-101 (`cx-101`): Zugzwang-ul. FEN: `7k/6pp/4K2b/8/8/8/8/B7 w - - 0 1`. Mutare: `Kf7`. status: `needs-position`, agentReady: false.
+- CX-102 (`cx-102`): Self-stalemate. FEN: `1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1`. Mutare: `Rb3+`. status: `needs-position`, agentReady: false.
+- CX-104 (`cx-104`): Câmpuri corespondente. FEN: `6k1/3p4/3p4/3P4/4P1p1/6P1/8/K7 w - - 0 1`. Mutare: `Kb1`. status: `needs-position`, agentReady: false.
 
 ## Revizie manuală
 
 - CX-014 (`cx-014`): Boden's Mate #8. Mutare: `Rf5+`. needs_manual_review: true. revizie manuală cerută; FEN-ul și mutarea rămân neschimbate.
 - CX-015 (`cx-015`): Boden's Mate #9. Mutare: `Nb6+`. needs_manual_review: true. revizie manuală cerută; FEN-ul și mutarea rămân neschimbate.
-- CX-023 (`cx-023`): Balestra Mate #8. Mutare: `e8=Q+`. needs_manual_review: true. duplicat confirmat de poziție și mutare; așteaptă decizia manuală.
-- CX-033 (`cx-033`): Arabian Mat#10. Mutare: `Qxh3+`. needs_manual_review: true. duplicat confirmat de poziție și mutare; așteaptă decizia manuală.
-- CX-034 (`cx-034`): Arabian Mate#11. Mutare: `Qxh3+`. needs_manual_review: true. duplicat confirmat de poziție și mutare; așteaptă decizia manuală.
-- CX-100 (`cx-100`): Opoziția. Mutare: `Kb2`. needs_manual_review: true. duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate.
-- CX-101 (`cx-101`): Zugzwang-ul. Mutare: `Kf7`. needs_manual_review: true. duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate.
-- CX-102 (`cx-102`): Self-stalemate. Mutare: `Rb3+`. needs_manual_review: true. duplicat confirmat de poziție și mutare; așteaptă decizia manuală.
 
 ## Schițe reținute până la decizie
 
@@ -79,31 +77,9 @@ Diferențe:
 - `prompt`: `Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Boden's Mate #9”.`
 - `note`: `Cei doi nebuni lucrează pe diagonale încrucișate. Regele advers rămâne fără ieșire când aceste diagonale se taie lângă el. Mutarea de verificat este Nb6+.`
 
-### CX-023 — needs_manual_review: true
-- `goal`: `mate`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+.`
-
-### CX-033 — needs_manual_review: true
-- `difficulty`: `medium`
-
-### CX-034 — needs_manual_review: true
-- `difficulty`: `medium`
-
-### CX-100 — needs_manual_review: true
-- `prompt`: `Albul mută. Citește opoziția regilor și alege câmpul din care adversarul trebuie să cedeze.`
-- `note`: `Opoziția așază regii față în față, cu un număr impar de câmpuri între ei. Cine nu este la mutare păstrează opoziția. Mutarea de verificat este Kb2.`
-
-### CX-101 — needs_manual_review: true
-- `prompt`: `Albul mută. Caută mutarea după care adversarul este obligat să strice poziția.`
-- `note`: `Zugzwang-ul apare când orice mutare a adversarului înrăutățește poziția. În finalul de pioni, acest lucru vine adesea din opoziție sau din câmpurile cheie. Mutarea de verificat este Kf7.`
-
-### CX-102 — needs_manual_review: true
-- `prompt`: `Negrul mută. Verifică dacă regele poate fi lăsat fără mutare legală și dacă aceasta este ținta poziției.`
-- `note`: `Autopatul lasă partea la mutare fără mutare legală, deși regele nu este în șah. În final, acest rezultat poate salva o poziție pierdută. Mutarea de verificat este Rb3+.`
-
 ## Schițe pentru câmpuri goale
 
-Toate schițele au `approved: false`. Aplicarea textelor cere aprobare explicită în `draft_texts.json`.
+Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se păstrează doar dacă textul schiței nu s-a schimbat.
 
 ### CX-001
 - `goal`: `mate`
@@ -171,6 +147,10 @@ Toate schițele au `approved: false`. Aplicarea textelor cere aprobare explicit�
 ### CX-022
 - `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Nh4+.`
 
+### CX-023
+- `goal`: `mate`
+- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+.`
+
 ### CX-025
 - `difficulty`: `medium`
 - `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qe7+.`
@@ -193,6 +173,9 @@ Toate schițele au `approved: false`. Aplicarea textelor cere aprobare explicit�
 - `difficulty`: `medium`
 
 ### CX-032
+- `difficulty`: `medium`
+
+### CX-034
 - `difficulty`: `medium`
 
 ### CX-035
@@ -399,6 +382,18 @@ Toate schițele au `approved: false`. Aplicarea textelor cere aprobare explicit�
 ### CX-099
 - `prompt`: `Albul mută. Caută triunghiul prin care regele pierde un timp și îi lasă adversarului mutarea. Alege mutarea abia după ce ai văzut câmpurile de așteptare.`
 - `note`: `Triangulația mută regele pe trei câmpuri ca să schimbe cine este la mutare. Perechea de câmpuri corespondente decide cine cedează. Mutarea de verificat este Kc4.`
+
+### CX-100
+- `prompt`: `Albul mută. Citește opoziția regilor și alege câmpul din care adversarul trebuie să cedeze.`
+- `note`: `Opoziția așază regii față în față, cu un număr impar de câmpuri între ei. Cine nu este la mutare păstrează opoziția. Mutarea de verificat este Kb2.`
+
+### CX-101
+- `prompt`: `Albul mută. Caută mutarea după care adversarul este obligat să strice poziția.`
+- `note`: `Zugzwang-ul apare când orice mutare a adversarului înrăutățește poziția. În finalul de pioni, acest lucru vine adesea din opoziție sau din câmpurile cheie. Mutarea de verificat este Kf7.`
+
+### CX-102
+- `prompt`: `Negrul mută. Verifică dacă regele poate fi lăsat fără mutare legală și dacă aceasta este ținta poziției.`
+- `note`: `Autopatul lasă partea la mutare fără mutare legală, deși regele nu este în șah. În final, acest rezultat poate salva o poziție pierdută. Mutarea de verificat este Rb3+.`
 
 ### CX-104
 - `prompt`: `Albul mută. Găsește câmpul corespondent pentru rege. Alege mutarea abia după ce ai văzut perechea de câmpuri.`
