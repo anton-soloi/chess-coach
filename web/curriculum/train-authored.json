@@ -408,31 +408,15 @@
         "balestra"
       ],
       "title": "Balestra Mate #8",
-      "section": "",
+      "section": "CX-023 · Balestra Mate #8",
       "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
-      "prompt": "Yanofsky, Daniel Abraham vs. Reshevsky, Samuel Herman\n1-0 Dallas Dallas 1957 ECO: C97\n\nAlbul mută",
+      "prompt": "Yanofsky, Daniel Abraham vs. Reshevsky, Samuel Herman\n1-0 Dallas Dallas 1957 ECO: C97\n\nAbdusattorov, Nodirbek vs. Golizadeh, Asghar\n1-0 Early Titled Tuesday intern op Chess.com INT 08 Feb 2022 Round: 1 ECO: B92\n\nAlbul mută",
       "note": "",
       "move": "e8=Q+",
       "pgn": "",
-      "goal": "mate"
-    },
-    {
-      "id": "cx-024",
-      "code": "CX-024",
-      "parentId": "balestra",
-      "afterId": "cx-023",
-      "ancestors": [
-        "mate-2",
-        "balestra"
-      ],
-      "title": "Balestra Mate #9",
-      "section": "",
-      "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
-      "prompt": "Abdusattorov, Nodirbek vs. Golizadeh, Asghar\n1-0 Early Titled Tuesday intern op Chess.com INT 08 Feb 2022 Round: 1 ECO: B92\n\nAlbul mută",
-      "note": "",
-      "move": "e8=Q+",
-      "pgn": "",
-      "goal": "mate"
+      "goal": "",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-025",
@@ -1827,13 +1811,13 @@
       "section": "Zugzwang-ul",
       "themeId": "zugzwang",
       "sectionId": "cx-101",
-      "difficulty": "medium",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "difficulty": "easy",
+      "fen": "7k/6pp/4K2b/8/8/8/8/B7 w - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "Kb2",
+      "move": "Kf7",
       "pgn": "",
-      "goal": "advantage",
+      "goal": "mate",
       "agentReady": false,
       "status": "needs-position"
     },
@@ -1849,11 +1833,11 @@
       "section": "Autopatul",
       "themeId": "self-stalemate",
       "sectionId": "cx-102",
-      "difficulty": "medium",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
+      "difficulty": "easy",
+      "fen": "1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1",
       "prompt": "",
       "note": "",
-      "move": "Kb2",
+      "move": "Rb3+",
       "pgn": "",
       "goal": "advantage",
       "agentReady": false,
@@ -2227,6 +2211,82 @@
       "prompt": "",
       "note": "",
       "move": "Kg1",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-123",
+      "code": "CX-123",
+      "parentId": "pawn-endings",
+      "afterId": "cx-102",
+      "ancestors": [
+        "pawn-endings"
+      ],
+      "title": "#2",
+      "section": "Autopatul",
+      "sectionId": "cx-102",
+      "difficulty": "medium",
+      "fen": "8/5p2/4pk2/3pn3/5p2/5P1K/2r5/6Q1 w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Qg5+",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-124",
+      "code": "CX-124",
+      "parentId": "pawn-endings",
+      "afterId": "cx-123",
+      "ancestors": [
+        "pawn-endings"
+      ],
+      "title": "#3",
+      "section": "Autopatul",
+      "sectionId": "cx-102",
+      "difficulty": "medium",
+      "fen": "7R/7P/8/5p2/8/5k2/r4p2/5K2 w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Ra8",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-125",
+      "code": "CX-125",
+      "parentId": "pawn-endings",
+      "afterId": "cx-124",
+      "ancestors": [
+        "pawn-endings"
+      ],
+      "title": "#4",
+      "section": "Autopatul",
+      "sectionId": "cx-102",
+      "difficulty": "hard",
+      "fen": "4r3/6R1/8/8/6p1/7k/6p1/6K1 w - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Rh7+",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-126",
+      "code": "CX-126",
+      "parentId": "pawn-endings",
+      "afterId": "cx-125",
+      "ancestors": [
+        "pawn-endings"
+      ],
+      "title": "#5",
+      "section": "Autopatul",
+      "sectionId": "cx-102",
+      "difficulty": "hard",
+      "fen": "2r5/8/8/8/pR1R4/k7/8/1K6 b - - 0 1",
+      "prompt": "",
+      "note": "",
+      "move": "Rb8",
       "pgn": "",
       "goal": "advantage"
     }

@@ -18,28 +18,12 @@
           "id": "cx-023",
           "code": "CX-023",
           "title": "Balestra Mate #8",
-          "section": "",
+          "section": "CX-023 · Balestra Mate #8",
           "sectionId": "",
           "themeId": null,
           "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
           "move": "e8=Q+",
-          "prompt": "Yanofsky, Daniel Abraham vs. Reshevsky, Samuel Herman\n1-0 Dallas Dallas 1957 ECO: C97\n\nAlbul mută",
-          "note": "",
-          "status": null,
-          "agentReady": null,
-          "role": "exercițiu",
-          "anchor": false
-        },
-        {
-          "id": "cx-024",
-          "code": "CX-024",
-          "title": "Balestra Mate #9",
-          "section": "",
-          "sectionId": "",
-          "themeId": null,
-          "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
-          "move": "e8=Q+",
-          "prompt": "Abdusattorov, Nodirbek vs. Golizadeh, Asghar\n1-0 Early Titled Tuesday intern op Chess.com INT 08 Feb 2022 Round: 1 ECO: B92\n\nAlbul mută",
+          "prompt": "Yanofsky, Daniel Abraham vs. Reshevsky, Samuel Herman\n1-0 Dallas Dallas 1957 ECO: C97\n\nAbdusattorov, Nodirbek vs. Golizadeh, Asghar\n1-0 Early Titled Tuesday intern op Chess.com INT 08 Feb 2022 Round: 1 ECO: B92\n\nAlbul mută",
           "note": "",
           "status": null,
           "agentReady": null,
@@ -47,10 +31,7 @@
           "anchor": false
         }
       ],
-      "differences": [
-        "enunțurile diferă, deși poziția și mutarea sunt aceleași",
-        "titlurile diferă: „Balestra Mate #8” / „Balestra Mate #9”"
-      ],
+      "differences": [],
       "question": "Păstrezi ambele intrări, rescrii una dintre poziții sau scoți repetarea după revizie?"
     },
     {
@@ -110,9 +91,9 @@
       "id": "cx-100-cx-101-cx-102",
       "title": "CX-100 / CX-101 / CX-102",
       "kind": "anchor-sketch-placeholder",
-      "sameFenAndMove": true,
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
-      "move": "Kb2",
+      "sameFenAndMove": false,
+      "fen": "1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1",
+      "move": "Kf7",
       "keepHint": "",
       "repeatHint": "",
       "decision": "pending",
@@ -142,8 +123,8 @@
           "section": "Zugzwang-ul",
           "sectionId": "cx-101",
           "themeId": "zugzwang",
-          "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
-          "move": "Kb2",
+          "fen": "7k/6pp/4K2b/8/8/8/8/B7 w - - 0 1",
+          "move": "Kf7",
           "prompt": "",
           "note": "",
           "status": "needs-position",
@@ -158,8 +139,8 @@
           "section": "Autopatul",
           "sectionId": "cx-102",
           "themeId": "self-stalemate",
-          "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
-          "move": "Kb2",
+          "fen": "1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1",
+          "move": "Rb3+",
           "prompt": "",
           "note": "",
           "status": "needs-position",
@@ -208,16 +189,6 @@
       "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
     },
     {
-      "id": "cx-024",
-      "code": "CX-024",
-      "title": "Balestra Mate #9",
-      "fen": "8/3kP3/3b1Qp1/1q4B1/6P1/2p5/5P2/6K1 w - - 0 1",
-      "move": "e8=Q+",
-      "role": "exercițiu",
-      "needs_manual_review": true,
-      "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
-    },
-    {
       "id": "cx-033",
       "code": "CX-033",
       "title": "Arabian Mat#10",
@@ -251,8 +222,8 @@
       "id": "cx-101",
       "code": "CX-101",
       "title": "Zugzwang-ul",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
-      "move": "Kb2",
+      "fen": "7k/6pp/4K2b/8/8/8/8/B7 w - - 0 1",
+      "move": "Kf7",
       "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
       "needs_manual_review": true,
       "reason": "duplicat de poziție și mutare, plus revizie manuală cerută; FEN-ul și mutarea rămân neschimbate"
@@ -261,8 +232,8 @@
       "id": "cx-102",
       "code": "CX-102",
       "title": "Self-stalemate",
-      "fen": "8/8/8/8/p7/5P1k/8/K7 w - - 0 1",
-      "move": "Kb2",
+      "fen": "1r6/8/8/8/8/K2Q4/8/k7 b - - 0 1",
+      "move": "Rb3+",
       "role": "ancoră de secțiune / schiță (status needs-position, agentReady false)",
       "needs_manual_review": true,
       "reason": "duplicat confirmat de poziție și mutare; așteaptă decizia manuală"
@@ -298,31 +269,9 @@
       "needs_manual_review": true,
       "apply": false,
       "fields": {
-        "difficulty": {
+        "goal": {
           "from": "",
-          "to": "medium"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+."
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ],
-      "holdReason": "schița este reținută până la decizia manuală"
-    },
-    {
-      "id": "cx-024",
-      "code": "CX-024",
-      "approved": false,
-      "needs_manual_review": true,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
+          "to": "mate"
         },
         "note": {
           "from": "",
@@ -406,7 +355,7 @@
         },
         "note": {
           "from": "",
-          "to": "Zugzwang-ul apare când orice mutare a adversarului înrăutățește poziția. În finalul de pioni, acest lucru vine adesea din opoziție sau din câmpurile cheie. Mutarea de verificat este Kb2."
+          "to": "Zugzwang-ul apare când orice mutare a adversarului înrăutățește poziția. În finalul de pioni, acest lucru vine adesea din opoziție sau din câmpurile cheie. Mutarea de verificat este Kf7."
         }
       },
       "untouched": [
@@ -424,11 +373,11 @@
       "fields": {
         "prompt": {
           "from": "",
-          "to": "Albul mută. Verifică dacă regele poate fi lăsat fără mutare legală și dacă aceasta este ținta poziției."
+          "to": "Negrul mută. Verifică dacă regele poate fi lăsat fără mutare legală și dacă aceasta este ținta poziției."
         },
         "note": {
           "from": "",
-          "to": "Autopatul lasă partea la mutare fără mutare legală, deși regele nu este în șah. În final, acest rezultat poate salva o poziție pierdută. Mutarea de verificat este Kb2."
+          "to": "Autopatul lasă partea la mutare fără mutare legală, deși regele nu este în șah. În final, acest rezultat poate salva o poziție pierdută. Mutarea de verificat este Rb3+."
         }
       },
       "untouched": [
@@ -2488,6 +2437,94 @@
         "fen",
         "move"
       ]
+    },
+    {
+      "id": "cx-123",
+      "code": "CX-123",
+      "title": "#2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Qg5+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-124",
+      "code": "CX-124",
+      "title": "#3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Ra8."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-125",
+      "code": "CX-125",
+      "title": "#4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rh7+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-126",
+      "code": "CX-126",
+      "title": "#5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Negrul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rb8."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
     }
   ],
   "markers": [
@@ -2510,14 +2547,6 @@
     {
       "id": "cx-023",
       "code": "CX-023",
-      "needs_manual_review": true,
-      "duplicateGroup": "cx-023-cx-024",
-      "reviewDecision": "pending",
-      "approved": false
-    },
-    {
-      "id": "cx-024",
-      "code": "CX-024",
       "needs_manual_review": true,
       "duplicateGroup": "cx-023-cx-024",
       "reviewDecision": "pending",
@@ -4614,9 +4643,97 @@
         "fen",
         "move"
       ]
+    },
+    {
+      "id": "cx-123",
+      "code": "CX-123",
+      "title": "#2",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Qg5+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-124",
+      "code": "CX-124",
+      "title": "#3",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Ra8."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-125",
+      "code": "CX-125",
+      "title": "#4",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Albul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rh7+."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-126",
+      "code": "CX-126",
+      "title": "#5",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "prompt": {
+          "from": "",
+          "to": "Negrul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”."
+        },
+        "note": {
+          "from": "",
+          "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rb8."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
     }
   ],
   "source": "D:\\ChessCoach\\web\\curriculum\\train-authored.json",
-  "warningsBefore": 200,
-  "warningsAfterPolicy": 192
+  "warningsBefore": 204,
+  "warningsAfterPolicy": 197
 }
