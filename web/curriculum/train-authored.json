@@ -594,13 +594,15 @@
         "arabian"
       ],
       "title": "Arabian Mate#11",
-      "section": "",
+      "section": "CX-034 · Arabian Mate#11",
       "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
-      "prompt": "Albul mută",
+      "prompt": "Negrul mută",
       "note": "Tiparul de mat.",
       "move": "Qxh3+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-035",
@@ -2289,6 +2291,25 @@
       "prompt": "",
       "note": "",
       "move": "Rb8",
+      "pgn": "",
+      "goal": "advantage"
+    },
+    {
+      "id": "cx-127",
+      "code": "CX-127",
+      "parentId": "rook-endings",
+      "afterId": "rook-mate",
+      "ancestors": [
+        "rook-endings"
+      ],
+      "title": "#2",
+      "section": "",
+      "sectionId": "",
+      "difficulty": "hard",
+      "fen": "8/2P5/1K6/3r4/8/8/8/k7 b - - 0 1",
+      "prompt": "Poziția celebră al lui Saavedra (1895) — una dintre cele mai cunoscute compoziții de final de turn vs. pion, celebră pentru capcana de sub-promovare",
+      "note": "",
+      "move": "Rd6+",
       "pgn": "",
       "goal": "advantage"
     }
