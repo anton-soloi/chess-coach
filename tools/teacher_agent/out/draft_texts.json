@@ -75,12 +75,12 @@
           "id": "cx-034",
           "code": "CX-034",
           "title": "Arabian Mate#11",
-          "section": "",
+          "section": "CX-034 · Arabian Mate#11",
           "sectionId": "",
           "themeId": null,
           "fen": "7k/Q4R2/5n1p/3p1p1q/P2P1B2/4PnPP/1r4B1/R6K b - - 0 1",
           "move": "Qxh3+",
-          "prompt": "Albul mută",
+          "prompt": "Negrul mută",
           "note": "Tiparul de mat.",
           "status": null,
           "agentReady": null,
@@ -309,10 +309,6 @@
           "from": "",
           "to": "mate"
         },
-        "difficulty": {
-          "from": "",
-          "to": "easy"
-        },
         "prompt": {
           "from": "",
           "to": "Albul mută. Caută matul lui Pillsbury. Alege mutarea abia după ce ai văzut câmpurile de fugă ale regelui."
@@ -337,10 +333,6 @@
         "goal": {
           "from": "",
           "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "medium"
         }
       },
       "untouched": [
@@ -362,10 +354,6 @@
         "goal": {
           "from": "",
           "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "medium"
         }
       },
       "untouched": [
@@ -387,94 +375,6 @@
         "goal": {
           "from": "",
           "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
-      "id": "cx-005",
-      "code": "CX-005",
-      "title": "Pillsbury mate #7",
-      "section": "",
-      "sectionId": "",
-      "parentId": "pillsbury",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
-      "id": "cx-006",
-      "code": "CX-006",
-      "title": "Pillsbury mate #8",
-      "section": "",
-      "sectionId": "",
-      "parentId": "pillsbury",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
-      "id": "cx-007",
-      "code": "CX-007",
-      "title": "Pillsbury mate #9",
-      "section": "",
-      "sectionId": "",
-      "parentId": "pillsbury",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
-      "id": "cx-008",
-      "code": "CX-008",
-      "title": "Pillsbury mate #10",
-      "section": "",
-      "sectionId": "",
-      "parentId": "pillsbury",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
         }
       },
       "untouched": [
@@ -558,35 +458,6 @@
       ]
     },
     {
-      "id": "cx-017",
-      "code": "CX-017",
-      "title": "Balaestra Mate #2",
-      "section": "CX-017 · Balaestra Mate #2",
-      "sectionId": "",
-      "parentId": "balestra",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "goal": {
-          "from": "",
-          "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "easy"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Bc7#."
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
       "id": "cx-018",
       "code": "CX-018",
       "title": "Balestra Mate #3",
@@ -600,14 +471,6 @@
         "goal": {
           "from": "",
           "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf6+."
         }
       },
       "untouched": [
@@ -629,14 +492,6 @@
         "goal": {
           "from": "",
           "to": "mate"
-        },
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf8+."
         }
       },
       "untouched": [
@@ -666,31 +521,6 @@
       ]
     },
     {
-      "id": "cx-021",
-      "code": "CX-021",
-      "title": "Balestra Mate #6",
-      "section": "",
-      "sectionId": "",
-      "parentId": "balestra",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qxh3+."
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
       "id": "cx-022",
       "code": "CX-022",
       "title": "balestra Mate #7",
@@ -701,9 +531,9 @@
       "needs_manual_review": false,
       "apply": false,
       "fields": {
-        "note": {
+        "goal": {
           "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Nh4+."
+          "to": "mate"
         }
       },
       "untouched": [
@@ -899,16 +729,16 @@
       "id": "cx-034",
       "code": "CX-034",
       "title": "Arabian Mate#11",
-      "section": "",
+      "section": "CX-034 · Arabian Mate#11",
       "sectionId": "",
       "parentId": "arabian",
       "approved": false,
       "needs_manual_review": false,
       "apply": false,
       "fields": {
-        "difficulty": {
+        "goal": {
           "from": "",
-          "to": "medium"
+          "to": "mate"
         }
       },
       "untouched": [
@@ -2873,6 +2703,27 @@
         "note": {
           "from": "",
           "to": "În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rb8."
+        }
+      },
+      "untouched": [
+        "fen",
+        "move"
+      ]
+    },
+    {
+      "id": "cx-127",
+      "code": "CX-127",
+      "title": "#2",
+      "section": "",
+      "sectionId": "",
+      "parentId": "rook-endings",
+      "approved": false,
+      "needs_manual_review": false,
+      "apply": false,
+      "fields": {
+        "note": {
+          "from": "",
+          "to": "Explică motivul tactic al temei înainte de a verifica mutarea. Mutarea de verificat este Rd6+."
         }
       },
       "untouched": [

@@ -14,7 +14,8 @@
       "prompt": "",
       "note": "Poziția regelui negru in raport cu poziția nebunul alb din c3",
       "move": "Rg4#",
-      "pgn": ""
+      "pgn": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-002",
@@ -30,7 +31,8 @@
       "prompt": "Albul mută și dă mat în 5 mutări.",
       "note": "Observați poziția specifică matului lui Pillsbury",
       "move": "Rg1+",
-      "pgn": ""
+      "pgn": "",
+      "difficulty": "medium"
     },
     {
       "id": "cx-003",
@@ -46,7 +48,8 @@
       "prompt": "Negrul mută și câștigă folosind tema matului Pillsbury.",
       "note": "La 1....Bd5 atac dublu 2. Qh3 (aproape forțat. (altfel după 2. Qxd6 urmează matului lui Pillsbury) 2....Qh6 după care albul pierde dama (3. Bxd5 forțat și 3...Qxh3+-)",
       "move": "Bd5",
-      "pgn": ""
+      "pgn": "",
+      "difficulty": "medium"
     },
     {
       "id": "cx-004",
@@ -62,7 +65,8 @@
       "prompt": "Albul mută și folosind tiparul matului lui Pillsbury dă mat în 4 mutări.",
       "note": "Observați poziția tipică pentru matul lui Pillsbury.\nPuteți folosi șahul dublu?",
       "move": "Rxg7+",
-      "pgn": ""
+      "pgn": "",
+      "difficulty": "medium"
     },
     {
       "id": "cx-005",
@@ -79,7 +83,8 @@
       "note": "Coloana g stăpânită de alb",
       "move": "Qg7+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "difficulty": "medium"
     },
     {
       "id": "cx-006",
@@ -96,7 +101,8 @@
       "note": "Coloana g este semideschis[",
       "move": "Qg4+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "difficulty": "medium"
     },
     {
       "id": "cx-007",
@@ -113,7 +119,8 @@
       "note": "Observa'i coloana semideschisă g aflată în stăpânirea albului.",
       "move": "Qe2",
       "pgn": "",
-      "goal": "advantage"
+      "goal": "advantage",
+      "difficulty": "medium"
     },
     {
       "id": "cx-008",
@@ -130,7 +137,8 @@
       "note": "Coloana g este stăpânită de alb. În plus diagonala a1-h8 este supravegheată de nebunul alb de la b2",
       "move": "Qxg7+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "difficulty": "medium"
     },
     {
       "id": "cx-009",
@@ -301,10 +309,12 @@
       "section": "CX-017 · Balaestra Mate #2",
       "fen": "3B4/5Q2/8/4k3/3np3/8/8/7K w - - 0 1",
       "prompt": "Majoritatea problemelor pe care le vei întâlni având ca tema matul Balestra au dama dând mai multe șahuri pentru a stabili condițiile optime unui mat dat de nebun. \n\nOdată ce dama acoperă pătratele cheie de evadare ale regelui, unele căi ar putea fi blocate de piesele propriului rege, un nebun se năpustește pentru a da lovitura de grație. \n\nO observație cheie este că în poziția finală dama și nebunul acționează pe culori diferite și există de obicei două pătrate între damă și nebun. 3",
-      "note": "",
+      "note": "Priveste cu atenție la câmpurile din jurul regelui negru. Ce câmpuri nu sunt sub controlul albului? Cum le poți controla?",
       "move": "Bc7#",
       "pgn": "",
-      "goal": ""
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-018",
@@ -319,10 +329,12 @@
       "section": "CX-018 · Balestra Mate #3",
       "fen": "rn1r4/2qb1Q1p/2p4k/p1P1pp2/1P2B3/P7/5PPP/3R1RK1 w - - 0 1",
       "prompt": "Florea, Dan vs. Roederer, Kai\n1-0 Oberliga Baden 9596 Germany 05 Nov 1995 Round: 2.6 ECO: E48\n\nAlbul mută",
-      "note": "",
+      "note": "Observă câmpurile din jurul regelui negru. Ce șahuri ai la dispoziție? Ce refugiu are regele negru?",
       "move": "Qf6+",
       "pgn": "",
-      "goal": ""
+      "goal": "",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-019",
@@ -337,10 +349,12 @@
       "section": "CX-019 · Balestra Mate #4",
       "fen": "1Q6/3B4/3p1p1k/1p1Pp1n1/2p3P1/2P5/1P4PK/4q3 w - - 0 1",
       "prompt": "Wahlbom, Magnus vs. Fridh, Anton\n1-0 SWE-ch Skelleftea 1972 Round: 9 ECO: C97\nAlbul mută",
-      "note": "",
+      "note": "Observă câmpurile necontrolate de alb din jurul regelui negru. Ce șahuri ai la dispoziție? Care din ele presupune deplasarea regelui negru? Cum poate interveni nebunul alb în construcția plasei de mat?",
       "move": "Qf8+",
       "pgn": "",
-      "goal": ""
+      "goal": "",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-020",
@@ -370,13 +384,15 @@
         "balestra"
       ],
       "title": "Balestra Mate #6",
-      "section": "",
+      "section": "CX-021 · Balestra Mate #6",
       "fen": "8/5pbk/4p3/4P1pK/3P4/1Q2BP1P/5Pq1/8 b - - 0 1",
       "prompt": "Prakash, GB. vs. Prasad, Devaki V\n0-1 IND-ch New Delhi 06 Jun 2001 Round: 9 ECO: D85\n\nNugrul mută",
-      "note": "",
+      "note": "Ce șahuri ai la dispoziție?",
       "move": "Qxh3+",
       "pgn": "",
-      "goal": "mate"
+      "goal": "mate",
+      "sectionId": "",
+      "difficulty": "easy"
     },
     {
       "id": "cx-022",
@@ -391,10 +407,10 @@
       "section": "CX-022 · balestra Mate #7",
       "fen": "r4kr1/1p2ppb1/p4qpp/2p5/2B1P3/1Q1P1n1P/PP3PKP/R1B2R2 b - - 0 1",
       "prompt": "Murphy, Benjamin vs. Egan, Bill\n0-1 AUS-chT II Australia 1995 Round: 2 ECO: A34\n\nNegru mută",
-      "note": "",
+      "note": "Observă câmpurile necontrolate de negru din jurul regelui alb. Ce șahuri ai la dispoziție? Poate nebunul din g7 interveni în construcția plasei de mat?",
       "move": "Nh4+",
       "pgn": "",
-      "goal": "mate",
+      "goal": "",
       "sectionId": "",
       "difficulty": "easy"
     },
@@ -2312,6 +2328,25 @@
       "move": "Rd6+",
       "pgn": "",
       "goal": "advantage"
+    },
+    {
+      "id": "cx-128",
+      "code": "CX-128",
+      "parentId": "sacrifice",
+      "afterId": "",
+      "ancestors": [
+        "sacrifice"
+      ],
+      "title": "Sacrificiu tematic pe f7",
+      "section": "",
+      "sectionId": "",
+      "difficulty": "easy",
+      "fen": "r2qkbnr/1bppppp1/1pn5/p3P3/8/1QPB1N1P/PP1P1P2/RNB1R1K1 w - - 0 1",
+      "prompt": "Albul mută",
+      "note": "Observați slăbiciunea pionului f7",
+      "move": "Qxf7+",
+      "pgn": "",
+      "goal": "mate"
     }
   ]
 }

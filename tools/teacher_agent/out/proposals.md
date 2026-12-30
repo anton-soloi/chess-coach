@@ -83,32 +83,16 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 
 ### CX-001
 - `goal`: `mate`
-- `difficulty`: `easy`
 - `prompt`: `Albul mută. Caută matul lui Pillsbury. Alege mutarea abia după ce ai văzut câmpurile de fugă ale regelui.`
 
 ### CX-002
 - `goal`: `mate`
-- `difficulty`: `medium`
 
 ### CX-003
 - `goal`: `mate`
-- `difficulty`: `medium`
 
 ### CX-004
 - `goal`: `mate`
-- `difficulty`: `medium`
-
-### CX-005
-- `difficulty`: `medium`
-
-### CX-006
-- `difficulty`: `medium`
-
-### CX-007
-- `difficulty`: `medium`
-
-### CX-008
-- `difficulty`: `medium`
 
 ### CX-009
 - `goal`: `mate`
@@ -122,30 +106,17 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 ### CX-016
 - `note`: `Cei doi nebuni lucrează pe diagonale încrucișate. Regele advers rămâne fără ieșire când aceste diagonale se taie lângă el. Mutarea de verificat este Ne6+.`
 
-### CX-017
-- `goal`: `mate`
-- `difficulty`: `easy`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Bc7#.`
-
 ### CX-018
 - `goal`: `mate`
-- `difficulty`: `medium`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf6+.`
 
 ### CX-019
 - `goal`: `mate`
-- `difficulty`: `medium`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qf8+.`
 
 ### CX-020
 - `difficulty`: `medium`
 
-### CX-021
-- `difficulty`: `medium`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qxh3+.`
-
 ### CX-022
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Nh4+.`
+- `goal`: `mate`
 
 ### CX-023
 - `goal`: `mate`
@@ -176,7 +147,7 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 - `difficulty`: `medium`
 
 ### CX-034
-- `difficulty`: `medium`
+- `goal`: `mate`
 
 ### CX-035
 - `difficulty`: `medium`
@@ -470,3 +441,6 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 ### CX-126
 - `prompt`: `Negrul mută. Caută mutarea care păstrează sau mărește avantajul în tema „Autopatul”.`
 - `note`: `În finalul de pioni, calculează distanțele, opoziția și câmpurile cheie înainte de a muta regele sau pionul. Mutarea de verificat este Rb8.`
+
+### CX-127
+- `note`: `Explică motivul tactic al temei înainte de a verifica mutarea. Mutarea de verificat este Rd6+.`
