@@ -112,9 +112,6 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 ### CX-019
 - `goal`: `mate`
 
-### CX-020
-- `difficulty`: `medium`
-
 ### CX-022
 - `goal`: `mate`
 
@@ -123,12 +120,7 @@ Aplicarea textelor cere `approved: true` în `draft_texts.json`. Aprobarea se p�
 - `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este e8=Q+.`
 
 ### CX-025
-- `difficulty`: `medium`
 - `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qe7+.`
-
-### CX-026
-- `difficulty`: `medium`
-- `note`: `Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qh4+.`
 
 ### CX-027
 - `difficulty`: `medium`

@@ -372,7 +372,8 @@
       "note": "evaluați toate șahurile, capturile și amenințarile înainte de a muta.",
       "move": "Bxe5",
       "pgn": "",
-      "goal": "advantage"
+      "goal": "advantage",
+      "difficulty": "medium"
     },
     {
       "id": "cx-021",
@@ -450,7 +451,8 @@
       "note": "",
       "move": "Qe7+",
       "pgn": "",
-      "goal": "advantage"
+      "goal": "advantage",
+      "difficulty": "medium"
     },
     {
       "id": "cx-026",
@@ -462,13 +464,15 @@
         "balestra"
       ],
       "title": "Balestra Mate #11",
-      "section": "",
-      "fen": "rnbqkbnr/ppp2ppp/8/3pP3/4P3/8/PPPP2PP/RNBQKBNR b - - 0 1",
-      "prompt": "Ruszin, Anna vs. Kiraly, Zoltan\n0-1 HUN-chT2 Szechenyi 0203 Hungary 06 Apr 2003 Round: 10 ECO: C31\n\nNegrul mută",
-      "note": "",
-      "move": "Qh4+",
-      "pgn": "[Event \"?\"]\n[Site \"?\"]\n[Date \"????.??.??\"]\n[Round \"?\"]\n[White \"?\"]\n[Black \"?\"]\n[Result \"*\"]\n[SetUp \"1\"]\n[FEN \"rnbqkbnr/ppp2ppp/8/3pp3/4PP2/8/PPPP2PP/RNBQKBNR w - - 0 1\"]\n\n1. fxe5 *",
-      "goal": "advantage"
+      "section": "CX-026 · Balestra Mate #11",
+      "fen": "5k2/3Q1pp1/1b6/5B2/8/8/1r3qPK/8 w - - 0 1",
+      "prompt": "Albul mută",
+      "note": "Atacul combinat al damei și nebunului de câmpuri albe.",
+      "move": "Qd6+",
+      "pgn": "",
+      "goal": "mate",
+      "difficulty": "medium",
+      "sectionId": ""
     },
     {
       "id": "cx-027",

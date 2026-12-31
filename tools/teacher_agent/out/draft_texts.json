@@ -500,27 +500,6 @@
       ]
     },
     {
-      "id": "cx-020",
-      "code": "CX-020",
-      "title": "Balestra Mate #5",
-      "section": "CX-020 · Balestra Mate #5",
-      "sectionId": "",
-      "parentId": "balestra",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
       "id": "cx-022",
       "code": "CX-022",
       "title": "balestra Mate #7",
@@ -577,38 +556,9 @@
       "needs_manual_review": false,
       "apply": false,
       "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        },
         "note": {
           "from": "",
           "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qe7+."
-        }
-      },
-      "untouched": [
-        "fen",
-        "move"
-      ]
-    },
-    {
-      "id": "cx-026",
-      "code": "CX-026",
-      "title": "Balestra Mate #11",
-      "section": "",
-      "sectionId": "",
-      "parentId": "balestra",
-      "approved": false,
-      "needs_manual_review": false,
-      "apply": false,
-      "fields": {
-        "difficulty": {
-          "from": "",
-          "to": "medium"
-        },
-        "note": {
-          "from": "",
-          "to": "Tiparul Balestra folosește de regulă dama împreună cu un pion aproape de promovare. Verifică dacă regele advers este împins spre margine. Mutarea de verificat este Qh4+."
         }
       },
       "untouched": [
