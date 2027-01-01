@@ -584,7 +584,8 @@
     "lichessRatingMin": "Rating minim",
     "lichessRatingMax": "Rating maxim",
     "lichessEmpty": "Pool-ul Lichess nu este disponibil.",
-    "lichessNone": "Nicio diagramă pentru filtrele alese."
+    "lichessNone": "Nicio diagramă pentru filtrele alese.",
+    "lichessThemeEmpty": "Tema „{theme}” nu are încă diagrame în pool-ul local."
   },
   "masters": {
     "all": "Toți",

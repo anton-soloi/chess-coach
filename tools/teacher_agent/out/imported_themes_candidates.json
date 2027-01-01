@@ -3,22 +3,19 @@
   "mode": "import",
   "themeMap": "D:\\ChessCoach\\tools\\teacher_agent\\data\\lichess_themes.json",
   "sourceCsv": "D:\\ChessCoach\\scripts\\fixtures\\lichess_puzzles_sample.csv",
-  "themesFilter": [
-    "backRankMate",
-    "fork"
-  ],
+  "themesFilter": [],
   "unknownThemes": [],
-  "limit": 5,
+  "limit": 0,
   "pythonChess": false,
   "fenCheckMode": "basic",
   "sanConversion": "unavailable",
   "sanConversionNote": "Conversia UCI → SAN este marcată explicit: python-chess nu este disponibil sau conversia a eșuat.",
   "counts": {
-    "total": 5,
-    "fenValid": 5,
+    "total": 13,
+    "fenValid": 13,
     "fenInvalid": 0,
     "sanOk": 0,
-    "sanUnavailable": 5,
+    "sanUnavailable": 13,
     "sanError": 0
   },
   "untouched": [
@@ -41,7 +38,7 @@
     "CX-105"
   ],
   "unnumberedGap": "CX-024",
-  "count": 5,
+  "count": 13,
   "candidates": [
     {
       "puzzleId": "br-a",
@@ -62,7 +59,9 @@
         "short"
       ],
       "matchedThemes": [
-        "backRankMate"
+        "backRankMate",
+        "mate",
+        "mateIn1"
       ],
       "goal_hint": "mate",
       "status": "draft_candidate",
@@ -86,7 +85,8 @@
         "mate"
       ],
       "matchedThemes": [
-        "backRankMate"
+        "backRankMate",
+        "mate"
       ],
       "goal_hint": "mate",
       "status": "draft_candidate",
@@ -112,7 +112,9 @@
         "endgame"
       ],
       "matchedThemes": [
-        "backRankMate"
+        "backRankMate",
+        "mate",
+        "mateIn1"
       ],
       "goal_hint": "mate",
       "status": "draft_candidate",
@@ -137,7 +139,9 @@
         "mateIn1"
       ],
       "matchedThemes": [
-        "backRankMate"
+        "backRankMate",
+        "mate",
+        "mateIn1"
       ],
       "goal_hint": "mate",
       "status": "draft_candidate",
@@ -163,11 +167,209 @@
       ],
       "matchedThemes": [
         "fork",
-        "backRankMate"
+        "backRankMate",
+        "mate"
       ],
       "goal_hint": "mate",
       "status": "draft_candidate",
       "diagram_fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "br-d",
+      "fen": "6k1/p4ppp/8/8/8/8/8/2R1K3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a5",
+        "c1c8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 900,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "matchedThemes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/2R1K3 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "br-e",
+      "fen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a5",
+        "d1d8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 1040,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "matchedThemes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "fork1",
+      "fen": "4k3/3q4/8/8/6N1/8/8/6K1 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "d7d5",
+        "g4f6"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 840,
+      "themes": [
+        "fork",
+        "short",
+        "middlegame"
+      ],
+      "matchedThemes": [
+        "fork"
+      ],
+      "goal_hint": null,
+      "status": "draft_candidate",
+      "diagram_fen": "4k3/3q4/8/8/6N1/8/8/6K1 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "disc1",
+      "fen": "4k3/p7/8/8/8/8/4B3/4R1K1 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a6",
+        "e2c4"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 980,
+      "themes": [
+        "discoveredAttack",
+        "short"
+      ],
+      "matchedThemes": [
+        "discoveredAttack"
+      ],
+      "goal_hint": null,
+      "status": "draft_candidate",
+      "diagram_fen": "4k3/p7/8/8/8/8/4B3/4R1K1 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "defl1",
+      "fen": "6k1/1q3ppp/8/8/8/8/Q7/6K1 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "h7h6",
+        "a2a8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 1050,
+      "themes": [
+        "deflection",
+        "short"
+      ],
+      "matchedThemes": [
+        "deflection"
+      ],
+      "goal_hint": null,
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/1q3ppp/8/8/8/8/Q7/6K1 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "high",
+      "fen": "4k3/3q4/8/8/6N1/8/8/6K1 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "d7d5",
+        "g4f6"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 2000,
+      "themes": [
+        "fork"
+      ],
+      "matchedThemes": [
+        "fork"
+      ],
+      "goal_hint": null,
+      "status": "draft_candidate",
+      "diagram_fen": "4k3/3q4/8/8/6N1/8/8/6K1 b - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "low",
+      "fen": "r5k1/8/8/8/8/8/5PPP/4N1K1 w - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "e1f3",
+        "a8a1"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 400,
+      "themes": [
+        "backRankMate",
+        "mate"
+      ],
+      "matchedThemes": [
+        "backRankMate",
+        "mate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate",
+      "diagram_fen": "r5k1/8/8/8/8/8/5PPP/4N1K1 w - - 0 1",
+      "diagramStatus": "ready"
+    },
+    {
+      "puzzleId": "mix",
+      "fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "e1d1",
+        "e8d8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 800,
+      "themes": [
+        "mix",
+        "opening"
+      ],
+      "matchedThemes": [],
+      "goal_hint": null,
+      "status": "draft_candidate",
+      "diagram_fen": "4k3/8/8/8/8/8/8/4K3 w - - 0 1",
       "diagramStatus": "ready"
     }
   ]

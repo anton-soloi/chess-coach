@@ -571,7 +571,8 @@
     "lichessRatingMin": "Minimum rating",
     "lichessRatingMax": "Maximum rating",
     "lichessEmpty": "The Lichess pool is not available.",
-    "lichessNone": "No diagrams match the selected filters."
+    "lichessNone": "No diagrams match the selected filters.",
+    "lichessThemeEmpty": "The theme “{theme}” has no diagrams in the local pool yet."
   },
   "masters": {
     "all": "All",

@@ -253,16 +253,35 @@ def dedupe_candidates(candidates: list[dict]) -> list[dict]:
     return unique
 
 
-def read_candidates(csv_path: Path, wanted: list[str], catalog: dict[str, dict], limit: int) -> list[dict]:
+def rating_in_range(item: dict, rating_min: int | None, rating_max: int | None) -> bool:
+    rating = item.get('rating')
+    if rating is None:
+        return rating_min is None and rating_max is None
+    if rating_min is not None and rating < rating_min:
+        return False
+    if rating_max is not None and rating > rating_max:
+        return False
+    return True
+
+
+def read_candidates(
+    csv_path: Path,
+    wanted: list[str],
+    catalog: dict[str, dict],
+    limit: int,
+    rating_min: int | None = None,
+    rating_max: int | None = None,
+) -> list[dict]:
     candidates = []
     with csv_path.open(encoding='utf-8', newline='') as handle:
         reader = csv.DictReader(handle)
         for row in reader:
             item = normalize_row(row, wanted, catalog)
-            if item is None:
+            if item is None or not rating_in_range(item, rating_min, rating_max):
                 continue
             candidates.append(item)
-    return dedupe_candidates(candidates)[:limit] if limit > 0 else dedupe_candidates(candidates)
+    unique = dedupe_candidates(candidates)
+    return unique[:limit] if limit > 0 else unique
 
 
 def assert_safe_output(path: Path) -> None:
@@ -366,6 +385,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument('--csv', default='', help='CSV local, de exemplu un extras din lichess_db_puzzle.csv.')
     parser.add_argument('--themes', default='', help='Teme canonice Lichess, separate prin virgulă. Exemplu: backRankMate,fork.')
     parser.add_argument('--limit', type=int, default=0, help='Număr maxim de candidați. 0 înseamnă fără plafon.')
+    parser.add_argument('--rating-min', type=int, default=None, help='Rating minim, inclusiv. Implicit: fără prag.')
+    parser.add_argument('--rating-max', type=int, default=None, help='Rating maxim, inclusiv. Implicit: fără prag.')
     parser.add_argument('--themes-file', default=str(THEME_MAP), help='Catalogul local de teme RO/EN/FR.')
     parser.add_argument('--out', default=str(DEFAULT_OUTPUT), help='Fișierul JSON de candidați din tools/teacher_agent/out/.')
     parser.add_argument('--pool-out', default=str(DEFAULT_POOL), help='Exportul de pool cu diagramFen, rating, themes și moves_uci.')
@@ -399,7 +420,14 @@ def main(argv: list[str] | None = None) -> int:
 
     before_authored = file_digest(AUTHORED)
     before_drafts = file_digest(DRAFT_TEXTS)
-    candidates = read_candidates(csv_path, wanted, catalog, args.limit) if csv_path else []
+    candidates = read_candidates(
+        csv_path,
+        wanted,
+        catalog,
+        args.limit,
+        args.rating_min,
+        args.rating_max,
+    ) if csv_path else []
     payload = build_payload(csv_path, wanted, catalog, args.limit, candidates)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

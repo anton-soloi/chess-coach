@@ -18,7 +18,9 @@ import {
   ensurePuzzlePool,
   fenPreviewRows,
   filterLichessStaging,
+  lichessThemeLabel,
   lichessThemeOptions,
+  stagingBoardFen,
   nextPuzzlePage,
   preparePuzzlePage,
   puzzlePoolEnabled,
@@ -829,6 +831,17 @@ const engine = new StockfishClient()
 const interactive = new InteractiveBoard(document.querySelector('#interactive-board'))
 let busy = false
 let mode = 'analysis'
+let role = 'child'
+document.body.classList.add('student')
+const openExerciseGroups = new Set()
+let publishedExercises = null
+let authoredExercises = []
+let trainSections = []
+let removedTrainIds = new Set()
+let activeDrillId = ''
+let activeDrill = null
+let lichessStagingToken = 0
+let lichessPreviewId = ''
 let themeSessionIds = null
 let task = null
 let lessonPromotion = null
@@ -5127,6 +5140,9 @@ function bindMenuToggle(toggleId, menuId) {
 }
 
 bindMenuToggle('#exercise-toggle', '#exercise-menu')
+document.querySelector('#exercise-toggle')?.addEventListener('click', () => {
+  paintLichessStaging()
+})
 bindMenuToggle('#train-toggle', '#train-menu')
 bindMenuToggle('#path-toggle', '#path-menu')
 
@@ -5198,6 +5214,7 @@ function setMode(next) {
     item.classList.toggle('active', item.dataset.mode === next)
   })
   syncSidebar(next)
+  if (next === 'train') paintLichessStaging()
 }
 
 function syncSidebar(next) {
@@ -6676,6 +6693,7 @@ onLang(() => {
   refreshLessonList()
   refreshCurriculum()
   if (publishedExercises) renderExerciseList(publishedExercises)
+  paintLichessStaging()
   relabelTrainHierarchy(currentTrainOutline())
   if (activeDrill) {
     panelTitle.textContent = t('panel.exercises')
@@ -7009,8 +7027,6 @@ drawBoard()
 statusEl.dataset.loading = '1'
 if (mode !== 'analysis') setStatus(t('status.exercises'))
 
-let role = 'child'
-document.body.classList.add('student')
 let continuation = []
 let solutie = []
 let lineBranches = []
@@ -7243,14 +7259,6 @@ function showTeacher(item) {
   }
 }
 
-const openExerciseGroups = new Set()
-let publishedExercises = null
-let authoredExercises = []
-let trainSections = []
-let removedTrainIds = new Set()
-let activeDrillId = ''
-let activeDrill = null
-
 function pruneRemoved(nodes) {
   const kept = []
   for (const node of nodes || []) {
@@ -7420,6 +7428,7 @@ function renderExerciseList(items) {
   for (const node of visibleTrainTree(apiItems)) list.append(renderExerciseNode(node))
   paintSolvedDrills()
   paintRemediation(apiItems)
+  paintLichessStaging()
   refreshConcentric()
 }
 
@@ -7437,14 +7446,11 @@ function paintRemediation(apiItems) {
   const label = document.querySelector('#coach-remediation-label')
   const hint = document.querySelector('#coach-remediation-hint')
   if (!box || !host) return
-  paintLichessStaging()
   if (role === 'child') {
     host.replaceChildren()
     box.hidden = true
     const wrap = document.querySelector('#puzzle-pool')
     if (wrap) wrap.hidden = true
-    const staging = document.querySelector('#lichess-pool')
-    if (staging) staging.hidden = true
     const themes = weakThemes().slice(0, 3)
     if (!themes.length) return
     const token = ++puzzleToken
@@ -7479,8 +7485,6 @@ function paintRemediation(apiItems) {
   host.replaceChildren()
   box.hidden = !picked.length
   paintPuzzlePool(themes)
-  const staging = document.querySelector('#lichess-pool')
-  if (staging && !staging.hidden) box.hidden = false
   for (const node of picked) {
     const button = document.createElement('button')
     button.type = 'button'
@@ -7603,9 +7607,6 @@ function paintPuzzlePool(themes) {
   })
 }
 
-let lichessStagingToken = 0
-let lichessPreviewId = ''
-
 function paintLichessPreview(puzzle) {
   const preview = document.querySelector('#lichess-pool-preview')
   const fenLine = document.querySelector('#lichess-pool-fen')
@@ -7625,6 +7626,20 @@ function paintLichessPreview(puzzle) {
   fenLine.textContent = fen
 }
 
+function openLichessStagingPuzzle(puzzle, label) {
+  const drill = drillFromPuzzle({ ...puzzle, label }, t('coach.extraPrompt', { theme: label }))
+  const fen = stagingBoardFen(puzzle) || drill.fen
+  if (fen) drill.fen = fen
+  openTrainDrill(drill)
+  if (!fen) return
+  orientBoardToFen(fen)
+  showPosition(fen)
+  const boardFen = document.querySelector('#board-fen')
+  const editorFen = document.querySelector('#ed-fen')
+  if (boardFen) boardFen.value = fen
+  if (editorFen) editorFen.value = fen
+}
+
 function paintLichessStaging() {
   const wrap = document.querySelector('#lichess-pool')
   if (!wrap) return
@@ -7634,24 +7649,18 @@ function paintLichessStaging() {
   }
   const token = ++lichessStagingToken
   wrap.hidden = false
-  const box = document.querySelector('#coach-remediation')
-  if (box) box.hidden = false
   ensureLichessStaging().then((loaded) => {
     if (token !== lichessStagingToken) return
+    if (role !== 'teacher') {
+      wrap.hidden = true
+      return
+    }
     wrap.hidden = false
-    if (box) box.hidden = false
     const hint = document.querySelector('#lichess-pool-hint')
     const themeSelect = document.querySelector('#lichess-pool-theme')
     const minInput = document.querySelector('#lichess-pool-rating-min')
     const maxInput = document.querySelector('#lichess-pool-rating-max')
     const list = document.querySelector('#lichess-pool-list')
-    if (!loaded?.pool) {
-      if (hint) hint.textContent = t('coach.lichessEmpty')
-      if (list) list.replaceChildren()
-      paintLichessPreview(null)
-      return
-    }
-    if (hint) hint.textContent = t('coach.lichessPoolHint')
     if (themeSelect) {
       const current = themeSelect.value
       themeSelect.replaceChildren()
@@ -7668,16 +7677,28 @@ function paintLichessStaging() {
       themeSelect.value = [...themeSelect.options].some((option) => option.value === current) ? current : ''
       themeSelect.onchange = () => paintLichessStaging()
     }
+    if (!loaded?.pool) {
+      if (hint) hint.textContent = t('coach.lichessEmpty')
+      if (list) list.replaceChildren()
+      paintLichessPreview(null)
+      return
+    }
+    if (hint) hint.textContent = t('coach.lichessPoolHint')
     if (minInput) minInput.oninput = () => paintLichessStaging()
     if (maxInput) maxInput.oninput = () => paintLichessStaging()
+    const selectedTheme = themeSelect?.value || ''
     const selected = filterLichessStaging({
-      theme: themeSelect?.value || '',
+      theme: selectedTheme,
       ratingMin: minInput?.value || '',
       ratingMax: maxInput?.value || '',
     })
     if (list) list.replaceChildren()
     if (!selected.length) {
-      if (hint) hint.textContent = t('coach.lichessNone')
+      if (hint) {
+        hint.textContent = selectedTheme
+          ? t('coach.lichessThemeEmpty', { theme: lichessThemeLabel(selectedTheme, lang()) })
+          : t('coach.lichessNone')
+      }
       paintLichessPreview(null)
       return
     }
@@ -7689,7 +7710,7 @@ function paintLichessStaging() {
       button.type = 'button'
       button.className = 'nav-item sub'
       const title = document.createElement('strong')
-      const label = lichessThemeOptions(lang()).find((option) => option.key === puzzle.theme)?.label || puzzle.label || puzzle.theme
+      const label = lichessThemeLabel(puzzle.theme, lang()) || puzzle.label || puzzle.theme
       title.textContent = `${label} · ${puzzle.rating}`
       const meta = document.createElement('span')
       meta.textContent = puzzle.diagramFen
@@ -7699,8 +7720,7 @@ function paintLichessStaging() {
         event.stopPropagation()
         lichessPreviewId = puzzle.id
         paintLichessPreview(puzzle)
-        const drill = drillFromPuzzle({ ...puzzle, label }, t('coach.extraPrompt', { theme: label }))
-        openTrainDrill(drill)
+        openLichessStagingPuzzle(puzzle, label)
       })
       list?.append(button)
     }
@@ -8292,6 +8312,7 @@ document.querySelectorAll('.role').forEach((button) => {
     document.querySelector('#new-exercise').hidden = role !== 'teacher'
     setCurriculumStudent(role === 'child')
     document.body.classList.toggle('student', role !== 'teacher')
+    paintLichessStaging()
     if (isMastersMode()) {
       refreshMasters()
       paintSidebarToggle()
@@ -8439,6 +8460,15 @@ document.querySelectorAll('.role').forEach((button) => {
   })
 })
 
+mountWelcome({
+  onApplyRole(nextRole) {
+    const button = document.querySelector(`.roles .role[data-role="${nextRole}"]`)
+    if (!button || button.classList.contains('active')) return
+    button.click()
+  },
+})
+
+try {
 document.querySelector('#sidebar-toggle').addEventListener('click', toggleSidebar)
 paintSidebarToggle()
 document.querySelector('#teacher').addEventListener('submit', saveExercise)
@@ -8524,6 +8554,9 @@ document.querySelectorAll('[data-open-concentric]').forEach((button) => {
     openConcentric()
   })
 })
+} catch (err) {
+  console.error(err)
+}
 
 async function bootExercises() {
   renderExerciseList([])
@@ -8561,13 +8594,6 @@ async function bootExercises() {
   }
 }
 
-mountWelcome({
-  onApplyRole(nextRole) {
-    const button = document.querySelector(`.roles .role[data-role="${nextRole}"]`)
-    if (!button || button.classList.contains('active')) return
-    button.click()
-  },
-})
 bootExercises()
 engine.ready().then(() => {
   if (!statusEl.textContent || statusEl.dataset.loading === '1') {

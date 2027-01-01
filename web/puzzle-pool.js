@@ -114,6 +114,7 @@ export async function ensureLichessStaging() {
     }).catch(() => {
       stagingPool = null
       themeCatalog = null
+      stagingLoading = null
       return { pool: null, themes: null }
     })
   }
@@ -125,13 +126,42 @@ export function lichessStagingItems() {
 }
 
 export function lichessThemeOptions(lang = 'ro') {
-  const keys = []
+  const options = []
+  const seen = new Set()
+  const rows = Array.isArray(themeCatalog?.themes) ? themeCatalog.themes : []
+  for (const row of rows) {
+    const key = String(row?.key || '').trim()
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    options.push({ key, label: themeLabel(key, lang) })
+  }
   for (const item of lichessStagingItems()) {
     for (const theme of item.themes || []) {
-      if (theme && !keys.includes(theme)) keys.push(theme)
+      if (!theme || seen.has(theme)) continue
+      seen.add(theme)
+      options.push({ key: theme, label: themeLabel(theme, lang) })
     }
   }
-  return keys.map((key) => ({ key, label: themeLabel(key, lang) }))
+  return options
+}
+
+export function lichessThemeLabel(key, lang = 'ro') {
+  return themeLabel(key, lang)
+}
+
+export function stagingBoardFen(puzzle) {
+  const diagram = String(puzzle?.diagramFen || puzzle?.fen || '').trim()
+  if (diagram) return diagram
+  const setupFen = String(puzzle?.fen || '').trim()
+  const moves = String(puzzle?.moves || '').trim().split(/\s+/).filter(Boolean)
+  if (!setupFen || !moves.length) return setupFen
+  try {
+    const chess = new Chess(setupFen)
+    playTypedMove(chess, moves[0])
+    return chess.fen()
+  } catch {
+    return setupFen
+  }
 }
 
 export function filterLichessStaging({ theme = '', ratingMin = '', ratingMax = '' } = {}) {
@@ -211,11 +241,11 @@ export function selectPuzzles(themes, limit = PAGE, allow = null) {
 
 export function drillFromPuzzle(puzzle, prompt) {
   const moves = String(puzzle?.moves || '').trim().split(/\s+/).filter(Boolean)
-  let fen = String(puzzle?.diagramFen || puzzle?.fen || '')
+  let fen = stagingBoardFen(puzzle)
   let line = moves
-  if (moves.length > 1) {
+  if (!fen && moves.length > 1) {
     try {
-      const chess = new Chess(fen)
+      const chess = new Chess(String(puzzle?.diagramFen || puzzle?.fen || ''))
       playTypedMove(chess, moves[0])
       fen = chess.fen()
       line = moves.slice(1)
