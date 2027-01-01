@@ -65,7 +65,9 @@
         "backRankMate"
       ],
       "goal_hint": "mate",
-      "status": "draft_candidate"
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "diagramStatus": "ready"
     },
     {
       "puzzleId": "br-a",
@@ -87,7 +89,9 @@
         "backRankMate"
       ],
       "goal_hint": "mate",
-      "status": "draft_candidate"
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "diagramStatus": "ready"
     },
     {
       "puzzleId": "br-b",
@@ -111,7 +115,9 @@
         "backRankMate"
       ],
       "goal_hint": "mate",
-      "status": "draft_candidate"
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/2R1K3 b - - 0 1",
+      "diagramStatus": "ready"
     },
     {
       "puzzleId": "br-c",
@@ -134,7 +140,9 @@
         "backRankMate"
       ],
       "goal_hint": "mate",
-      "status": "draft_candidate"
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "diagramStatus": "ready"
     },
     {
       "puzzleId": "brfork",
@@ -158,7 +166,9 @@
         "backRankMate"
       ],
       "goal_hint": "mate",
-      "status": "draft_candidate"
+      "status": "draft_candidate",
+      "diagram_fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "diagramStatus": "ready"
     }
   ]
 }
