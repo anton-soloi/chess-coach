@@ -25,6 +25,8 @@ AUTHORED_PATH = WEB / 'curriculum' / 'train-authored.json'
 SECTIONS_PATH = WEB / 'curriculum' / 'train-sections.json'
 REMOVED_PATH = WEB / 'curriculum' / 'train-removed.json'
 MASTERS_PATH = WEB / 'curriculum' / 'masters-authored.json'
+LICHESS_POOL_PATH = ROOT / 'tools' / 'teacher_agent' / 'out' / 'lichess_pool_candidates.json'
+LICHESS_THEMES_PATH = ROOT / 'tools' / 'teacher_agent' / 'data' / 'lichess_themes.json'
 LESSON_ID = re.compile(r'[A-Za-z0-9_-]{1,80}')
 SAFE_ID = re.compile(r'^[A-Za-z0-9_-]{1,80}$')
 CODE_NUM = re.compile(r'^CX-(\d+)$')
@@ -35,6 +37,12 @@ _authored_lock = threading.Lock()
 _sections_lock = threading.Lock()
 _removed_lock = threading.Lock()
 _masters_lock = threading.Lock()
+
+
+class ApiError(Exception):
+    def __init__(self, message, status=400):
+        super().__init__(message)
+        self.status = status
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -74,6 +82,9 @@ class Handler(SimpleHTTPRequestHandler):
             body = self._read_json() if method in ('POST', 'PUT') else {}
             payload = self._route(method, parts, body)
             status = 200
+        except ApiError as err:
+            payload = {'error': str(err)}
+            status = err.status
         except store.StoreError as err:
             payload = {'error': str(err)}
             status = 400
@@ -107,6 +118,10 @@ class Handler(SimpleHTTPRequestHandler):
             return list_lessons()
         if len(parts) == 3 and parts[:2] == ['api', 'lesson'] and method == 'GET':
             return read_lesson(parts[2])
+        if parts == ['api', 'lichess-pool'] and method == 'GET':
+            return read_lichess_pool()
+        if parts == ['api', 'lichess-themes'] and method == 'GET':
+            return read_lichess_themes()
         if parts == ['api', 'train-authored'] and method == 'GET':
             return read_authored()
         if parts == ['api', 'train-authored'] and method == 'POST':
@@ -190,6 +205,47 @@ def clean_text(value, limit):
 def clean_id(value):
     text = clean_text(value, 80)
     return text if SAFE_ID.fullmatch(text) else ''
+
+
+def read_lichess_json(path, missing, invalid):
+    resolved = path.resolve()
+    expected = path.resolve()
+    root = ROOT.resolve()
+    if resolved != expected or root not in resolved.parents:
+        raise ApiError('Adresa nu există.', 404)
+    if not resolved.is_file():
+        raise ApiError(missing, 404)
+    try:
+        data = json.loads(resolved.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError) as err:
+        raise ApiError(invalid, 500) from err
+    if not isinstance(data, dict):
+        raise ApiError(invalid, 500)
+    return data
+
+
+def read_lichess_pool():
+    data = read_lichess_json(
+        LICHESS_POOL_PATH,
+        'Pool-ul Lichess lipsește.',
+        'Pool-ul Lichess este invalid.',
+    )
+    items = data.get('items')
+    if not isinstance(items, list):
+        raise ApiError('Pool-ul Lichess este invalid.', 500)
+    return data
+
+
+def read_lichess_themes():
+    data = read_lichess_json(
+        LICHESS_THEMES_PATH,
+        'Catalogul de teme Lichess lipsește.',
+        'Catalogul de teme Lichess este invalid.',
+    )
+    themes = data.get('themes')
+    if not isinstance(themes, list):
+        raise ApiError('Catalogul de teme Lichess este invalid.', 500)
+    return data
 
 
 def read_authored():

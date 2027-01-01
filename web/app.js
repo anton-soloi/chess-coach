@@ -14,7 +14,11 @@ import {
 } from './profile-store.js'
 import {
   drillFromPuzzle,
+  ensureLichessStaging,
   ensurePuzzlePool,
+  fenPreviewRows,
+  filterLichessStaging,
+  lichessThemeOptions,
   nextPuzzlePage,
   preparePuzzlePage,
   puzzlePoolEnabled,
@@ -7433,11 +7437,14 @@ function paintRemediation(apiItems) {
   const label = document.querySelector('#coach-remediation-label')
   const hint = document.querySelector('#coach-remediation-hint')
   if (!box || !host) return
+  paintLichessStaging()
   if (role === 'child') {
     host.replaceChildren()
     box.hidden = true
     const wrap = document.querySelector('#puzzle-pool')
     if (wrap) wrap.hidden = true
+    const staging = document.querySelector('#lichess-pool')
+    if (staging) staging.hidden = true
     const themes = weakThemes().slice(0, 3)
     if (!themes.length) return
     const token = ++puzzleToken
@@ -7472,6 +7479,8 @@ function paintRemediation(apiItems) {
   host.replaceChildren()
   box.hidden = !picked.length
   paintPuzzlePool(themes)
+  const staging = document.querySelector('#lichess-pool')
+  if (staging && !staging.hidden) box.hidden = false
   for (const node of picked) {
     const button = document.createElement('button')
     button.type = 'button'
@@ -7590,6 +7599,110 @@ function paintPuzzlePool(themes) {
         nextPuzzlePage(selected.total)
         paintPuzzlePool(weakThemes().slice(0, 3))
       }
+    }
+  })
+}
+
+let lichessStagingToken = 0
+let lichessPreviewId = ''
+
+function paintLichessPreview(puzzle) {
+  const preview = document.querySelector('#lichess-pool-preview')
+  const fenLine = document.querySelector('#lichess-pool-fen')
+  if (!preview || !fenLine) return
+  const fen = String(puzzle?.diagramFen || puzzle?.fen || '')
+  const rows = fenPreviewRows(fen)
+  if (!rows.length) {
+    preview.hidden = true
+    fenLine.hidden = true
+    preview.textContent = ''
+    fenLine.textContent = ''
+    return
+  }
+  preview.hidden = false
+  fenLine.hidden = false
+  preview.textContent = rows.map((rank) => rank.map((cell) => cell || '·').join(' ')).join('\n')
+  fenLine.textContent = fen
+}
+
+function paintLichessStaging() {
+  const wrap = document.querySelector('#lichess-pool')
+  if (!wrap) return
+  if (role !== 'teacher') {
+    wrap.hidden = true
+    return
+  }
+  const token = ++lichessStagingToken
+  wrap.hidden = false
+  const box = document.querySelector('#coach-remediation')
+  if (box) box.hidden = false
+  ensureLichessStaging().then((loaded) => {
+    if (token !== lichessStagingToken) return
+    wrap.hidden = false
+    if (box) box.hidden = false
+    const hint = document.querySelector('#lichess-pool-hint')
+    const themeSelect = document.querySelector('#lichess-pool-theme')
+    const minInput = document.querySelector('#lichess-pool-rating-min')
+    const maxInput = document.querySelector('#lichess-pool-rating-max')
+    const list = document.querySelector('#lichess-pool-list')
+    if (!loaded?.pool) {
+      if (hint) hint.textContent = t('coach.lichessEmpty')
+      if (list) list.replaceChildren()
+      paintLichessPreview(null)
+      return
+    }
+    if (hint) hint.textContent = t('coach.lichessPoolHint')
+    if (themeSelect) {
+      const current = themeSelect.value
+      themeSelect.replaceChildren()
+      const all = document.createElement('option')
+      all.value = ''
+      all.textContent = t('coach.lichessThemeAll')
+      themeSelect.append(all)
+      for (const option of lichessThemeOptions(lang())) {
+        const node = document.createElement('option')
+        node.value = option.key
+        node.textContent = option.label
+        themeSelect.append(node)
+      }
+      themeSelect.value = [...themeSelect.options].some((option) => option.value === current) ? current : ''
+      themeSelect.onchange = () => paintLichessStaging()
+    }
+    if (minInput) minInput.oninput = () => paintLichessStaging()
+    if (maxInput) maxInput.oninput = () => paintLichessStaging()
+    const selected = filterLichessStaging({
+      theme: themeSelect?.value || '',
+      ratingMin: minInput?.value || '',
+      ratingMax: maxInput?.value || '',
+    })
+    if (list) list.replaceChildren()
+    if (!selected.length) {
+      if (hint) hint.textContent = t('coach.lichessNone')
+      paintLichessPreview(null)
+      return
+    }
+    const preview = selected.find((item) => item.id === lichessPreviewId) || selected[0]
+    lichessPreviewId = preview.id
+    paintLichessPreview(preview)
+    for (const puzzle of selected) {
+      const button = document.createElement('button')
+      button.type = 'button'
+      button.className = 'nav-item sub'
+      const title = document.createElement('strong')
+      const label = lichessThemeOptions(lang()).find((option) => option.key === puzzle.theme)?.label || puzzle.label || puzzle.theme
+      title.textContent = `${label} · ${puzzle.rating}`
+      const meta = document.createElement('span')
+      meta.textContent = puzzle.diagramFen
+      button.append(title, meta)
+      button.addEventListener('click', (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        lichessPreviewId = puzzle.id
+        paintLichessPreview(puzzle)
+        const drill = drillFromPuzzle({ ...puzzle, label }, t('coach.extraPrompt', { theme: label }))
+        openTrainDrill(drill)
+      })
+      list?.append(button)
     }
   })
 }

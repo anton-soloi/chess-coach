@@ -563,7 +563,15 @@
     "extraHint": "A few positions on the themes this profile misses. The curriculum exercises stay.",
     "extraMore": "More diagrams",
     "extraPrompt": "Find the right move. Theme: {theme}.",
-    "extraEmpty": "No extra diagrams for these themes."
+    "extraEmpty": "No extra diagrams for these themes.",
+    "lichessPool": "Lichess pool",
+    "lichessPoolHint": "Optional collection, separate from the authored lessons.",
+    "lichessTheme": "Theme",
+    "lichessThemeAll": "All themes",
+    "lichessRatingMin": "Minimum rating",
+    "lichessRatingMax": "Maximum rating",
+    "lichessEmpty": "The Lichess pool is not available.",
+    "lichessNone": "No diagrams match the selected filters."
   },
   "masters": {
     "all": "All",

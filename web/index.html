@@ -159,6 +159,27 @@
               <div id="puzzle-pool-list"></div>
               <button type="button" id="puzzle-pool-more" class="puzzle-pool-more" hidden data-i18n="coach.extraMore">Alte diagrame</button>
             </div>
+            <div id="lichess-pool" class="lichess-pool" hidden data-teacher-only="true">
+              <p id="lichess-pool-label" class="coach-remediation-label" data-i18n="coach.lichessPool">Pool Lichess</p>
+              <p id="lichess-pool-hint" class="puzzle-pool-hint" data-i18n="coach.lichessPoolHint">Colecție opțională, separată de lecțiile autorate.</p>
+              <label class="lichess-pool-filter">
+                <span data-i18n="coach.lichessTheme">Temă</span>
+                <select id="lichess-pool-theme"></select>
+              </label>
+              <div class="lichess-pool-ratings">
+                <label class="lichess-pool-filter">
+                  <span data-i18n="coach.lichessRatingMin">Rating minim</span>
+                  <input id="lichess-pool-rating-min" type="number" min="0" max="4000" step="10" inputmode="numeric">
+                </label>
+                <label class="lichess-pool-filter">
+                  <span data-i18n="coach.lichessRatingMax">Rating maxim</span>
+                  <input id="lichess-pool-rating-max" type="number" min="0" max="4000" step="10" inputmode="numeric">
+                </label>
+              </div>
+              <div id="lichess-pool-list"></div>
+              <pre id="lichess-pool-preview" class="lichess-pool-preview" hidden></pre>
+              <p id="lichess-pool-fen" class="lichess-pool-fen" hidden></p>
+            </div>
           </div>
           <div id="exercise-list"></div>
         </div>

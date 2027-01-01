@@ -3022,6 +3022,59 @@ html:has(#welcome:not([hidden])) .statusbar {
 
 .puzzle-pool .nav-item { width: 100%; }
 
+.lichess-pool {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.lichess-pool[hidden] { display: none; }
+
+.lichess-pool-filter {
+  display: grid;
+  gap: 3px;
+  color: #d9cfc2;
+  font-size: 0.72rem;
+}
+
+.lichess-pool-filter select,
+.lichess-pool-filter input {
+  width: 100%;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid rgba(226, 182, 87, 0.35);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+  color: #f3eadc;
+  font: inherit;
+}
+
+.lichess-pool-ratings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.lichess-pool-preview {
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.22);
+  color: #f3eadc;
+  font: 0.95rem/1.15 ui-monospace, Consolas, monospace;
+  white-space: pre;
+}
+
+.lichess-pool-fen {
+  margin: 0;
+  color: #d9cfc2;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  word-break: break-all;
+}
+
+.lichess-pool .nav-item { width: 100%; }
+
 .profile-anonymous {
   display: grid;
   gap: 2px;

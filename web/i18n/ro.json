@@ -576,7 +576,15 @@
     "extraHint": "Câteva poziții pe temele cu greșeli. Exercițiile din curriculum rămân.",
     "extraMore": "Alte diagrame",
     "extraPrompt": "Găsește mutarea corectă. Tema: {theme}.",
-    "extraEmpty": "Nu sunt diagrame suplimentare pentru aceste teme."
+    "extraEmpty": "Nu sunt diagrame suplimentare pentru aceste teme.",
+    "lichessPool": "Pool Lichess",
+    "lichessPoolHint": "Colecție opțională, separată de lecțiile autorate.",
+    "lichessTheme": "Temă",
+    "lichessThemeAll": "Toate temele",
+    "lichessRatingMin": "Rating minim",
+    "lichessRatingMax": "Rating maxim",
+    "lichessEmpty": "Pool-ul Lichess nu este disponibil.",
+    "lichessNone": "Nicio diagramă pentru filtrele alese."
   },
   "masters": {
     "all": "Toți",

@@ -18,6 +18,7 @@ AGENT = Path(__file__).resolve().parent
 THEME_MAP = AGENT / 'data' / 'lichess_themes.json'
 OUT = AGENT / 'out'
 DEFAULT_OUTPUT = OUT / 'imported_themes_candidates.json'
+DEFAULT_POOL = OUT / 'lichess_pool_candidates.json'
 AUTHORED = ROOT / 'web' / 'curriculum' / 'train-authored.json'
 DRAFT_TEXTS = OUT / 'draft_texts.json'
 
@@ -41,6 +42,8 @@ UNNUMBERED_GAP = 'CX-024'
 PROTECTED_OUTPUTS = {
     AUTHORED.resolve(),
     DRAFT_TEXTS.resolve(),
+    (OUT / 'proposals.json').resolve(),
+    (OUT / 'proposals.md').resolve(),
 }
 
 _CHESS = None
@@ -224,7 +227,30 @@ def normalize_row(row: dict, wanted: list[str], catalog: dict[str, dict]) -> dic
         item['fenError'] = fen_error
     if san_error:
         item['sanError'] = san_error
+    if fen_valid:
+        item['diagram_fen'] = fen
+        item['diagramStatus'] = 'ready'
+    else:
+        item['diagram_fen'] = ''
+        item['diagramStatus'] = 'invalid'
     return item
+
+
+def candidate_key(item: dict) -> tuple:
+    moves = item.get('moves_uci') or []
+    return (str(item.get('puzzleId') or ''), tuple(str(move) for move in moves))
+
+
+def dedupe_candidates(candidates: list[dict]) -> list[dict]:
+    unique = []
+    seen = set()
+    for item in candidates:
+        key = candidate_key(item)
+        if not key[0] or key in seen:
+            continue
+        seen.add(key)
+        unique.append(item)
+    return unique
 
 
 def read_candidates(csv_path: Path, wanted: list[str], catalog: dict[str, dict], limit: int) -> list[dict]:
@@ -236,17 +262,13 @@ def read_candidates(csv_path: Path, wanted: list[str], catalog: dict[str, dict],
             if item is None:
                 continue
             candidates.append(item)
-            if limit > 0 and len(candidates) >= limit:
-                break
-    return candidates
+    return dedupe_candidates(candidates)[:limit] if limit > 0 else dedupe_candidates(candidates)
 
 
 def assert_safe_output(path: Path) -> None:
     resolved = path.resolve()
     if resolved in PROTECTED_OUTPUTS:
         raise ValueError(f'Ieșirea protejată nu poate fi scrisă: {resolved}')
-    if resolved == (OUT / 'proposals.json').resolve() or resolved == (OUT / 'proposals.md').resolve():
-        raise ValueError(f'Ieșirea de triere nu poate fi rescrisă de import: {resolved}')
 
 
 def candidate_counts(candidates: list[dict]) -> dict[str, int]:
@@ -313,6 +335,30 @@ def build_payload(
     }
 
 
+def export_pool(candidates: list[dict]) -> dict:
+    items = []
+    seen = set()
+    for item in candidates:
+        if item.get('diagramStatus') != 'ready' or not item.get('diagram_fen'):
+            continue
+        key = candidate_key(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        items.append({
+            'id': item.get('puzzleId'),
+            'diagramFen': item.get('diagram_fen'),
+            'rating': item.get('rating'),
+            'themes': list(item.get('themes') or []),
+            'moves_uci': list(item.get('moves_uci') or []),
+        })
+    return {
+        'source': 'imported_themes_candidates.json',
+        'count': len(items),
+        'items': items,
+    }
+
+
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description='Importă puzzle-uri Lichess dintr-un CSV local într-un pool de candidați. Nu modifică train-authored.json.',
@@ -322,6 +368,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument('--limit', type=int, default=0, help='Număr maxim de candidați. 0 înseamnă fără plafon.')
     parser.add_argument('--themes-file', default=str(THEME_MAP), help='Catalogul local de teme RO/EN/FR.')
     parser.add_argument('--out', default=str(DEFAULT_OUTPUT), help='Fișierul JSON de candidați din tools/teacher_agent/out/.')
+    parser.add_argument('--pool-out', default=str(DEFAULT_POOL), help='Exportul de pool cu diagramFen, rating, themes și moves_uci.')
     return parser.parse_args(argv)
 
 
@@ -329,12 +376,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     theme_path = Path(args.themes_file).resolve()
     output = Path(args.out).resolve()
+    pool_output = Path(args.pool_out).resolve()
     if not theme_path.is_file():
         print(f'Catalogul de teme nu există: {theme_path}', file=sys.stderr)
         return 2
     try:
         catalog = load_theme_map(theme_path)
         assert_safe_output(output)
+        assert_safe_output(pool_output)
     except (OSError, ValueError, json.JSONDecodeError) as err:
         print(str(err), file=sys.stderr)
         return 2
@@ -354,6 +403,9 @@ def main(argv: list[str] | None = None) -> int:
     payload = build_payload(csv_path, wanted, catalog, args.limit, candidates)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    pool_payload = export_pool(candidates)
+    pool_output.parent.mkdir(parents=True, exist_ok=True)
+    pool_output.write_text(json.dumps(pool_payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
     after_authored = file_digest(AUTHORED)
     after_drafts = file_digest(DRAFT_TEXTS)
@@ -375,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
         f'sanError={counts["sanError"]}'
     )
     print(f'Scris în: {output}')
+    print(f'Pool: {pool_output} ({pool_payload["count"]})')
     if before_authored != after_authored:
         print('train-authored.json s-a schimbat în timpul importului.', file=sys.stderr)
         return 1

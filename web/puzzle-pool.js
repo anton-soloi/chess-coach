@@ -1,17 +1,27 @@
 // Colecție opțională de diagrame Lichess. Stă în memorie, nu în localStorage.
-// Dacă web/curriculum/lichess-curated.json lipsește, metodele rămân goale.
+// Pool-ul curat rămâne în web/curriculum/lichess-curated.json.
+// Pool-ul de staging vine din /api/lichess-pool și rămâne separat de lecțiile autorate.
 
 import { Chess } from './vendor/chess.js'
 import { playTypedMove } from './notation.js'
 
 const POOL_URL = new URL('./curriculum/lichess-curated.json', import.meta.url)
+const STAGING_URL = '/api/lichess-pool'
+const THEMES_URL = '/api/lichess-themes'
 const PAGE = 4
+const PIECES = {
+  k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟',
+  K: '♔', Q: '♕', R: '♖', B: '♗', N: '♘', P: '♙',
+}
 
 let catalog
 let loading = null
 let enabled = false
 let page = 0
 let themeKey = ''
+let stagingPool = null
+let themeCatalog = null
+let stagingLoading = null
 
 export function puzzlePoolEnabled() {
   return enabled
@@ -35,6 +45,42 @@ export function nextPuzzlePage(total, limit = PAGE) {
   if (page * limit >= total) page = 0
 }
 
+async function readJson(url) {
+  const response = await fetch(url, { cache: 'no-store' })
+  if (!response.ok) return null
+  return response.json()
+}
+
+function themeLabel(key, lang = 'ro') {
+  const row = (themeCatalog?.themes || []).find((item) => item?.key === key)
+  if (!row) return key
+  return String(row[lang] || row.en || row.key || key)
+}
+
+function normalizeStagingItem(item) {
+  const themes = Array.isArray(item?.themes) ? item.themes.map((theme) => String(theme || '').trim()).filter(Boolean) : []
+  const diagramFen = String(item?.diagramFen || item?.diagram_fen || item?.fen || '').trim()
+  const moves = Array.isArray(item?.moves_uci) ? item.moves_uci : String(item?.moves || '').trim().split(/\s+/).filter(Boolean)
+  const theme = themes.find((tag) => tag !== 'mate' && !/^mateIn[1-5]$/.test(tag) && tag !== 'short' && tag !== 'long' && tag !== 'veryLong' && tag !== 'oneMove') || themes[0] || ''
+  const puzzleId = String(item?.id || item?.puzzleId || '')
+  const moveKey = moves.join('-')
+  return {
+    id: moveKey ? `${puzzleId}:${moveKey}` : puzzleId,
+    puzzleId,
+    fen: diagramFen,
+    diagramFen,
+    rating: Number(item?.rating) || 0,
+    themes,
+    allThemes: themes,
+    theme,
+    label: themeLabel(theme),
+    moves: moves.join(' '),
+    source: 'lichess-pool',
+    external: true,
+    authored: false,
+  }
+}
+
 export async function ensurePuzzlePool() {
   if (catalog !== undefined) return catalog
   if (!loading) {
@@ -50,6 +96,71 @@ export async function ensurePuzzlePool() {
       })
   }
   return loading
+}
+
+export async function ensureLichessStaging() {
+  if (stagingPool !== null || themeCatalog !== null) {
+    return { pool: stagingPool, themes: themeCatalog }
+  }
+  if (!stagingLoading) {
+    stagingLoading = Promise.all([
+      readJson(STAGING_URL).catch(() => null),
+      readJson(THEMES_URL).catch(() => null),
+    ]).then(([pool, themes]) => {
+      themeCatalog = Array.isArray(themes?.themes) ? themes : null
+      const items = Array.isArray(pool?.items) ? pool.items.map(normalizeStagingItem).filter((item) => item.id && item.diagramFen) : []
+      stagingPool = items.length ? { source: pool.source || 'lichess-pool', items } : null
+      return { pool: stagingPool, themes: themeCatalog }
+    }).catch(() => {
+      stagingPool = null
+      themeCatalog = null
+      return { pool: null, themes: null }
+    })
+  }
+  return stagingLoading
+}
+
+export function lichessStagingItems() {
+  return stagingPool?.items ? stagingPool.items.slice() : []
+}
+
+export function lichessThemeOptions(lang = 'ro') {
+  const keys = []
+  for (const item of lichessStagingItems()) {
+    for (const theme of item.themes || []) {
+      if (theme && !keys.includes(theme)) keys.push(theme)
+    }
+  }
+  return keys.map((key) => ({ key, label: themeLabel(key, lang) }))
+}
+
+export function filterLichessStaging({ theme = '', ratingMin = '', ratingMax = '' } = {}) {
+  const min = ratingMin === '' || ratingMin == null ? null : Number(ratingMin)
+  const max = ratingMax === '' || ratingMax == null ? null : Number(ratingMax)
+  return lichessStagingItems().filter((item) => {
+    if (theme && !(item.themes || []).includes(theme) && item.theme !== theme) return false
+    if (min != null && Number.isFinite(min) && item.rating < min) return false
+    if (max != null && Number.isFinite(max) && item.rating > max) return false
+    return true
+  })
+}
+
+export function fenPreviewRows(fen) {
+  const placement = String(fen || '').trim().split(/\s+/)[0] || ''
+  const ranks = placement.split('/')
+  if (ranks.length !== 8) return []
+  return ranks.map((rank) => {
+    const cells = []
+    for (const char of rank) {
+      if (/\d/.test(char)) {
+        for (let i = 0; i < Number(char); i += 1) cells.push('')
+      } else {
+        cells.push(PIECES[char] || '')
+      }
+    }
+    while (cells.length < 8) cells.push('')
+    return cells.slice(0, 8)
+  })
 }
 
 function themeOrder(themes) {
@@ -100,7 +211,7 @@ export function selectPuzzles(themes, limit = PAGE, allow = null) {
 
 export function drillFromPuzzle(puzzle, prompt) {
   const moves = String(puzzle?.moves || '').trim().split(/\s+/).filter(Boolean)
-  let fen = String(puzzle?.fen || '')
+  let fen = String(puzzle?.diagramFen || puzzle?.fen || '')
   let line = moves
   if (moves.length > 1) {
     try {
@@ -109,12 +220,12 @@ export function drillFromPuzzle(puzzle, prompt) {
       fen = chess.fen()
       line = moves.slice(1)
     } catch {
-      fen = String(puzzle?.fen || '')
+      fen = String(puzzle?.diagramFen || puzzle?.fen || '')
       line = moves
     }
   }
   const label = puzzle?.label || puzzle?.theme || ''
-  const mate = (puzzle?.allThemes || []).some((tag) => /mate/i.test(tag)) || /mate|mat/i.test(puzzle?.theme || '')
+  const mate = (puzzle?.allThemes || puzzle?.themes || []).some((tag) => /mate/i.test(tag)) || /mate|mat/i.test(puzzle?.theme || '')
   const rawId = String(puzzle?.id || '')
   const id = rawId.startsWith('lichess-') ? rawId : `lichess-${rawId}`
   return {
@@ -129,7 +240,7 @@ export function drillFromPuzzle(puzzle, prompt) {
     themeId: puzzle.theme,
     themeLabel: label,
     band: puzzle.band || '',
-    diagramFen: String(puzzle.fen || ''),
+    diagramFen: String(puzzle?.diagramFen || puzzle?.fen || ''),
     source: 'lichess',
     external: true,
     authored: false,

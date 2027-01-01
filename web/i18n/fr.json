@@ -563,7 +563,15 @@
     "extraHint": "Quelques positions sur les thèmes manqués. Les exercices du curriculum restent.",
     "extraMore": "Autres diagrammes",
     "extraPrompt": "Trouve le bon coup. Thème : {theme}.",
-    "extraEmpty": "Pas de diagrammes supplémentaires pour ces thèmes."
+    "extraEmpty": "Pas de diagrammes supplémentaires pour ces thèmes.",
+    "lichessPool": "Pool Lichess",
+    "lichessPoolHint": "Collection optionnelle, séparée des leçons rédigées.",
+    "lichessTheme": "Thème",
+    "lichessThemeAll": "Tous les thèmes",
+    "lichessRatingMin": "Classement minimum",
+    "lichessRatingMax": "Classement maximum",
+    "lichessEmpty": "Le pool Lichess n'est pas disponible.",
+    "lichessNone": "Aucun diagramme pour les filtres choisis."
   },
   "masters": {
     "all": "Tous",
