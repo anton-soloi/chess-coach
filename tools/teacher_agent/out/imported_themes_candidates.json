@@ -1,0 +1,164 @@
+{
+  "kind": "lichess-theme-candidates",
+  "mode": "import",
+  "themeMap": "D:\\ChessCoach\\tools\\teacher_agent\\data\\lichess_themes.json",
+  "sourceCsv": "D:\\ChessCoach\\scripts\\fixtures\\lichess_puzzles_sample.csv",
+  "themesFilter": [
+    "backRankMate",
+    "fork"
+  ],
+  "unknownThemes": [],
+  "limit": 5,
+  "pythonChess": false,
+  "fenCheckMode": "basic",
+  "sanConversion": "unavailable",
+  "sanConversionNote": "Conversia UCI → SAN este marcată explicit: python-chess nu este disponibil sau conversia a eșuat.",
+  "counts": {
+    "total": 5,
+    "fenValid": 5,
+    "fenInvalid": 0,
+    "sanOk": 0,
+    "sanUnavailable": 5,
+    "sanError": 0
+  },
+  "untouched": [
+    "web/curriculum/train-authored.json",
+    "tools/teacher_agent/out/draft_texts.json"
+  ],
+  "excludedFromAutomation": [
+    "cx-014",
+    "cx-015",
+    "cx-026",
+    "cx-098",
+    "cx-099",
+    "cx-100",
+    "cx-101",
+    "cx-102",
+    "cx-104"
+  ],
+  "allowedCodeGaps": [
+    "CX-103",
+    "CX-105"
+  ],
+  "unnumberedGap": "CX-024",
+  "count": 5,
+  "candidates": [
+    {
+      "puzzleId": "br-a",
+      "fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a6",
+        "b1b8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 700,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1",
+        "short"
+      ],
+      "matchedThemes": [
+        "backRankMate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate"
+    },
+    {
+      "puzzleId": "br-a",
+      "fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a5",
+        "b1b8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 710,
+      "themes": [
+        "backRankMate",
+        "mate"
+      ],
+      "matchedThemes": [
+        "backRankMate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate"
+    },
+    {
+      "puzzleId": "br-b",
+      "fen": "6k1/p4ppp/8/8/8/8/8/2R1K3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a6",
+        "c1c8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 760,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1",
+        "endgame"
+      ],
+      "matchedThemes": [
+        "backRankMate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate"
+    },
+    {
+      "puzzleId": "br-c",
+      "fen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a6",
+        "d1d8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 820,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "matchedThemes": [
+        "backRankMate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate"
+    },
+    {
+      "puzzleId": "brfork",
+      "fen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "fenValid": true,
+      "fenCheckMode": "basic",
+      "moves_uci": [
+        "a7a5",
+        "b1b8"
+      ],
+      "moves_san": [],
+      "sanConversion": "unavailable",
+      "rating": 880,
+      "themes": [
+        "fork",
+        "backRankMate",
+        "mate"
+      ],
+      "matchedThemes": [
+        "fork",
+        "backRankMate"
+      ],
+      "goal_hint": "mate",
+      "status": "draft_candidate"
+    }
+  ]
+}
