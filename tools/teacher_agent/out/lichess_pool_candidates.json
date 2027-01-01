@@ -1,0 +1,77 @@
+{
+  "source": "imported_themes_candidates.json",
+  "count": 5,
+  "items": [
+    {
+      "id": "br-a",
+      "diagramFen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "rating": 700,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1",
+        "short"
+      ],
+      "moves_uci": [
+        "a7a6",
+        "b1b8"
+      ]
+    },
+    {
+      "id": "br-a",
+      "diagramFen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "rating": 710,
+      "themes": [
+        "backRankMate",
+        "mate"
+      ],
+      "moves_uci": [
+        "a7a5",
+        "b1b8"
+      ]
+    },
+    {
+      "id": "br-b",
+      "diagramFen": "6k1/p4ppp/8/8/8/8/8/2R1K3 b - - 0 1",
+      "rating": 760,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1",
+        "endgame"
+      ],
+      "moves_uci": [
+        "a7a6",
+        "c1c8"
+      ]
+    },
+    {
+      "id": "br-c",
+      "diagramFen": "6k1/p4ppp/8/8/8/8/8/3RK3 b - - 0 1",
+      "rating": 820,
+      "themes": [
+        "backRankMate",
+        "mate",
+        "mateIn1"
+      ],
+      "moves_uci": [
+        "a7a6",
+        "d1d8"
+      ]
+    },
+    {
+      "id": "brfork",
+      "diagramFen": "6k1/p4ppp/8/8/8/8/8/1R2K3 b - - 0 1",
+      "rating": 880,
+      "themes": [
+        "fork",
+        "backRankMate",
+        "mate"
+      ],
+      "moves_uci": [
+        "a7a5",
+        "b1b8"
+      ]
+    }
+  ]
+}
